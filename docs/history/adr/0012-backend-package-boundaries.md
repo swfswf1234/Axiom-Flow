@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0012
+主题：0012-backend-package-boundaries
+结论：Superseded
+关闭日期：2026-07-28
+承接文档：—
+-->
+
 ﻿# ADR 0012：Backend 包边界一次性收口
 
 状态：Superseded

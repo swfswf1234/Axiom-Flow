@@ -1,13 +1,17 @@
 # ADR 0004：解析管线归位与模型直连（对齐根仓库 ADR 0014）
 
 状态：Accepted
-最后更新：2026-11-26
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/engines/`、`src/axiom_flow/orchestrator/`、`src/axiom_flow/ingest/`
 关联测试：`tests/contract/test_architecture_documents.py`、`tests/contract/test_design_documents.py`
 
+## 现行说明
+
+解析实现、预处理、后处理与编排仍归本仓库，解析经引擎适配器直连模型服务，模型文件、启停、探针与调参归根仓库。四表承载以 ADR 0016 为准，共享表业务写入与生产调用记账以 ADR 0020 为准；正文中的旧表数量与本地账本表述不再单独作为现状依据。
+
 ## 背景
 
-v0.1 模型形态（[ADR 0002](0002-pending-design-location.md) 承接的
+v0.1 模型形态（[ADR 0002](../history/adr/v2/0002-pending-design-location.md) 承接的
 [model-mode-config](../history/design/model-mode-config.md)）：Axiom-Flow 的 `llm_client.py`
 双模式——`local` 直连 qwen-vl、`qed-engine` 经 8900 网关（MinerU 仅经网关可达）。该形态在
 「文档解析管理」联调中暴露三处不匹配：
@@ -52,7 +56,7 @@ v0.1 模型形态（[ADR 0002](0002-pending-design-location.md) 承接的
 
 ## 取代
 
-取代：无（部分修订 [ADR 0002](0002-pending-design-location.md) 承接的 `model-mode-config.md`
+取代：无（部分修订 [ADR 0002](../history/adr/v2/0002-pending-design-location.md) 承接的 `model-mode-config.md`
 中「MinerU 仅经 8900 网关可达」的解析路径，该设计文档归档 `history/design/`）。
 部分被取代：决定 6 的「图像槽位由本仓库自写调用账」语义由
 [ADR 0020](0020-shared-table-write-and-llm-accounting-boundary.md) 取代；模型直连与生命周期归属不变。

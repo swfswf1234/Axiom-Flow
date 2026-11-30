@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-025
+主题：2026-10-23-kp-curation-implementation
+结论：Achieved
+关闭日期：2026-11-25
+承接文档：knowledge-analysis.md（KA-1~KA-73；本批「验收判据」1~17 的覆盖映射见下方，判据正文仍在设计篇）、
+-->
+
 # 知识点梳理消费通路实现批（kp-curation-implementation）
 
 状态：Completed
@@ -8,7 +16,7 @@
 [ADR 0005](../../../adr/0005-mysql-integration-test-isolation.md)（`qed_test` 白名单＝自有 `af_*`＋`alembic_version`，本案调用账写共享 `qed_llm_calls` 只写行不改结构）、
 [ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（就绪唯一源＝DB，取证页集据此构造）、
 [ADR 0010](../../../adr/0010-page-regions-are-parse-inputs.md)（页级意图跨版本存活的先例，锚点越界的判读同形）、
-[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../../adr/0011-ledger-one-row-per-task.md)／[ADR 0013](../../../adr/0013-ledger-row-three-elements.md)（承载与台账行契约）
+[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../adr/v2/0011-ledger-one-row-per-task.md)／[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)（承载与台账行契约）
 关联设计：[knowledge-analysis.md](../../../design/knowledge-analysis.md)（`KA-1~KA-73`；本批「验收判据」1~17 的覆盖映射见下方，判据正文仍在设计篇）、
 [database-design.md](../../../architecture/database-design.md)（`af_kp`／`af_operations` 列清单与四节不变式）、
 [api.md](../../../architecture/api.md)（新端点的参数与响应形状归它）、[parsing-pipeline.md](../../../design/parsing-pipeline.md)（`PP-4`/`PP-13`/`PP-19`）、
@@ -83,7 +91,7 @@
 只读探针：连 `information_schema` 取表与列面、逐表 `COUNT(*)`，未执行任何 DDL 与 DML；配置目标库实读为
 `qed_test`（凭据取自根仓库 `.env` 的 `QED_DB_*`，留档不含口令值）。探针脚本与原始输出留档
 `tmp/_plan025_w0_probe.py`／`tmp/_plan025_w0_probe.txt`，按
-[ADR 0012](../../../adr/0012-workspace-directory-hygiene.md) 该目录**不是事实源**，读数以下表为准。
+[ADR 0012](../../adr/v2/0012-workspace-directory-hygiene.md) 该目录**不是事实源**，读数以下表为准。
 
 | 取证项 | `qed` | `qed_test` | 判定 |
 | --- | --- | --- | --- |

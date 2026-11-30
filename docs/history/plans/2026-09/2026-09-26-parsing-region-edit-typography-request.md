@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-018
+主题：2026-09-26-parsing-region-edit-typography-request
+结论：Achieved
+关闭日期：2026-11-23
+承接文档：docs/design/parsing-pipeline.md（页解析单元与 normalize 块类型）、docs/design/parsing-manage
+-->
+
 # 解析页区域驱动重解析与块结构编辑承接实施（parsing-region-edit）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-23
-关联 ADR：[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、解析管线归本仓库；R1/R5 改动均在管线与归一化面，不触碰引擎选型）、[ADR 0010](../../../adr/0010-page-regions-are-parse-inputs.md)（**Accepted 2026-09-29**：页框图是页级解析输入、不是版本内覆盖层——决定 R2/R3 的落库作用域与 R1 的调用形态；同批裁决 legacy 拒绝结构操作、合并归 8902）、[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（**承载随步**：`af_page_regions`／`af_block_edits` 折叠为 `af_operations` 的 `structure`／`edit` 意图行，ADR 0010 的不变式原样保留）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、解析管线归本仓库；R1/R5 改动均在管线与归一化面，不触碰引擎选型）、[ADR 0010](../../../adr/0010-page-regions-are-parse-inputs.md)（**Accepted 2026-09-29**：页框图是页级解析输入、不是版本内覆盖层——决定 R2/R3 的落库作用域与 R1 的调用形态；同批裁决 legacy 拒绝结构操作、合并归 8902）、[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（**承载随步**：`af_page_regions`／`af_block_edits` 折叠为 `af_operations` 的 `structure`／`edit` 意图行，ADR 0010 的不变式原样保留）
 关联设计：`docs/design/parsing-pipeline.md`（页解析单元与 normalize 块类型）、`docs/design/parsing-management.md`（af_* 块编辑覆盖层，R1/R2/R3 落点）；根仓库权威上下文（只读）：`QED-Engine/docs/plans/2026-09-26-req098-parsing-region-edit-typography-axiom-flow-request.md`（请求原文）、`QED-Engine/docs/design/parsing-ui.md`（消费界面现状）
 关联 Tracker：docs/trackers/todo.md（PLAN-018 行；本任务唯一台账行，根侧请求号 REQ-099 只作来源标注，不单独立行）
 归档判定：Retain（含 R1~R6 逐条回执与实施锚点，作根仓库 REQ-099 回执关闭证据）
@@ -36,7 +44,7 @@
 > （不是通过这个途径），开始收尾」，并在核验问答中选定该口径。此前逐项核验显示：W1/W2 有本地代码与守护证据；
 > W3/W5/W7/W8/W6 在本仓承载面无独立落码、无回执正文，且 S7 确认门在代码中显式
 > `PAGE_CONFIRM_GATE_ENABLED = False`。用户口述的真机验收**不走本仓台账取证途径**（其取证在真实链路侧完成，
-> 本仓无读数文件），据此按 [任务生命周期](../../../standards/task-lifecycle.md) 的「用户是唯一决策者」收口：本壳终态
+> 本仓无读数文件），据此按 [任务生命周期](../../../guides/development.md) 的「用户是唯一决策者」收口：本壳终态
 > `Completed`，关闭结果按用户口述判 `Achieved`；台账中的 W3/W5/W7/W8 以壳内 2026-11-02 现状与本次用户裁决为
 > 准，不伪造本仓实现读数。本地全量门禁 `pytest tests -q` **1729 passed / 18 skipped**、
 > `ruff check src tests` **All checks passed**（2026-11-23 复跑）。**未执行 git 提交/推送/打标签**。
@@ -134,7 +142,7 @@
 `design/` 由三条形状守护钉住（见第 8 节）：未挂载的路由进端点总表＝文档虚报，未建的表进列清单＝
 对账失败。故全部条文以草稿形态在此评审，评审通过并确认
 [ADR 0010](../../../adr/0010-page-regions-are-parse-inputs.md) 后按
-[ADR 0002](../../../adr/0002-pending-design-location.md) 随实施轮晋升。
+[ADR 0002](../../adr/v2/0002-pending-design-location.md) 随实施轮晋升。
 根侧上下文为只读直证：`QED-Engine/docs/plans/2026-09-26-req098-parsing-region-edit-typography.md`
 （下称**根壳**）与 `QED-Engine/docs/architecture/api-contracts.md`。
 

@@ -6,7 +6,7 @@ QED_env）；PID 文件 logs/qed-axiom.pid，子进程 stdout/stderr 落 logs/qe
 配置由 config.py 自读），standalone 启动不缺配置。
 配置简化（2026-09-17，PLAN-002）：`--mode` 与模式持久化退役——解析始终直连模型服务
 （ADR 0004），配置三段式（服务 / 数据与数据库 / 解析引擎）见 docs/design/model-integration.md。
-接口契约（含 8900 控制中心接入方式）见 docs/architecture/api.md ①生命周期与健康分类。
+接口契约（含 8900 控制中心接入方式）见 docs/architecture/api-contracts.md ①生命周期与健康分类。
 
 退出码：0 成功或幂等（含按端口真停外部实例）；1 运行失败（spawn 失败、health 超时、stop 无法终止）；
 2 参数错误（argparse）；3 端口由非本脚本启动的进程监听且 `netstat` 反查不到监听 PID（无从处置，

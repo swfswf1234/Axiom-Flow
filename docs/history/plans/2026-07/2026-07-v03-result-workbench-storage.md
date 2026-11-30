@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-v03-result-workbench-storage
+结论：Achieved
+关闭日期：2026-07-28
+承接文档：—
+-->
+
 # v0.3 解析结果工作台与存储收口
 
 设计状态：Accepted

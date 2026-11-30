@@ -173,6 +173,24 @@ def _indexes(url: str, table: str) -> dict[str, list[str]]:
     return {i["name"]: list(i["column_names"]) for i in inspect(create_engine(url)).get_indexes(table)}
 
 
+def test_schema_comments_match_current_writers_and_lifecycle() -> None:
+    """结构注释不漂移：kp 有仓储写者、批次身份是 gen_batch、parse 事件时间可移动。"""
+    models = (ROOT / "src/axiom_flow/db/models.py").read_text(encoding="utf-8")
+    migration = (
+        ROOT / "src/axiom_flow/migrations/versions/20261022_0001_af_family_rebuild.py"
+    ).read_text(encoding="utf-8")
+    repositories = (ROOT / "src/axiom_flow/db/repositories.py").read_text(encoding="utf-8")
+    assert "def create_kp_batch(" in repositories
+    assert "target_id=row.gen_batch" in repositories
+    for source in (models, migration):
+        assert "kp 相关行＝node_id" not in source
+        assert "kp 本轮无写者" not in source
+        assert "kp 行＝节点" not in source
+        assert "target_id`＝节点" not in source
+        assert "event 行恒等于 created_at" not in source
+    assert "gen_batch" in models and "gen_batch" in migration
+
+
 # ---------- 迁移链张数（档 B 重置的唯一形状） ----------
 
 

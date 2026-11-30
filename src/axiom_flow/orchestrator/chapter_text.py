@@ -1,7 +1,7 @@
 """课程级章总结与导读的共享目标持久化编排（PLAN-034 W4）。
 
 预检与生成分离，生成后重新锁行；正文文件先原子落盘，三列再在同一事务更新并提交。
-设计关联：docs/history/plans/2026-11/2026-11-10-merge-chapter-text-generation.md（W0／W4）
+设计关联（DesignRef）：docs/design/knowledge-analysis.md、docs/architecture/api-contracts.md、docs/adr/0020-shared-table-write-and-llm-accounting-boundary.md
 实现状态：Current
 被测代码：tests/unit/test_shared_chapter_text.py
 """

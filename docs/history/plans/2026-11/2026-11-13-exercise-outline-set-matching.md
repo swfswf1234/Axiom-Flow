@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-036
+主题：2026-11-13-exercise-outline-set-matching
+结论：Achieved
+关闭日期：2026-11-25
+承接文档：knowledge-analysis.md（KA-6 两层封顶、KA-44 四值类型、
+-->
+
 # 习题集目录套级匹配与一层章（exercise-outline-set-matching）
 
 状态：Completed
@@ -5,7 +13,7 @@
 最后更新：2026-11-25
 关联 ADR：[ADR 0004](](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、管线归本仓）、
 [ADR 0015](](../../../adr/0015-db-single-source-for-readiness.md)（就绪单源）、
-[ADR 0018](](../../../adr/0018-task-column-bound-and-progress-ban.md)（列宽与进展禁写）
+[ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（列宽与进展禁写）
 关联设计：[knowledge-analysis.md](](../../../design/knowledge-analysis.md)（`KA-6` 两层封顶、`KA-44` 四值类型、
 `KA-51` exercise 必须带目标教材、`KA-53` 来源书清单、`KA-68` 无内容子行降 other）、
 [api.md](](../../../architecture/api.md)（`kp-jobs` 受理与 `books/{id}/kp` 响应形状）

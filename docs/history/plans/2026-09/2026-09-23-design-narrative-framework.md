@@ -1,10 +1,18 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-012
+主题：2026-09-23-design-narrative-framework
+结论：Achieved
+关闭日期：2026-09-23
+承接文档：parsing-pipeline.md、parsing-management.md、
+-->
+
 # 设计叙述框架重整（design-narrative-framework）
 
 状态：Completed
 任务类型：A
 最后更新：2026-09-23
-关联 ADR：[ADR 0002](../../../adr/0002-pending-design-location.md)（待评审设计随计划承载）、
-[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、
+关联 ADR：[ADR 0002](../../adr/v2/0002-pending-design-location.md)（待评审设计随计划承载）、
+[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、
 [ADR 0007](../../../adr/0007-parse-status-semantics.md)（`S1~S7` 条文的重编号对象）
 关联设计：[parsing-pipeline.md](../../../design/parsing-pipeline.md)、[parsing-management.md](../../../design/parsing-management.md)、
 [model-integration.md](../../../design/model-integration.md)、[design/index.md](../../../design/index.md)
@@ -244,7 +252,7 @@
   `docs/history/plans/2026-09/2026-09-23-design-narrative-framework.md`；三篇 `design/` 与
   `project-status.md` 中指向本壳的链接同批改指归档位置。
   **后续提交完成后可在下一轮按 `Delete` 重判并删壳。**
-- 收口顺序按 [ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md) 六步；ARCH-010 证据列登记本轮执行结论。
+- 收口顺序按 [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md) 六步；ARCH-010 证据列登记本轮执行结论。
 
 ### 关闭登记（2026-09-23）
 

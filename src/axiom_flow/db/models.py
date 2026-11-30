@@ -38,8 +38,7 @@ OP_KIND_SYNC = "sync"
 OP_KIND_PURGE = "purge"
 #: 检索索引版本：**本轮建值但无写者**，守护断言该值行数恒 0（索引行语义随检索面立项才定）。
 OP_KIND_INDEX = "index"
-#: 梳理批次流水：行语义已定义（`job_id`＝取证版本、`target_id`＝节点、`result`＝计数），
-#: 但**本轮建值不建写者**（写者随梳理实现批），与 `index` 同受「计数恒 0」守护。
+#: 梳理批次流水：行语义由 `repositories.py` 写入（`job_id`＝取证版本、`target_id`＝`gen_batch`、`result`＝计数）。
 OP_KIND_KP = "kp"
 
 OP_KINDS = (
@@ -186,7 +185,7 @@ class AfOperation(Base):
         String(64),
         nullable=False,
         default="",
-        comment="被操作对象稳定身份：structure 行＝region_id、kp 相关行＝node_id，其余 ''",
+        comment="被操作对象稳定身份：structure 行＝region_id、kp 批次行＝gen_batch，其余 ''",
     )
     intent_key: Mapped[str | None] = mapped_column(
         String(64),

@@ -5,16 +5,17 @@
 最后更新：2026-11-27
 关联 ADR：[ADR 0004](../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、管线归本仓）、
 [ADR 0015](../adr/0015-db-single-source-for-readiness.md)（就绪单源）、
-[ADR 0018](../adr/0018-task-column-bound-and-progress-ban.md)（列宽与进展禁写）
+[ADR 0018](../history/adr/v2/0018-task-column-bound-and-progress-ban.md)（列宽与进展禁写）、
+[ADR 0021](../history/adr/v2/0021-active-task-id-and-section-order.md)（活跃 REQ 直接承载）
 关联设计：[knowledge-analysis.md](../design/knowledge-analysis.md)（`KA-35` 目录正腿的层级口径、
-`KA-39` 身份位、`KA-62` 三级细目折入）、[api.md](../architecture/api.md)（`kp` 路由与响应形状）
-关联 Tracker：docs/trackers/todo.md（PLAN-035 镜像行；请求来源＝QED-Engine 根仓库 REQ-164）
+`KA-39` 身份位、`KA-62` 三级细目折入）、[api.md](../architecture/api-contracts.md)（`kp` 路由与响应形状）
+关联 Tracker：docs/trackers/todo.md（REQ-164 唯一承载行；PLAN-035 仅作历史别名；请求来源＝QED-Engine 根仓库 REQ-164）
 归档判定：待定（重跑读数与回归交付后按 `qed-closeout` 判 Retain/Delete；条文并入 `KA-35`／`KA-39`）
 
 **执行分工**：需求方＝QED-Engine 根仓库；目标项目＝Axiom-Flow；接口面＝`af_kp` 目录行成行后置
 （`depth`／`meta.toc_role`／`meta.toc_kind`）与既有行改判腿（`PATCH /api/v1/kp/nodes/{node_id}`
 扩字段或等价端点，最终形状由本仓定）；评审方＝用户；执行方＝Axiom-Flow；验收标准＝本文件
-「验证与验收」节与台账行 PLAN-035 的 S 条目。
+「验证与验收」节与台账行 REQ-164 的成功标准。
 
 **时间盒**：用户要求本修复耗时不得超过 600 秒。代码实施与自动门禁累计计时，起点为
 2026-11-26 的 Unix epoch `1795673345`，到点立即停止并报告已完成项与剩余项，不默认延长。
@@ -43,7 +44,7 @@ b14 基线读取、改判 demo、模型重跑与四本源行／根侧投影回�
    屏上 §3 为知识点、附录为其他；本仓门禁全绿。根侧读时投影在新形状下逐行回归，不预设恒等；
    b12／b18 的既有投影差异必须单独解释，不得以“源侧修复”替代投影回归。
 
-成功标准条目化判据的正本在 `docs/trackers/todo.md` 的 PLAN-035 行，本壳只承接拆解与证据。
+成功标准条目化判据的正本在 `docs/trackers/todo.md` 的 REQ-164 行，本壳只承接拆解与证据。
 
 ## 范围与非目标
 

@@ -1,4 +1,5 @@
-"""8902 API v1 路由：对外协议适配，返回结构与 schemas 一致（契约 docs/architecture/api.md）。
+"""8902 API v1 路由：对外协议适配，返回结构与 schemas 一致。
+设计关联（DesignRef）：docs/architecture/api-contracts.md
 
 实现状态：Current（af_* 持久化 + 异步 parse-jobs + 分块预览；对照编辑为覆盖层合并）。
 只读端点不依赖模型服务与凭据；仅解析任务经引擎适配器直连模型服务（ADR 0004），且提交期

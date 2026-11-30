@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：v01-mineru
+结论：Historical
+关闭日期：2026-07-29
+承接文档：—
+-->
+
 ﻿# v0.1 MinerU 基线
 
 状态：Historical

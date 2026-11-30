@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-004
+主题：2026-09-20-req080-parse-version-layout
+结论：Achieved
+关闭日期：2026-09-22
+承接文档：parsing-pipeline.md、parsing-management.md、database-design.md、api.md
+-->
+
 # 解析产物按版本划分：versions/&lt;job_id&gt; 落盘与生效指针（req080-parse-version-layout）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-22
-关联 ADR：[ADR 0002](../../../adr/0002-pending-design-location.md)（待评审设计先入 plans/）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型边界与产物落点）、根仓库 [ADR 0014](https://github.com/QED-Engine/qed-engine/blob/main/docs/adr/0014-parsing-ownership-and-model-boundary.md)
+关联 ADR：[ADR 0002](../../adr/v2/0002-pending-design-location.md)（待评审设计先入 plans/）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型边界与产物落点）、根仓库 [ADR 0014](https://github.com/QED-Engine/qed-engine/blob/main/docs/adr/0014-parsing-ownership-and-model-boundary.md)
 关联设计：[parsing-pipeline.md](../../../design/parsing-pipeline.md)、[parsing-management.md](../../../design/parsing-management.md)、[database-design.md](../../../architecture/database-design.md)、[api.md](../../../architecture/api.md)
 关联 Tracker：docs/trackers/todo.md（PLAN-004、REQ-080、ARCH-001/003/004/005/006、PLAN-003、DEFECT-001/003/004/005）
 归档判定：Retain（版本布局的推导依据、根仓库需求对表和未决清单需长期保留，计划壳归档 `docs/history/plans/2026-09/`）
@@ -323,7 +331,7 @@ D-1 re-ingest 补齐 486 张页图并把 39 行 legacy（含第 999 页幽灵行
 
 ## 台账历史归档（2026-09-21 承载契约压缩）
 
-按 [ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md) 决定 4 压缩 todo 行证据列，以下为
+按 [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md) 决定 4 压缩 todo 行证据列，以下为
 PLAN-004、REQ-080、ARCH-004 行被移除的历史日志原文（保留原貌，不回改）。
 
 ### PLAN-004 原证据列

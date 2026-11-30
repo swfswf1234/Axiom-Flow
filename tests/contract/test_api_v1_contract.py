@@ -1502,7 +1502,7 @@ class TestParseJobsEndpoints:
 class TestParseJobListEndpoint:
     """`GET /api/v1/parse-jobs`（PLAN-008 W3）：六态原值、多值 OR 过滤、稳定倒序与过滤后总数。
 
-    契约条文见 `docs/architecture/api.md` ③ 类同名节；存在理由是 8903「任务中心抽屉」要能枚举
+    契约条文见 `docs/architecture/api-contracts.md` ③ 类同名节；存在理由是 8903「任务中心抽屉」要能枚举
     与过滤作业，而 `GET /parse-jobs/{id}` 只能按已知 id 查单个。
     """
 
@@ -2239,6 +2239,47 @@ class TestParseVersions:
             assert len(versions[0]["source_sha256"]) == 64
             assert versions[0]["created_at"] is not None
             assert versions[1]["parsed"] == 2, "继承页计入该版本的已解析页数"
+
+    def test_version_reads_do_not_mutate_rows_or_artifacts(self, tmp_path, monkeypatch):
+        """版本可见性是只读投影：列举、书、页与 manifest 请求不得改库或改产物。"""
+        test_client, session_factory = _build(tmp_path, monkeypatch)
+        with test_client as client:
+            _parsed_book(client)
+            job_id = client.get("/api/v1/books/mathanalysis-b05").json()["active_job_id"]
+            version_dir = self._book_dir(tmp_path) / "versions" / job_id
+            files_before = {
+                path.relative_to(version_dir): path.read_bytes()
+                for path in version_dir.rglob("*")
+                if path.is_file()
+            }
+            with session_factory() as session:
+                rows_before = {
+                    table.name: session.execute(select(table).order_by(*table.primary_key.columns)).all()
+                    for table in AF_TABLES
+                }
+
+            responses = [
+                client.get("/api/v1/books/mathanalysis-b05/versions"),
+                client.get("/api/v1/books/mathanalysis-b05"),
+                client.get("/api/v1/books/mathanalysis-b05/pages/1"),
+                client.get("/api/v1/books/mathanalysis-b05/manifest"),
+            ]
+
+            assert [response.status_code for response in responses] == [200] * 4
+            assert responses[0].json()[-1]["active"] is True
+            with session_factory() as session:
+                rows_after = {
+                    table.name: session.execute(select(table).order_by(*table.primary_key.columns)).all()
+                    for table in AF_TABLES
+                }
+            files_after = {
+                path.relative_to(version_dir): path.read_bytes()
+                for path in version_dir.rglob("*")
+                if path.is_file()
+            }
+
+        assert rows_after == rows_before
+        assert files_after == files_before
 
     def test_edits_are_written_against_the_effective_version(self, tmp_path, monkeypatch):
         """块编辑绑定其所属版本：换版本后旧编辑不污染新解析结果（V7）。"""

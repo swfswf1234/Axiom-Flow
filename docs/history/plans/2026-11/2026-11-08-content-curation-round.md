@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-032
+主题：2026-11-08-content-curation-round
+结论：Achieved
+关闭日期：2026-11-09
+承接文档：knowledge-analysis.md（KA-27／KA-29／KA-36／KA-43／KA-44／KA-45／KA-46／KA-51／KA-57／KA-5
+-->
+
 # 教材内容解析轮：种类审校、点梳理与章文件夹（content-curation-round）
 
 状态：Completed
@@ -6,7 +14,7 @@
 关联 ADR：[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期与管线归属）、
 [ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（就绪单源）、
 [ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（`af_kp` 形状与扩展槽）、
-[ADR 0019](../../../adr/0019-curation-outcome-and-book-kind-columns.md)（书种类与梳理结局位）
+[ADR 0019](../../adr/v2/0019-curation-outcome-and-book-kind-columns.md)（书种类与梳理结局位）
 关联设计：[knowledge-analysis.md](../../../design/knowledge-analysis.md)（`KA-27`／`KA-29`／`KA-36`／`KA-43`／`KA-44`／`KA-45`／`KA-46`／`KA-51`／`KA-57`／`KA-58`／`KA-60`／`KA-61`／`KA-63`／`KA-64`／`KA-65`／`KA-66`）、
 [parsing-pipeline.md](../../../design/parsing-pipeline.md)（`PP-7`~`PP-10` 版面块与 `index`）、
 [api.md](../../../architecture/api.md)（`KpNodeOut`、批次流水与工作区）、

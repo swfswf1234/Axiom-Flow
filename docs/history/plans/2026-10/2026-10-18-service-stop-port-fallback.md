@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-023
+主题：2026-10-18-service-stop-port-fallback
+结论：Achieved
+关闭日期：2026-10-23
+承接文档：api.md ① 生命周期与健康（停止与退出码契约正本）、operations.md（服务启停操作口径）、overview.md（8902 与 8900 的托管
+-->
+
 # 服务停止脚本的端口兜底真停（service-stop-port-fallback）
 
 状态：Completed
 任务类型：B
 最后更新：2026-10-23
-关联 ADR：[ADR 0006](../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）
 关联设计：[api.md](../architecture/api.md) ① 生命周期与健康（停止与退出码契约正本）、[operations.md](../guides/operations.md)（服务启停操作口径）、[overview.md](../architecture/overview.md)（8902 与 8900 的托管边界）
 关联 Tracker：docs/trackers/todo.md（收口批已移出）→ docs/trackers/completed.md 的 PLAN-023 与 REQ-126 两行（2026-10-23 同批关闭；入站请求回执见「承载 REQ-126」节）
 归档判定：Retain（含停止契约的改判依据，关闭时按当时判据归档）

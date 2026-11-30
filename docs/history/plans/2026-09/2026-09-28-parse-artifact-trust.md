@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-019
+主题：2026-09-28-parse-artifact-trust
+结论：Achieved
+关闭日期：2026-11-23
+承接文档：parsing-pipeline.md、parsing-management.md、database-design.md、api.md
+-->
+
 # 解析产物可信与增量重跑实施（parse-artifact-trust）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-23
-关联 ADR：[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0007](../../../adr/0007-parse-status-semantics.md)（`completed` 与激活同一判据；其「产物在位」子句按本次修订继续生效）、[ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（**2026-11-23 就地修订**：DB 管状态、文件系统做完整性核验，状态确认后核验文件合理且必要，不替代状态源）、[ADR 0009](../../../adr/0009-data-root-must-be-explicit.md)（数据根 fail-closed，清点只读不自动创建）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型版本探针归 8900 侧，P1 只消费 `/health` 读数）、[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（承载随步：`af_parse_jobs` 折叠为 `af_operations` 的 `op_kind='parse'` 事件行，语义不变）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0007](../../../adr/0007-parse-status-semantics.md)（`completed` 与激活同一判据；其「产物在位」子句按本次修订继续生效）、[ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（**2026-11-23 就地修订**：DB 管状态、文件系统做完整性核验，状态确认后核验文件合理且必要，不替代状态源）、[ADR 0009](../../../adr/0009-data-root-must-be-explicit.md)（数据根 fail-closed，清点只读不自动创建）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型版本探针归 8900 侧，P1 只消费 `/health` 读数）、[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（承载随步：`af_parse_jobs` 折叠为 `af_operations` 的 `op_kind='parse'` 事件行，语义不变）
 关联设计：[parsing-pipeline.md](../../../design/parsing-pipeline.md)、[parsing-management.md](../../../design/parsing-management.md)、[database-design.md](../../../architecture/database-design.md)、[api.md](../../../architecture/api.md)
 关联 Tracker：docs/trackers/todo.md（PLAN-019 镜像行；承载 ARCH-022；REQ-123 已并案了结，见文末历史节）
 归档判定：Retain（含 P 系列契约草案、逐条判据沿革与 2026-11-23 目标重定义，关闭时归档）

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0004
+主题：0004-v02-http-api-boundary
+结论：Superseded
+关闭日期：2026-07-27
+承接文档：—
+-->
+
 ﻿# ADR 0004：v0.2 HTTP API 与静态工作台边界
 
 状态：Superseded

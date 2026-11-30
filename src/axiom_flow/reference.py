@@ -1,5 +1,7 @@
 """章级检索资料源（PLAN-033 W3）：只用公开只读接口校准术语与定义，不为结论找依据。
 
+设计关联（DesignRef）：docs/design/knowledge-analysis.md、docs/adr/0004-model-boundary-and-pipeline-ownership.md
+
 章腿的模型上下文由两块构成：教材自己的正文与子点总结、以及本模块取回的「检索资料」。
 检索是**增强**而不是事实源：取不到、超时、条目缺失都只返回空表，不阻断生成；教材结论优先。
 

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-016
+主题：2026-09-24-storage-convention-alignment
+结论：Achieved
+关闭日期：2026-09-26
+承接文档：parsing-pipeline.md（PP-3/PP-4/PP-5/PP-6）、
+-->
+
 # 存储规范对齐实施（storage-convention-alignment）
 
 状态：Completed
@@ -6,7 +14,7 @@
 关联 ADR：[ADR 0009](../../adr/0009-data-root-must-be-explicit.md)（本壳 Q4 裁决升格：数据根必须显式配置、仓内 `data/` 去留档区双身份、写入面锁 `parsed/`）；
 入站来源＝根仓库 ADR 0018「数据根顶层白名单与元数据 JSON 岛禁止」（`docs/adr/0018-data-root-whitelist-and-meta-json-ban.md`，跨仓库只读引用、不建相对链接），
 治理沿用 [ADR 0004](../../adr/0004-model-boundary-and-pipeline-ownership.md)（无静默兜底）与
-[ADR 0006](../../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）
+[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）
 关联设计：[parsing-pipeline.md](../../design/parsing-pipeline.md)（PP-3/PP-4/PP-5/PP-6）、
 [overview.md](../../architecture/overview.md)（数据边界与产物布局）、
 [api.md](../../architecture/api.md)（书目枚举）、[database-design.md](../../architecture/database-design.md)
@@ -130,7 +138,7 @@ REQ-095 只出书面判定与回执，本壳是**本仓侧实施**）
 
 ## 关闭与归档
 
-按 [ADR 0006](../../adr/0006-ledger-plan-carrier-contract.md) 六步收口：结论写入本壳「登记与结论」→
+按 [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md) 六步收口：结论写入本壳「登记与结论」→
 ARCH-034 与 PLAN-016 两行压缩并关闭 → 迁移[关闭台账](../../trackers/completed.md) →
 `plans/index.md` 登记去处 → `project-status.md` 刷新 → 全量门禁。归档判定见元数据行：
 执行了 W7 即 **Retain**（数据操作留档），否则 Delete。

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-033
+主题：2026-11-09-chapter-summary-retrieval
+结论：Achieved
+关闭日期：2026-11-23
+承接文档：knowledge-analysis.md（KA-43 点腿与节级总结、KA-45 章腿两段、
+-->
+
 # 章节总结与导读：章级检索增强与点总结改判（chapter-summary-retrieval）
 
 状态：Completed

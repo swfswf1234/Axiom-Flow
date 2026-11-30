@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：service-lifecycle-encoding-fix
+结论：Superseded
+关闭日期：2026-08-18
+承接文档：—
+-->
+
 # 生命周期脚本 `_pid_is_alive` 编码修复（V2-012）
 
 > 归档说明：Superseded（v0.1 版本文档体系对齐，V2-015）。随 service-lifecycle.md 一并归档；

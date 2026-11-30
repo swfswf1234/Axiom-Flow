@@ -1,5 +1,6 @@
 """解析签名与重跑判定：一版产物「用哪一代解析参数跑出来的」由 `af_operations` parse 行的 `parser_signature` 单源自证。
 
+设计关联（DesignRef）：docs/architecture/database-design.md、docs/adr/0015-db-single-source-for-readiness.md
 设计事实源：承载计划 PLAN-019 契约草案 C1（输入集已冻结）与
 [ADR 0015](../../../docs/adr/0015-db-single-source-for-readiness.md)（判定只看库内读数，不看磁盘）。
 

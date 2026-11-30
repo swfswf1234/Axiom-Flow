@@ -1,10 +1,20 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0017
+主题：0017-database-design-eight-chapter-skeleton
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/architecture/database-design.md
+-->
+
 # ADR 0017：数据库设计篇改用根侧八章编号体（骨架体裁分治，取代 ADR 0008 决定 2 的适用范围）
 
-状态：Accepted
-最后更新：2026-10-22
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：`docs/architecture/database-design.md`（章体本身即契约形状）
 关联测试：`tests/contract/test_fixed_document_form.py`（`EIGHT_CHAPTER_SKELETON` 白名单、按体裁的
 追溯段边界、`### <table> 列清单` 与 ORM 双向对账）、`tests/contract/test_architecture_documents.py`
+承接落点：docs/architecture/database-design.md
+承接日期：2026-11-28
 
 ## 背景
 
@@ -17,7 +27,7 @@
   **按章对读**。总纲用的是八章编号体（前言／规则／总览／整体架构／详细设计／同步契约／变更运维／守护），
   且它的三章总览行、4.4 读写矩阵、6.3 路由行是跨项目同步时点名的位置。四段体把这四类内容压进
   「当前契约」一段，对账时只能靠人眼在两篇文档间跳。
-- 用户 2026-10-22 点名要求本篇「按八章结构重新梳理一遍」。[PLAN-024](../history/plans/2026-10/2026-10-21-af-table-family-rebuild.md)
+- 用户 2026-10-22 点名要求本篇「按八章结构重新梳理一遍」。[PLAN-024](../../plans/2026-10/2026-10-21-af-table-family-rebuild.md)
   的「骨架冲突与本案裁决」节当时把这一项记为**未采备选**并写明「若用户后续点名要八章，另批立项」，
   本 ADR 即那一次另批。
 - 不改规则就改文档会直接撞守护：H2 序列逐等校验立即转红。所以这是 `standards/` 的实质规则变更，
@@ -49,7 +59,7 @@
 - **代价**：`architecture/` 不再有一种统一形状，读者需要知道哪篇用哪种骨架；守护从一份白名单变两份，
   追溯段边界也要按文档取；本篇正文内的交叉引用需从「段名」改口为「章名 + 节名」。
 - **缓解**：两种骨架各自被穷举校验，体裁分治的规则正文写进
-  [文档治理规范](../standards/doc-governance.md)「固定文档骨架与可对账契约」节（唯一正文），
+  [文档治理规范](../../../standards/doc-governance.md)「固定文档骨架与可对账契约」节（唯一正文），
   本 ADR 只记录为什么分治；`docs/architecture/index.md` 的登记表标注每篇骨架；
   追溯边界由 `_contract_body()` 按文档名取，不需要人记。
 
@@ -61,5 +71,5 @@
 换成第八章。ADR 0008 决定 1（三体裁元数据）、决定 4（契约表必须可对账）、决定 5（守护只校结构与枚举）、
 决定 6（版本末期统一转正评审）不变，本篇的元数据体裁仍是契约正文类。
 
-标准正文：[文档治理规范](../standards/doc-governance.md)「固定文档骨架与可对账契约」；
-执行承载：[PLAN-024](../history/plans/2026-10/2026-10-21-af-table-family-rebuild.md) 的 W14 节。
+标准正文：[文档治理规范](../../../standards/doc-governance.md)「固定文档骨架与可对账契约」；
+执行承载：[PLAN-024](../../plans/2026-10/2026-10-21-af-table-family-rebuild.md) 的 W14 节。

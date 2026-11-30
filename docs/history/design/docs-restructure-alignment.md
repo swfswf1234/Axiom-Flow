@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：docs-restructure-alignment
+结论：Superseded
+关闭日期：2026-08-21
+承接文档：—
+-->
+
 # 文档体系范本对齐设计（docs-restructure-alignment）
 
 > 归档说明：Superseded（V2-015 执行完毕，2026-08-21）。本任务已按设计落地：architecture/

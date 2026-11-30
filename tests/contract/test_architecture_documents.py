@@ -15,52 +15,20 @@ ARCHITECTURE = ROOT / "docs" / "architecture"
 MERMAID_BLOCK = re.compile(r"```mermaid\s*\n(?P<body>.*?)```", re.DOTALL)
 CURRENT_DOCUMENTS = {
     "overview.md",
-    "api.md",
+    "api-contracts.md",
     "database-design.md",
     "code-map.md",
 }
-# 体裁规则见 docs/adr/0008-fixed-doc-form-and-metadata-genres.md：`code-map.md` 属映射与索引类（只声明
-# `状态`）、`index.md` 属目录索引类，两者都不声明 `实现状态`；本守护只覆盖声明 `实现状态` 的架构正文。
-# 取值事实源：docs/standards/doc-governance.md「元数据」节
-STATUS_DOCUMENTS = {"overview.md", "api.md", "database-design.md"}
-IMPLEMENTATION_STATUSES = {
-    "Not Started",
-    "In Progress",
-    "Implemented",
-    "Verified",
-    "Blocked",
-    "Completed",
-}
-STATUS_LINE_LIMIT = 60
-METADATA_KEYS = (
-    "设计状态",
-    "确认状态",
-    "实现状态",
-    "最后更新",
-    "关联代码",
-    "关联测试",
-    "关联 ADR",
-    "关联 Tracker",
-)
-
-
-def _status_line(document: str) -> str:
-    """取 `实现状态` 一行，并断言它**没有换行续写**（轮次历史不得写进元数据）。"""
-    lines = (ARCHITECTURE / document).read_text(encoding="utf-8").splitlines()
-    index = next(i for i, line in enumerate(lines) if line.startswith("实现状态："))
-    following = lines[index + 1] if index + 1 < len(lines) else ""
-    assert not following.strip() or following.split("：")[0].strip() in METADATA_KEYS, (
-        f"{document}: 实现状态换行续写（日期化过程应写 trackers/completed.md）"
-    )
-    return lines[index].removeprefix("实现状态：").strip()
-
-
-def test_architecture_metadata_declares_legal_bounded_status():
-    """R1：`实现状态` 取值属合法枚举，且单行 ≤60 字。"""
-    for document in STATUS_DOCUMENTS:
-        value = _status_line(document)
-        assert len(value) <= STATUS_LINE_LIMIT, f"{document}: 实现状态 {len(value)} 字"
-        assert value.split("（")[0].strip() in IMPLEMENTATION_STATUSES, f"{document}: {value!r}"
+def test_architecture_metadata_declares_result_document_shape():
+    for document in CURRENT_DOCUMENTS:
+        lines = (ARCHITECTURE / document).read_text(encoding="utf-8").splitlines()
+        metadata = []
+        for line in lines:
+            if line.startswith("## "):
+                break
+            if "：" in line and not line.startswith(("#", ">", "-")):
+                metadata.append(line.split("：", 1)[0])
+        assert metadata == ["设计状态", "关联文档"], f"{document}: {metadata}"
 
 
 def _mermaid(document: str) -> list[str]:
@@ -105,7 +73,7 @@ def test_api_document_declares_interface_categories():
     ④ 类由「未来 RAG·知识图谱预留（无端点）」改名而来（`KA-n` 端点面落地，PLAN-025 W5）：检索与
     向量化仍是无端点预留，正文留在该节末尾的「预留」段，不在这条守护里点名。
     """
-    content = (ARCHITECTURE / "api.md").read_text(encoding="utf-8")
+    content = (ARCHITECTURE / "api-contracts.md").read_text(encoding="utf-8")
     for heading in ("生命周期与健康", "数据查询", "解析结果与 PDF 对照", "知识点梳理"):
         assert heading in content, heading
     for section in (
@@ -127,7 +95,9 @@ def test_database_design_document_declares_af_namespace_and_tables():
     assert "qed" in content
 
 
-def test_architecture_documents_declare_confirmation_status():
+def test_architecture_documents_link_only_stable_documents():
     for document in CURRENT_DOCUMENTS:
         content = (ARCHITECTURE / document).read_text(encoding="utf-8")
-        assert "确认状态：" in content, document
+        assert "关联文档：" in content, document
+        for forbidden in ("确认状态：", "实现状态：", "最后更新：", "关联代码：", "关联测试：", "关联 ADR："):
+            assert forbidden not in content, f"{document}: {forbidden}"

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-08-qwen-vl-plus-trial
+结论：Achieved
+关闭日期：2026-08-16
+承接文档：docs/design/pdf-parsing-and-rendering.md（fallback 通道 §组件职责）
+-->
+
 # 计划 2026-08：qwen-vl-plus 最小闭环实验
 
 状态：Accepted

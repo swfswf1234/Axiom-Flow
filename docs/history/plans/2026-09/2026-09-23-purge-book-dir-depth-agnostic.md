@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：ARCH-026
+主题：2026-09-23-purge-book-dir-depth-agnostic
+结论：Achieved
+关闭日期：2026-09-23
+承接文档：parsing-management.md、api.md
+-->
+
 # 清除端点书目录枚举改深度无关（ARCH-026）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-23
-关联 ADR：[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)（本计划承载台账事实源）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（本计划承载台账事实源）
 关联设计：[parsing-management.md](../../../design/parsing-management.md)、[api.md](../../../architecture/api.md)
 关联 Tracker：docs/trackers/todo.md（PLAN-011、ARCH-026）
 归档判定：Delete（条文并入 `api.md`/`code-map.md`/`operations.md`，红灯用例进默认门禁；无不可替代证据）

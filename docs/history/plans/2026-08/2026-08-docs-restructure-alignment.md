@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-08-docs-restructure-alignment
+结论：Achieved
+关闭日期：2026-08-21
+承接文档：docs/design/docs-restructure-alignment.md（本计划的设计事实源）
+-->
+
 # 计划 2026-08：文档体系范本对齐（V2-015）
 
 > 归档说明：Completed（2026-08-21，V2-015 关闭）。正文为执行事实源，关闭后按文档规范归档

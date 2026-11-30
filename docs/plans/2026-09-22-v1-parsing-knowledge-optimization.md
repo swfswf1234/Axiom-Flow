@@ -1,26 +1,57 @@
-# V1.0 解析与知识库优化轮（v1-parsing-knowledge-optimization）
+# 知识库建立与优化轮（Milvus 向量检索探索）
 
 状态：Accepted
-任务类型：B
-最后更新：2026-11-02
-关联 ADR：无新增（登记来源＝根仓库 ARCH-025 滚动壳「REQ-089 第一批调研承接」节的 DeepTutor 对照调研结论；治理沿用 [ADR 0006](../adr/0006-ledger-plan-carrier-contract.md) 一任务一承载）
-关联设计：[parsing-pipeline.md](../design/parsing-pipeline.md)、[parsing-management.md](../design/parsing-management.md)、[database-design.md](../architecture/database-design.md)、[api.md](../architecture/api.md)
-关联 Tracker：docs/trackers/todo.md（PLAN-009 镜像行；承载 ARCH-021、ARCH-022/023；ARCH-011 已于 2026-09-30 在本壳承载节关闭，终态见 completed.md）
-归档判定：Retain（滚动登记与逐条实施里程碑证据，关闭时按当时里程碑归档）
+任务类型：C
+最后更新：2026-11-27
+关联 ADR：[ADR 0001](../adr/0001-v2-exploration-direction.md)（探索方向）、[ADR 0002](../history/adr/v2/0002-pending-design-location.md)（待评审设计留 plans/）、[ADR 0004](../adr/0004-model-boundary-and-pipeline-ownership.md)（模型与管线边界）、[ADR 0006](../history/adr/v2/0006-ledger-plan-carrier-contract.md)（承载契约）、[ADR 0021](../history/adr/v2/0021-active-task-id-and-section-order.md)（活跃 REQ 直接承载）
+关联设计：[parsing-pipeline.md](../design/parsing-pipeline.md)、[knowledge-analysis.md](../design/knowledge-analysis.md)、[model-integration.md](../design/model-integration.md)、[api.md](../architecture/api-contracts.md)、[database-design.md](../architecture/database-design.md)、[overview.md](../architecture/overview.md)
+关联 Tracker：docs/trackers/todo.md（REQ-199 唯一承载行）
+归档判定：Retain（探索读数、样本指纹与采纳/否决结论）
 
-> **登记沿革**：2026-09-22 用户裁决——根仓库「Axiom-Flow（V1.0）优化轮（ARCH-025）」的优化项
-> 下沉本仓库登记，作为**本仓库后续 1.0 版本的任务**；本轮**只立项登记，不排实施**。
-> 优化项清单与判定（吸收/改造/拒绝）源自根仓库对 `DeepTutor`（第三方开源项目，只读参照）
-> 的三切片调研，证据路径已随条目抄录于此。
+> **2026-11-27 当前轮重定**：按用户裁决，本壳从「v1.0 解析与知识库优化登记」重定为
+> **知识库建立与优化轮（Milvus 向量检索探索）**。当前只做初步探索规划：冻结样本、基线、评测维度、
+> 预算与采纳门槛，不预设 Milvus 为最终方案，不把未评审草案写入 `design/`。下文 2026-09-22 至
+> 2026-11-02 的登记与判定保留为历史来源；与当前范围冲突时，以本节和「当前轮探索契约」为准。
 
-> **2026-11-02 判定轮（任务清理；用户裁决＝检索线移出 v1.0 本轮）**：本壳把「向量化 + 检索服务」
-> 两段从**目标形态、成功标准、范围、终验与关闭条件**五处一并摘出，改由
-> [roadmap.md](../trackers/roadmap.md)「分块与向量检索」条与长期行 `ARCH-012` 承接独立立项评审
-> （立项前须先冻结检索配方与端点契约，判据由该轮自设，本壳不再持有检索终验）。R 系列逐条
-> `状态` 按当代代码实况改判（取证见「R 系列逐条判定（2026-11-02 取证）」节）。
-> **本轮只改判据与状态措辞，零 `src/`/`tests/` 改动、未触数据根与真实库。**
+## 当前轮探索契约（2026-11-27）
+
+**目标**：用可复现的小样本回答三个问题——现有 blocks/chunks 是否适合直接进入向量索引；Milvus 相较
+现有文件产物与轻量检索方案是否值得引入；8902 检索端点应回传哪些页块溯源字段。本轮终点是**采纳/否决
+结论与下一轮设计输入**，不是生产级检索上线。
+
+**探索假设**：
+
+| 编号 | 假设 | 验证方式 | 否决条件 |
+| --- | --- | --- | --- |
+| H1 | blocks/chunks 的 `block_refs` 足以支撑页块级回溯 | 对冻结样本逐条核对索引记录与源块 | 出现无法定位的命中或锚点漂移 |
+| H2 | 纯向量或向量＋BM25＋RRF 能稳定优于关键词基线 | 固定查询集比较 Recall@k、MRR、延迟与资源占用 | 相对基线无稳定提升或成本不可接受 |
+| H3 | 索引版本可用签名管理且旧版可读可回滚 | 换签名追加新版本并回读旧版 | 需要破坏性重建或旧版不可回读 |
+
+**样本与基线**：样本从已有解析产物中冻结，记录书名、版本、页范围、块数量与内容哈希；默认只读，
+不扫描真实数据根。基线先复用现有 chunks 与确定性关键词匹配，再比较纯向量和混合检索。外部模型/工具
+实验前另行冻结假设、样本哈希、调用预算与采纳门槛。
+
+**评测维度**：Recall@k、MRR、页块回溯完整率、索引构建时间、查询延迟、内存/磁盘占用、版本切换与
+回滚成本。阈值在 W1 冻结，不在实验中随结果回调。
+
+**工作项**：
+
+| 条目 | 内容 | 状态 |
+| --- | --- | --- |
+| W1 | 冻结样本、查询集、基线实现与评测阈值；记录产物哈希 | 待开始 |
+| W2 | 验证 blocks/chunks 到索引记录的字段映射与页块回溯 | 待开始 |
+| W3 | 对比纯向量、向量＋BM25＋RRF 与关键词基线 | 待开始 |
+| W4 | 验证索引签名、版本追加、旧版回读与回滚 | 待开始 |
+| W5 | 形成 8902 检索端点草案与采纳/否决建议，交用户裁决 | 待开始 |
+
+**决策门**：G1＝样本与阈值冻结后才可调用外部工具；G2＝至少两种配方在同一查询集上完成对比；
+G3＝用户确认采纳后才把检索契约晋升 `design/` 并排实施。任一门外未满足，本计划保持 Accepted，不进入实现。
+
+**当前轮关闭**：W1~W5 形成可复现读数与采纳/否决建议并经用户裁决后，REQ-199 整行迁入 `completed.md`，本计划按 `Retain` 归档；采纳的契约晋升 `design/`，否决的结论保留理由与样本指纹。下方历史关闭条件只追溯原 v1.0 范围。
 
 ## 目标与成功标准
+
+> **历史登记说明**：以下保留 2026-09-22 至 2026-11-02 的 v1.0 条目与判定，用于追溯解析面和知识库面的既有结论；当前轮范围、成功标准与决策门只认「当前轮探索契约（2026-11-27）」。
 
 **目标（V1.0 形态）**：产物从「解析出来」升级为「大模型易消费」：
 
@@ -112,7 +143,7 @@ bridge（P4 暂缓）；查询改写（P 系外 R5 后置，问答面归根仓�
 | R2 | 块级单元 + 页/块序号锚点 | `src/axiom_flow/schemas.py:284-309`（`BlockRef`／`ChunkParams`／`Chunk.block_refs`）、`src/axiom_flow/normalize/chunking.py:94-115`（`flush()` 构造 `BlockRef(page, index)` 并挂 `block_refs`） | **已达成**。原措辞的 `self_ref="blocks.json#/{index}"` 是 DeepTutor 的字面形态，我方等价物为 `block_refs`；只改判据用字，不改事实 |
 | R4 | 以 blocks 为切分单元、公式/定理块原子性 | `normalize/chunking.py:20-21`（`_SKIP_TYPES`／`_ATOMIC_TYPES = {FORMULA, TABLE}`）、`:66-69`（HEADING 起新块，段落不跨标题腰斩）、`:70-78`（原子块独立成段）、`schemas.py:46-58`（`BlockType` 十值闭集） | **前半条已达成**；「定理」半条**无载体**——`BlockType` 十值里没有 theorem 值，判据在此不可判定 |
 | R1 | 索引版本行 + 签名列 | `db/models.py:181-186`（`embedding_signature`，comment 明写「本轮建列不建写者…守护断言计数恒 0」）、`db/models.py:141-143`（`op_kind` 闭集九值在册）＋ `db/repositories.py:6-9`（其中 `ingest`/`sync`/`purge`/`confirm`/`index` **五值建值不建写者**，与 `embedding_signature` 同处置）、`tests/unit/test_db.py:1163-1167`（`test_embedding_signature_stays_empty`） | **承载形状已定并已建列，写者未建** ⇒ 该条唯一未满足的部分是写入者，而写入者的设计属检索线自身 ⇒ 与 R3 同轮立项，但**列已在此、不会重复立法** |
-| R3 | 混合检索端点可检索 + top_k clamp | `docs/architecture/api.md:829-832`（「检索与向量化仍不开放…`GET /api/v1/search` 待检索任务立项后按 ADR 流程登记」）、端点总表 29 条零检索行、全 `src` 零检索实现 | **未实现，且本轮不实现** ⇒ 移出。原 v0/v1/v2 三阶段联调判据由 roadmap 检索线立项轮自设 |
+| R3 | 混合检索端点可检索 + top_k clamp | `docs/architecture/api-contracts.md:829-832`（「检索与向量化仍不开放…`GET /api/v1/search` 待检索任务立项后按 ADR 流程登记」）、端点总表 29 条零检索行、全 `src` 零检索实现 | **未实现，且本轮不实现** ⇒ 移出。原 v0/v1/v2 三阶段联调判据由 roadmap 检索线立项轮自设 |
 
 - **对 ARCH-021 聚合行的连带效果**（台账随步待并发批次提交后落地）：其关闭判据里的
   「且 b05 全链路检索命中、命中可回溯到页与块」一半属未立项线的终验，应据此摘除检索命中半句，
@@ -158,7 +189,7 @@ bridge（P4 暂缓）；查询改写（P 系外 R5 后置，问答面归根仓�
   表族 + `alembic_version`）与数据根前后指纹 → 按需「先清后建」（`POST /api/v1/admin/purge`，双确认、
   作用域限 `parsed/`）→ 逐本串行 ingest + 全本解析（**同一时刻只容一个 MinerU 占用**，排他判据＝
   `:5002/health` 的 queued+processing==0）→ 逐本核对与只读复跑 → 差异复核。临时件与窗口证据落仓库根
-  `tmp/`（[ADR 0012](../adr/0012-workspace-directory-hygiene.md)），长命回滚锚点落
+  `tmp/`（[ADR 0012](../history/adr/v2/0012-workspace-directory-hygiene.md)），长命回滚锚点落
   `<QED_DATA_ROOT>/backups/`。环境侧（容器/GPU/WSL 容量）归根仓库 8900 `scripts/image-model/`，
   本仓库只连不停、不据此调业务参数。
 - **状态**：`Closed`（2026-09-30）。todo 已删除 ARCH-011 行及其所在「后续待做」节（该行是该节唯一

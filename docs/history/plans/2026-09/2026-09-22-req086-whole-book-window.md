@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：REQ-086
+主题：2026-09-22-req086-whole-book-window
+结论：Achieved
+关闭日期：2026-09-22
+承接文档：parsing-pipeline.md、model-integration.md
+-->
+
 # 全本解析按页窗口分块提交与空白页合法化（REQ-086 / REQ-087）
 
 状态：Completed

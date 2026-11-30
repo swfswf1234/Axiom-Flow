@@ -1,15 +1,20 @@
 # 归档设计文档索引
 
-状态：Historical
-最后更新：2026-08-21
+状态：Current
+归档日期：历史批次（W40 口径回填 2026-11-30）
 
-本目录保存 v0.1 版本文档体系对齐（V2-015，根仓库 ADR 0010 范本）中使命完成、标 Superseded
-的设计文档。完整旧文件优先通过不可变 Git commit 恢复；历史资料不得作为当前设计或操作依据。
+> W40 归档索引：本表只导航已关闭归档，详情与判据回正文；摘要卡在正文头部，超过 50 KB 的文件附 `.summary.md`。查询顺序：L1 → L2 → 摘要卡 → 正文证据锚。
 
-| 文档 | 原位置 | 归档原因 | 当前承接 |
-| --- | --- | --- | --- |
-| [PDF 解析与渲染（v2 探索基线）](pdf-parsing-and-rendering.md) | `docs/design/` | v2 探索基线，v0.1 对齐时拆分 | `docs/design/parsing-pipeline.md`（解析管线）、`docs/architecture/api.md`（API 契约） |
-| [8902 集成契约与联调对齐](8902-integration-contract.md) | `docs/design/` | 联调契约完成使命，契约正文固定化 | `docs/architecture/api.md` |
-| [服务生命周期脚本设计](service-lifecycle.md) | `docs/design/` | 生命周期契约固定化 | `docs/architecture/api.md` ①生命周期与健康 |
-| [生命周期脚本 `_pid_is_alive` 编码修复](service-lifecycle-encoding-fix.md) | `docs/design/` | 随 service-lifecycle 一并归档 | `docs/architecture/api.md` ①生命周期与健康 |
-| [文档体系范本对齐设计](docs-restructure-alignment.md) | `docs/design/` | 本任务设计文档，执行完毕使命完成 | 本仓库文档体系（ADR 0010 范本） |
+只导航 Superseded 设计；当前设计见 [design 索引](../../design/index.md)。
+
+## 设计（按文件名）
+
+| 任务ID | 主题 | 结论 | 关闭日期 | 承接文档 | 文件 |
+| --- | --- | --- | --- | --- | --- |
+| — | 8902-integration-contract | Superseded | 2026-08-16 | — | [8902-integration-contract.md](8902-integration-contract.md) |
+| — | af-books-sync | Archived | 2026-09-11 | — | [af-books-sync.md](af-books-sync.md) |
+| — | docs-restructure-alignment | Superseded | 2026-08-21 | — | [docs-restructure-alignment.md](docs-restructure-alignment.md) |
+| — | model-mode-config | Achieved | 2026-09-11 | — | [model-mode-config.md](model-mode-config.md) |
+| — | pdf-parsing-and-rendering | Superseded | 2026-08-16 | — | [pdf-parsing-and-rendering.md](pdf-parsing-and-rendering.md) |
+| — | service-lifecycle-encoding-fix | Superseded | 2026-08-18 | — | [service-lifecycle-encoding-fix.md](service-lifecycle-encoding-fix.md) |
+| — | service-lifecycle | Superseded | 2026-08-17 | — | [service-lifecycle.md](service-lifecycle.md) |

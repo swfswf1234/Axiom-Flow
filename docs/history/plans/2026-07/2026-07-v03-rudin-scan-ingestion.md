@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-v03-rudin-scan-ingestion
+结论：Achieved
+关闭日期：2026-07-29
+承接文档：docs/design/document-pipeline.md、docs/design/evaluation-governance.md
+-->
+
 # v0.3 Rudin 20 页 OCR 真实试跑
 
 状态：Completed

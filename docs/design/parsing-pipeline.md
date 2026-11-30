@@ -11,7 +11,7 @@
 > **本篇回答的唯一问题**：一份 PDF 怎样变成可消费的产物，以及**什么算合格**。
 > 状态流转与职责分段归 [parsing-management.md](parsing-management.md)；如何与模型服务对话归
 > [model-integration.md](model-integration.md)。端点形状的唯一事实源是
-> [api.md](../architecture/api.md)，表结构是 [database-design.md](../architecture/database-design.md)，
+> [api.md](../architecture/api-contracts.md)，表结构是 [database-design.md](../architecture/database-design.md)，
 > 模块清单是 [code-map.md](../architecture/code-map.md)——本篇不复制它们，只写产物怎么来、
 > 合格怎么判。
 
@@ -29,7 +29,7 @@
 **非目标（各归其主）**：
 
 - 任务与书目状态机、af_* 列语义、端点契约 → [parsing-management.md](parsing-management.md) 与
-  [architecture/](../architecture/api.md)。
+  [architecture/](../architecture/api-contracts.md)。
 - 引擎选择规则、三段式提交协议、超时与重试层、占用闸门 → [model-integration.md](model-integration.md)。
 - 模型文件、容器启停与推理调参（`processing_window_size` 等）→ 根仓库 8900（[ADR 0004](../adr/0004-model-boundary-and-pipeline-ownership.md)）；
   本仓库只连接、不感知。
@@ -45,9 +45,9 @@
 
 | 事项 | 本篇管 | 不管（事实源） |
 | --- | --- | --- |
-| 产物目录与文件 | 布局、命名、原子写入、版本目录与播种 | 清单字段与响应形状：[api.md](../architecture/api.md) |
+| 产物目录与文件 | 布局、命名、原子写入、版本目录与播种 | 清单字段与响应形状：[api.md](../architecture/api-contracts.md) |
 | 统一 blocks 格式 | 类型集合、坐标空间换算、可见丢弃、对账不变式 | 表结构与列：[database-design.md](../architecture/database-design.md) |
-| 知识块 | 切分规则与溯源字段 | 端点参数与实时重算：[api.md](../architecture/api.md) |
+| 知识块 | 切分规则与溯源字段 | 端点参数与实时重算：[api.md](../architecture/api-contracts.md) |
 | 合格判据 | 质量信号含义、验收判据 | 状态机与结局分列：[parsing-management.md](parsing-management.md) |
 | 引擎调用形状 | 窗口切分与页号还原的**产物侧后果** | 协议、超时、重试、闸门：[model-integration.md](model-integration.md) |
 | 模块职责 | 不维护 | 路径、DesignRef、状态：[code-map.md](../architecture/code-map.md) |
@@ -185,7 +185,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | PP-3 | **页文件名只有一种格式**：`p<NNNN>.png` / `p<NNNN>.md` / `p<NNNN>.blocks.json`，`NNNN` = 页码 1 基四位零填充，由 ingest 首建，解析写入与 API 读取沿用同一格式 | 边界：版本内页图与根页图同名同内容 | `ingest/importer.py` 首建、`orchestrator/pipeline.py:_write_page_artifacts` 与 `api/main.py` 沿用 → `tests/unit/test_ingest.py` |
 | PP-4 | **原子落盘、无搬迁阶段**：任何产物写入都是「临时文件 → 校验 → 原子替换」，不留半成品；版本目录从**第一页产物写入起**就是目标目录；崩溃/被 kill 留下的瞬态残留（`.tmp-`/`.old-` 三式）由 `warn_transient_residue` 在**启动期与管理面清除路径计数告警**（只告警不清；重清归版本就绪判据） | 不存在「先写别处、成功末尾再搬」——那会与 PP-13 的页级持久化不变式冲突 | `ingest/artifacts.py` 原子写入 + `version_dir_for()` + `is_transient_name`/`warn_transient_residue` → `tests/unit/test_ingest.py`（三式识别与扫描）、`tests/contract/test_api_v1_contract.py`（两路径告警） |
-| PP-5 | **数据根双闸：单段名 + 根内路径**：`domain_id`、`course_id`、`book_id`、`job_id` 必须是安全单段（拒绝 `/`、`..`、前导点与空串；`domain_id`/`course_id` 允许空表示未归属），违规在 schema 层 422；源 PDF 与全部落盘路径必须位于 `QED_DATA_ROOT` 之内（`resolve_source_pdf` 对绝对路径同样受限） | 写盘前经 `ingest/artifacts.ensure_within()` 纵深防御（符号链接与 `..` 归一化后仍受限）；数据根唯一事实源是 `config.load_settings().data_dir`，且它**必须显式配置**——缺 `QED_DATA_ROOT` 即启动期报错，不静默回退到仓内目录（[ADR 0009](../adr/0009-data-root-must-be-explicit.md)），仓内 `data/` 已退役、永不作数据根候选（[ADR 0012](../adr/0012-workspace-directory-hygiene.md) 决定 2） | `ingest/artifacts.py:ensure_safe_segment/ensure_within`、`schemas.py` → `tests/unit/test_schemas.py`、`tests/unit/test_ingest.py` |
+| PP-5 | **数据根双闸：单段名 + 根内路径**：`domain_id`、`course_id`、`book_id`、`job_id` 必须是安全单段（拒绝 `/`、`..`、前导点与空串；`domain_id`/`course_id` 允许空表示未归属），违规在 schema 层 422；源 PDF 与全部落盘路径必须位于 `QED_DATA_ROOT` 之内（`resolve_source_pdf` 对绝对路径同样受限） | 写盘前经 `ingest/artifacts.ensure_within()` 纵深防御（符号链接与 `..` 归一化后仍受限）；数据根唯一事实源是 `config.load_settings().data_dir`，且它**必须显式配置**——缺 `QED_DATA_ROOT` 即启动期报错，不静默回退到仓内目录（[ADR 0009](../adr/0009-data-root-must-be-explicit.md)），仓内 `data/` 已退役、永不作数据根候选（[ADR 0012](../history/adr/v2/0012-workspace-directory-hygiene.md) 决定 2） | `ingest/artifacts.py:ensure_safe_segment/ensure_within`、`schemas.py` → `tests/unit/test_schemas.py`、`tests/unit/test_ingest.py` |
 | PP-6 | **不写数据根 `tmp/`，瞬态只有两种形态且用完即清**：引擎提交/轮询/取结果的全部中间产物只存在于内存（HTTP 响应字节 → 解析后的结构），本服务落在磁盘上的瞬态文件仅①产物同目录隐藏临时文件（`.<name>.tmp-<hex>`、交换垃圾 `.<book>.old-<hex>`）②ingest 的兄弟隐藏暂存目录（`.<book_id>.tmp-<hex>`），两者在 `finally` 里清理；因此数据根顶层恒只出现白名单四区，`tmp/axiom-flow/<job_id>/` 永不出现 | 该目录一旦存在即视为缺陷（曾按 v1 习惯把它记作「未实现的暂存目录」，属设计表述错误，根仓库已按实况删除该虚构约定）。瞬态以点开头，`manifest` 与读取端天然排除，故**崩溃或被 kill 导致的残留不改变产物语义**，但可用 `.tmp-`/`.old-` 前缀机械识别（已实现启动期与管理面清除路径的计数告警，见 `PP-4`）；残留的清理语义归版本就绪判据（`PP-4`） | `ingest/artifacts.py:atomic_write_text/atomic_write_bytes`、`ingest/importer.py:ingest_book/_swap_root_view` → `tests/contract/test_api_v1_contract.py`（数据根顶层只有 `raw/`+`parsed/`） |
 
 #### 版面块归一
@@ -226,7 +226,7 @@ flowchart LR
 
 | 编号 | 守则（结论 ＋ 判据） | 理由／例外／边界 | 实现落点 → 守护测试 |
 | --- | --- | --- | --- |
-| PP-21 | **区域驱动页解析：一框一裁剪一提交、一框至多一块**：有人工待识别框（`af_operations` 的 `structure` 意图行中 `payload.op='add'`）的页逐框解析——管线按框 bbox（原页图像素坐标，与 PP-7 同基准）裁剪页图，每框一次 `parse_page`，每次提交独立计超时并先过单一占用闸门（[ADR 0010](../adr/0010-page-regions-are-parse-inputs.md) 决定 4）；该页**不提交整页检测**，框间空隙不成块。框内块先按声明的坐标空间以**裁剪图尺寸**逐轴映射（PP-8），再按裁剪原点平移回原页图坐标系——平移由编排侧完成，归一化侧不知裁剪。框内归一：单个存活块保持原类型与必需字段；多个存活块按阅读序拼接为一个 `paragraph`（文本取各块 markdown 渲染的拼接，公式保留定界符），bbox 取各块并集并夹在框内；无识别内容的框不出块，页质量信号按可见计数暴露（PP-9），不静默丢框。页内块数组按阅读序（`(y0, x0)` 字典序）排列并编 `index`/`order`；验收判据「画 3 框 → 恰 3 块」按有内容的框逐框成块成立 | 逐框过闸门：每框都是独立的模型提交，占用可能在框间变化，串行纪律与 PP-11 的窗口间探活同源。失败域：单框重试 1 次仍 `EngineError` 时**整页**记 `failed`（错误文本点名框序与 `region_id`）——缺框的页不满足一框一块，是半页产物，不落盘。边界：`delete`/`merge` 意图不改解析写面（重解析后的 IoU 重锚定属读投影）；框数上限与受理前 422 归受理面（[api.md](../architecture/api.md)）；无人工框的页与整本未声明框时回落默认检测路径——回滚面只是任务入口的分支，不动产物与版本语义 | `orchestrator/pipeline.py`（区域驱动分支 `_handle_region_page`，读人工框经 `db/repositories.py:OperationRepository.list_regions_for_book`） → `tests/unit/test_orchestrator.py`（`TestRegionDrivenParse`：每框一提交／一框至多一块／单框失败整页判 failed／无框页回落／全本带框页路由／逐框闸门）、`tests/contract/test_api_v1_contract.py`（框数受理前 422） |
+| PP-21 | **区域驱动页解析：一框一裁剪一提交、一框至多一块**：有人工待识别框（`af_operations` 的 `structure` 意图行中 `payload.op='add'`）的页逐框解析——管线按框 bbox（原页图像素坐标，与 PP-7 同基准）裁剪页图，每框一次 `parse_page`，每次提交独立计超时并先过单一占用闸门（[ADR 0010](../adr/0010-page-regions-are-parse-inputs.md) 决定 4）；该页**不提交整页检测**，框间空隙不成块。框内块先按声明的坐标空间以**裁剪图尺寸**逐轴映射（PP-8），再按裁剪原点平移回原页图坐标系——平移由编排侧完成，归一化侧不知裁剪。框内归一：单个存活块保持原类型与必需字段；多个存活块按阅读序拼接为一个 `paragraph`（文本取各块 markdown 渲染的拼接，公式保留定界符），bbox 取各块并集并夹在框内；无识别内容的框不出块，页质量信号按可见计数暴露（PP-9），不静默丢框。页内块数组按阅读序（`(y0, x0)` 字典序）排列并编 `index`/`order`；验收判据「画 3 框 → 恰 3 块」按有内容的框逐框成块成立 | 逐框过闸门：每框都是独立的模型提交，占用可能在框间变化，串行纪律与 PP-11 的窗口间探活同源。失败域：单框重试 1 次仍 `EngineError` 时**整页**记 `failed`（错误文本点名框序与 `region_id`）——缺框的页不满足一框一块，是半页产物，不落盘。边界：`delete`/`merge` 意图不改解析写面（重解析后的 IoU 重锚定属读投影）；框数上限与受理前 422 归受理面（[api.md](../architecture/api-contracts.md)）；无人工框的页与整本未声明框时回落默认检测路径——回滚面只是任务入口的分支，不动产物与版本语义 | `orchestrator/pipeline.py`（区域驱动分支 `_handle_region_page`，读人工框经 `db/repositories.py:OperationRepository.list_regions_for_book`） → `tests/unit/test_orchestrator.py`（`TestRegionDrivenParse`：每框一提交／一框至多一块／单框失败整页判 failed／无框页回落／全本带框页路由／逐框闸门）、`tests/contract/test_api_v1_contract.py`（框数受理前 422） |
 | PP-22 | **读面作用域＝已解析页最多的可见版本**：可见＝版本目录存在、任务已离开 `queued`/`running`、`af_pages` 有 `parsed` 行、且任务创建时刻不早于 `af_books.ingested_at`（重 ingest 前的老版本不算可见）；候选按 `parsed` 数取最大，并列时 `active_job_id` 优先、再按创建序取最新。唯一入口 `orchestrator/versions.py:resolve_visible_version()`，读面（`api/main.py:_read_scope`）与解析基线（PP-15）共用 | 未激活的 `partial`／`failed` 版本里已落盘的页因此可读；`active_job_id` 非空而目录缺失仍显式 404 不回落。**激活门槛不变**（仍是本次目标页齐备，PP-14），「部分可读」不等于「已生效」；补页任务激活后继承基线版本，激活成功后删除被替换版本与基线版本目录 | `orchestrator/versions.py`、`api/main.py:_read_scope()`、`orchestrator/pipeline.py`（基线与 `_retire_replaced_version` 调用） → `tests/contract/test_api_v1_contract.py:TestPartialVersionReadFace` |
 | PP-23 | **批量取页＝同一可见版本内的逐页可归因读取**：`POST /books/{book_id}/pages/batch` 收 1–32 个互不重复的 1 基页号，一次请求只调一次 `_read_scope` 并回显实际 `job_id`／`scope`；请求级空集、超上限、重复、越界或字段非法整体 422，合法请求整体 200。逐页只接受本作用域 `af_pages.status='parsed'` 且 blocks 与 Markdown 都在位并可读的页，成功项复用既有 `PageData` 投影；无页行、未解析、缺产物、坏产物分别返回 `missing`／`not_parsed`／`artifact_missing`／`invalid_artifact` 与 `data=null`，不拿根视图补缺、不改写 DB。既有单页端点不增加 DB 状态门，校验与响应不变 | 批量入口消除整章逐页 HTTP 往返，同时保留 PP-22 的 partial／failed 可读边界与 ADR 0015 的「DB 状态＋文件核验」分工；页级失败不伪装成整批 HTTP 失败，也不把坏产物静默变成空白页 | `api/main.py:_read_scope()`、批量端点与共用页投影；`schemas.py:PageBatchRequest/PageBatchResult/PageBatchOut` → `tests/contract/test_api_v1_contract.py:TestPageBatchEndpoint` |
 

@@ -1,6 +1,6 @@
 """
 模块职责：验证活跃计划的命名、元数据、生命周期状态及计划索引边界保持一致。
-设计关联（DesignRef）：docs/standards/task-lifecycle.md
+设计关联（DesignRef）：docs/trackers/todo.md、docs/guides/development.md、docs/standards/doc-governance.md
 实现状态：Current
 被测代码：docs/plans
 守护面：计划与任务治理
@@ -86,3 +86,13 @@ def test_plan_index_is_navigation_only_and_routes_status_to_todo():
     assert "| 状态 |" not in index
     for filename in _active_plans():
         assert filename not in index
+    todo = (ROOT / "docs" / "trackers" / "todo.md").read_text(encoding="utf-8")
+    active_ids = re.findall(r"^\| (REQ-\d+) \|", todo, re.MULTILINE)
+    assert active_ids
+    for task_id in active_ids:
+        assert not re.search(rf"\b{task_id}\b", index), task_id
+    closure = index.split("## 关闭登记", 1)[1].strip().splitlines()
+    assert closure[0] == "| 计划 | 归档判定 | 归档去向 | 关闭证据 |"
+    assert all(line.startswith("|") for line in closure)
+    for marker in (r"\bW\d+\b", r"\bS\d+\b", "真库", "真模型", "dry-run", "qed_test", "sha256"):
+        assert not re.search(marker, index, re.IGNORECASE), marker

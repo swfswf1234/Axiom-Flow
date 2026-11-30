@@ -1,5 +1,6 @@
 """后台任务执行器：单 worker 线程池，任务在独立 Session 中执行并落库。
 
+设计关联（DesignRef）：docs/architecture/api-contracts.md、docs/design/parsing-pipeline.md、docs/design/knowledge-analysis.md
 设计事实源：`docs/design/parsing-pipeline.md`（错误处理与质量验收）、
 `docs/design/knowledge-analysis.md`（`KA-4` 的跨书不并发与 `KA-27` 的批次流水）。
 - `background=True`（服务默认）：串行后台执行，避免并发压垮本地模型服务；

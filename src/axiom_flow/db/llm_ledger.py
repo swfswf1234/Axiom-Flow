@@ -1,5 +1,7 @@
 """共享表 `qed_llm_calls` 的追加写通路：梳理批次的每次模型调用留一行账（`KA-23`）。
 
+设计关联（DesignRef）：docs/design/knowledge-analysis.md、docs/architecture/database-design.md、docs/adr/0020-shared-table-write-and-llm-accounting-boundary.md
+
 本组件对这张表**只有一条 INSERT**——表结构、审核两列与检索面归根仓库 8900，改形状走 ADR 不走这里。
 不建 ORM 模型、不进 `Base.metadata`：`af_` 表族守护扫的就是元数据，把共享表挂上去等于认领它。
 

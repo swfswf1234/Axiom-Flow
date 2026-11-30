@@ -1,10 +1,18 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-044
+主题：2026-11-22-dsh-skill-placement
+结论：Achieved
+关闭日期：2026-11-26
+承接文档：无（技能正本是过程载体，不是设计契约；语义事实源在 docs/standards/）
+-->
+
 # DSH 治理技能落位（本地技能正本入 rank 100）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-26
-关联 ADR：[ADR 0012](../../../adr/0012-workspace-directory-hygiene.md)（工作区目录卫生：新增受管目录须登记）、
-[ADR 0003](../../../adr/0003-standards-governance-alignment.md)（治理模式对齐）
+关联 ADR：[ADR 0012](../../adr/v2/0012-workspace-directory-hygiene.md)（工作区目录卫生：新增受管目录须登记）、
+[ADR 0003](../../adr/v2/0003-standards-governance-alignment.md)（治理模式对齐）
 关联设计：无（技能正本是过程载体，不是设计契约；语义事实源在 `docs/standards/`）
 关联 Tracker：docs/trackers/completed.md 的 PLAN-044／REQ-125 关闭行（技能治理线）
 归档判定：Retain（受控差异对照表是不可再生的判据证据）
@@ -43,12 +51,12 @@
 
 ## 前置条件
 
-- [ADR 0012](../../../adr/0012-workspace-directory-hygiene.md) 决定 1 已定「仓库根 `tmp/` 是唯一临时区」；
+- [ADR 0012](../../adr/v2/0012-workspace-directory-hygiene.md) 决定 1 已定「仓库根 `tmp/` 是唯一临时区」；
   新增 `.dsh/skills/` 是**受管目录**而非临时区，须在 `overview.md` 目录卫生节与本计划同时登记，
   否则与「目录卫生」口径冲突。
 - 用户 2026-11-22 已裁「选甲」：在本仓库建 `.dsh/skills/`、落 rank 100，不选用户级 `~/.dsh/skills`。
 - DSH 扫描根规则已实测确认：项目根＝最近含 `.git` 祖先，Axiom-Flow 自身即为项目根（证据见
-  [local-dev.md「DSH 技能正本与扫描根」](../../../standards/local-dev.md)）。
+  [local-dev.md「DSH 技能正本与扫描根」](../../../guides/local-dev.md)）。
 
 ## 工作项
 
@@ -102,7 +110,7 @@
 
 ## 关闭与归档
 
-六个工作项全绿后按 [ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md) 六步收口：
+六个工作项全绿后按 [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md) 六步收口：
 本壳写结论 → todo 行（REQ-125）压缩关闭 → 迁移 `completed.md` → `plans/index.md` 登记 Retain →
 `project-status.md` 刷新 → 全量门禁。本壳按 **Retain** 归档至 `docs/history/plans/2026-11/`
 （受控差异对照表是「为什么这样改写」的唯一推导依据，不可再生）。

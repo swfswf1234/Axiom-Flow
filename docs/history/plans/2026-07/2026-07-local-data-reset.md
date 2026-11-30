@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-local-data-reset
+结论：Achieved
+关闭日期：2026-07-29
+承接文档：docs/architecture/data-lifecycle.md、docs/design/evaluation-governance.md
+-->
+
 # 本地运行数据与构建产物重置
 
 状态：Completed

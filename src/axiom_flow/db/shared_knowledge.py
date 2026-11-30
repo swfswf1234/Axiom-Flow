@@ -2,7 +2,7 @@
 
 本仓不复制根侧 ORM，也不建表；只按显式 `kp_id` 读取、加锁并更新三列。
 MySQL 使用 `SELECT ... FOR UPDATE`，SQLite 隔离测试以 `updated_at` 乐观条件防写覆。
-设计关联：docs/architecture/database-design.md（共享表登记面 A、课程级直写通路）
+设计关联（DesignRef）：docs/design/knowledge-analysis.md、docs/architecture/database-design.md、docs/adr/0020-shared-table-write-and-llm-accounting-boundary.md
 实现状态：Current
 被测代码：tests/unit/test_shared_chapter_text.py
 """

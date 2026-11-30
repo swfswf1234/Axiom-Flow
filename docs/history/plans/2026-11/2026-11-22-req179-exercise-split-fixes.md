@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：REQ-179
+主题：2026-11-22-req179-exercise-split-fixes
+结论：Achieved
+关闭日期：2026-11-25
+承接文档：docs/design/knowledge-analysis.md（KA-53/KA-56/KA-70 判据正本）、docs/design/parsing-pi
+-->
+
 # REQ-179 习题切分四缺陷修复（图片 URL、占位解答、题面串位、解答边界）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-25
-关联 ADR：[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0011](../../../adr/0011-ledger-one-row-per-task.md)（一任务一行）、[ADR 0010](../../../adr/0010-page-regions-are-parse-inputs.md)（产物正本唯一、版本目录布局——R1 图片端点在该布局内开读腿）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0011](../../adr/v2/0011-ledger-one-row-per-task.md)（一任务一行）、[ADR 0010](../../../adr/0010-page-regions-are-parse-inputs.md)（产物正本唯一、版本目录布局——R1 图片端点在该布局内开读腿）
 关联设计：`docs/design/knowledge-analysis.md`（`KA-53`/`KA-56`/`KA-70` 判据正本）、`docs/design/parsing-pipeline.md`（产物布局）；根侧请求稿（只读）：QED-Engine `docs/plans/2026-11-22-af-exercise-split-and-image-url-request.md`
 关联 Tracker：docs/trackers/completed.md 的 PLAN-037 关闭行（并入根侧 REQ-179 承接线）
 归档判定：Retain（b07 八章重跑、全量替换、同口径 S5 对比与界面验证为本仓独有且尚未提交的验收证据，不删除）
@@ -120,4 +128,4 @@ R1 新端点停用即回退（相对路径改写随旧题包自然失效）。�
 不以本仓替代读数冒充根侧回执；本轮由用户明确授权按替代验收口径关闭 PLAN-037。八章重跑、
 507 新行确认、521 旧行撤回与退休、根侧 501 active 投影、练习界面 CDP 验证均保留为本壳证据。
 归档判定改判 **Retain**：上述不可替代证据尚未形成有效 Git 锚点，不能按原判 `Delete` 删除。
-收口按 [任务生命周期](../../../standards/task-lifecycle.md)「计划生命周期」六步顺序执行。
+收口按 [任务生命周期](../../../guides/development.md)「计划生命周期」六步顺序执行。

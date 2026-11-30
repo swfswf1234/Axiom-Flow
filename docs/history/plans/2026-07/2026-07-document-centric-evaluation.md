@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-document-centric-evaluation
+结论：Achieved
+关闭日期：2026-07-30
+承接文档：docs/design/evaluation-governance.md、docs/design/web-workbench.md
+-->
+
 # 文档中心解析评测基线
 
 状态：Completed

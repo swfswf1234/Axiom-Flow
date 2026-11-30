@@ -41,7 +41,8 @@ axiom_flow = ["migrations/script.py.mako"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers --import-mode=importlib"
+# 不在仓库根生成 .pytest_cache/（ADR 0012 目录卫生：tmp/ 为唯一临时区）
+addopts = "--strict-markers --import-mode=importlib -p no:cacheprovider"
 markers = [
   "unit: 不使用 MySQL、进程或外部网络的确定性单元测试",
   "contract: 守护架构、设计、文档和工程治理契约",
@@ -59,6 +60,8 @@ show_missing = true
 [tool.ruff]
 target-version = "py312"
 line-length = 120
+# 缓存落仓库 tmp/（ADR 0012 唯一临时区、已忽略），避免根目录 .ruff_cache/
+cache-dir = "tmp/ruff-cache"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

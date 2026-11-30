@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-v02-first-loop
+结论：Achieved
+关闭日期：2026-07-27
+承接文档：—
+-->
+
 # v0.2 首个本地闭环
 
 状态：Completed  

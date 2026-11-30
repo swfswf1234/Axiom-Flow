@@ -33,4 +33,4 @@ description: Use when implementing code in the QED repos — locates the module 
 （根因纪律的展开见 `qed-verification` 第 2 节）。
 
 DSH 会话内的工具选择（宿主编写、`cmd /c`、`PYTHONUTF8`、缓存目录不可写）见
-`dsh-tooling-conventions` 与 `docs/standards/local-dev.md`「Agent 工具层」节，本文不复制。
+`dsh-tooling-conventions` 与 `docs/guides/local-dev.md`「Agent 工具层」节，本文不复制。

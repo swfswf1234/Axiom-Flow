@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-034
+主题：2026-11-10-merge-chapter-text-generation
+结论：Achieved
+关闭日期：2026-11-26
+承接文档：knowledge-analysis.md（KA-16 共享表边界、KA-23 调用账、
+-->
+
 # 课程级章总结与导读生成腿（merge-chapter-text-generation）
 
 状态：Completed

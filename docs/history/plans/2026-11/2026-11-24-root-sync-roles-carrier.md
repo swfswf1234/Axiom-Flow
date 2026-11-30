@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-045
+主题：2026-11-24-root-sync-roles-carrier
+结论：Achieved
+关闭日期：2026-11-25
+承接文档：database-design.md（af_books.doc_kind 列清单正本）、api.md（受理门种类闸与 POST /books/sync payl
+-->
+
 # 根侧书目同步 roles 到货承载（root-sync-roles-carrier）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-25
-关联 ADR：[ADR 0019](../../../adr/0019-curation-outcome-and-book-kind-columns.md)（`doc_kind` 由根侧 `roles` 派生、`''`＝未声明；受理门对未声明书 422 兜底）
+关联 ADR：[ADR 0019](../../adr/v2/0019-curation-outcome-and-book-kind-columns.md)（`doc_kind` 由根侧 `roles` 派生、`''`＝未声明；受理门对未声明书 422 兜底）
 关联设计：[database-design.md](../../../architecture/database-design.md)（`af_books.doc_kind` 列清单正本）、[api.md](../../../architecture/api.md)（受理门种类闸与 `POST /books/sync` payload）
 关联 Tracker：docs/trackers/completed.md（PLAN-045／REQ-155 关闭行；跨项目长线请求 REQ-155 以本壳为承载，见「承载 REQ-155」节）
 归档判定：Retain（根侧到货代码、测试与真机回读属不可替代外部证据；本壳尚无有效提交锚点，不删除）
@@ -75,7 +83,7 @@ PLAN-028 底座（ARCH-036）交付；本壳没有新增本仓代码，也没有
 
 - 关闭判据＝W1~W3 全部有判定，S1~S3 逐条有读数，已于 2026-11-25 达成。
 - 归档判定 **Retain**：根侧到货代码、测试与 2026-11-07 真机回读属外部不可替代证据，且本壳未提交，Git 锚点不成立。
-- 收口按 [任务生命周期](../../../standards/task-lifecycle.md)「计划生命周期」第 5 步六步顺序执行。
+- 收口按 [任务生命周期](../../../guides/development.md)「计划生命周期」第 5 步六步顺序执行。
 
 ## 过程与证据
 

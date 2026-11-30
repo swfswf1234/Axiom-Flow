@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0001
+主题：0001-local-first-and-storage
+结论：Superseded
+关闭日期：2026-07-27
+承接文档：—
+-->
+
 ﻿# ADR 0001：本地优先与运行数据存储
 
 状态：Superseded  

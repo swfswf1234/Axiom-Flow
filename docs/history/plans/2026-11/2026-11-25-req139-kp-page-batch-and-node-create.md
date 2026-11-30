@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：REQ-139
+主题：2026-11-25-req139-kp-page-batch-and-node-create
+结论：Achieved
+关闭日期：2026-11-26
+承接文档：api.md（端点契约正本）、database-design.md（af_pages 列与不变式）、parsing-pipeline.md（取证版本与产物布局）
+-->
+
 # REQ-139 批量取页（kp-page-batch）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-26
-关联 ADR：[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../../adr/0011-ledger-one-row-per-task.md)／[ADR 0013](../../../adr/0013-ledger-row-three-elements.md)（承载与台账）、[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（四表形状封闭）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../adr/v2/0011-ledger-one-row-per-task.md)／[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)（承载与台账）、[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（四表形状封闭）
 关联设计：[api.md](../../../architecture/api.md)（端点契约正本）、[database-design.md](../../../architecture/database-design.md)（`af_pages` 列与不变式）、[parsing-pipeline.md](../../../design/parsing-pipeline.md)（取证版本与产物布局）
 关联 Tracker：docs/trackers/completed.md（PLAN-046 关闭行；承载根侧请求 REQ-139 的 C7；N3 已取消）
 归档判定：Retain（用户 2026-11-26 裁决归档；Git 锚点跳过；根侧回执由用户确认）
@@ -99,7 +107,7 @@
 
 - 关闭条件＝W0~W3 全部有判定，C7 有契约、实现与回归读数；N3 取消裁决完整保留，均已成立。
 - 用户 2026-11-26 裁决 **Retain**；Git 锚点跳过，不创建提交、标签或其它锚点。本壳归档至 `docs/history/plans/2026-11/`，关闭证据迁入 `completed.md`。
-- 收口按 [任务生命周期](../../../standards/task-lifecycle.md)「计划生命周期」第 5 步六步顺序执行；根侧回执已由用户确认，根仓库零写入。
+- 收口按 [任务生命周期](../../../guides/development.md)「计划生命周期」第 5 步六步顺序执行；根侧回执已由用户确认，根仓库零写入。
 
 ## 承载 REQ-139
 

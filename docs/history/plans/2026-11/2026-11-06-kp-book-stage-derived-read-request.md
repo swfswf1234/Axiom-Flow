@@ -1,10 +1,18 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-029
+主题：2026-11-06-kp-book-stage-derived-read-request
+结论：Achieved
+关闭日期：2026-11-07
+承接文档：knowledge-analysis.md（KA-14 确认门、KA-27 流水禁作当前态判据、
+-->
+
 # 书级三态派生读数请求（kp-book-stage-derived-read-request）
 
 状态：Completed
 任务类型：B
 最后更新：2026-11-07
 关联 ADR：[ADR 0007](../adr/0007-parse-status-semantics.md)（进度与结局分列：书级「梳理到哪」不能靠批次流水反推）、
-[ADR 0013](../adr/0013-ledger-row-three-elements.md)／[ADR 0018](../adr/0018-task-column-bound-and-progress-ban.md)（本行台账三列口径）、
+[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)／[ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（本行台账三列口径）、
 [ADR 0016](../adr/0016-af-family-rebuild-into-four-tables.md)（本案零表零列，四表封闭与「当前态只有四个来源」照旧）
 关联设计：[knowledge-analysis.md](../design/knowledge-analysis.md)（`KA-14` 确认门、`KA-27` 流水禁作当前态判据、
 `KA-33`／`KA-41` 未定位披露与目录页判据、`KA-42` 读时派生先例、`KA-44` 四值类型）、

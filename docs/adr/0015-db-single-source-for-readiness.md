@@ -1,9 +1,13 @@
 # ADR 0015：DB 管状态、文件系统做完整性核验（就地修订 2026-11-23）
 
 状态：Accepted
-最后更新：2026-11-23
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/orchestrator/pipeline.py`（`_resumed_pages`/`_version_is_complete`/`_inherit_page_rows`）、`src/axiom_flow/api/main.py`（`_read_scope`、页清单 `has_artifact`、`/chunks` 读取面）
 关联测试：`tests/unit/test_orchestrator.py`、`tests/integration/test_parse_persistence.py`、`tests/contract/test_api_v1_contract.py`
+
+## 现行说明
+
+DB 仍是状态唯一事实源，文件系统只做内容完整性核验并披露矛盾；激活、终态与续跑保留 DB 状态加产物在位的双读，不采用 manifest-last。重跑建议不自动改判，是否补跑及范围由人决定；具体受理语义见解析管理设计。
 
 ## 背景
 

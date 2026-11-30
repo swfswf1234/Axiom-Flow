@@ -1,5 +1,6 @@
 """重跑范围解析与只读建议（PLAN-019，2026-11-23 用户裁决）。
 
+设计关联（DesignRef）：docs/adr/0015-db-single-source-for-readiness.md、docs/architecture/api-contracts.md
 设计事实源：`docs/plans/2026-09-28-parse-artifact-trust.md`（2026-11-23 重定的 S1/S2）、
 `docs/adr/0015-db-single-source-for-readiness.md`（就地修订：DB 管状态、文件核验合法）。
 

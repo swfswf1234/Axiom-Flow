@@ -1,14 +1,17 @@
-﻿# 历史架构决策索引
+# 历史架构决策归档索引
 
-状态：Historical
-最后更新：2026-07-29
+状态：Current
+归档日期：历史批次（W40 口径回填 2026-11-30）
 
-本目录保存 Rejected 或 Superseded ADR。编号和正文继续参与全局审计，完整登记、下一个编号和
-当前决定统一见[架构决策索引](../v1-20260814/adr/index.md)。
+> W40 归档索引：本表只导航已关闭归档，详情与判据回正文；摘要卡在正文头部，超过 50 KB 的文件附 `.summary.md`。查询顺序：L1 → L2 → 摘要卡 → 正文证据锚。
 
-| ADR | 标题 | 状态 | 当前决定 |
-| --- | --- | --- | --- |
-| [0001](0001-local-first-and-storage.md) | 本地优先与运行数据存储 | Superseded | [0005](../v1-20260814/adr/0005-mysql-runtime-storage.md) |
-| [0002](0002-parser-routing-and-provider-boundary.md) | 分层解析路由与供应商适配边界 | Superseded | [0010](../v1-20260814/adr/0010-qwen-ocr-only-rudin-trial.md) |
-| [0004](0004-v02-http-api-boundary.md) | v0.2 HTTP API 与静态工作台边界 | Superseded | [0006](../v1-20260814/adr/0006-persistent-jobs-and-api-v1.md) |
-| [0012](0012-backend-package-boundaries.md) | Backend 包边界一次性收口 | Superseded | [0018](../v1-20260814/adr/0018-src-package-and-application-owned-workflows.md) |
+当前 v2 活跃决定见 [ADR 索引](../../adr/index.md)；v1 快照见 [v1-20260814/adr/](../v1-20260814/adr/index.md)。
+
+## ADR（按编号）
+
+| 任务ID | 主题 | 结论 | 关闭日期 | 承接文档 | 文件 |
+| --- | --- | --- | --- | --- | --- |
+| ADR 0001 | 0001-local-first-and-storage | Superseded | 2026-07-27 | — | [0001-local-first-and-storage.md](0001-local-first-and-storage.md) |
+| ADR 0002 | 0002-parser-routing-and-provider-boundary | Superseded | 2026-07-27 | — | [0002-parser-routing-and-provider-boundary.md](0002-parser-routing-and-provider-boundary.md) |
+| ADR 0004 | 0004-v02-http-api-boundary | Superseded | 2026-07-27 | — | [0004-v02-http-api-boundary.md](0004-v02-http-api-boundary.md) |
+| ADR 0012 | 0012-backend-package-boundaries | Superseded | 2026-07-28 | — | [0012-backend-package-boundaries.md](0012-backend-package-boundaries.md) |

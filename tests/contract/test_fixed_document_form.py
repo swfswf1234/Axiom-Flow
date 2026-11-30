@@ -1,7 +1,7 @@
 """
 模块职责：守护固定文档的体裁化元数据、按体裁的骨架白名单、正文去日期化，以及契约表与运行态真源的双向对账。
-设计关联（DesignRef）：docs/adr/0008-fixed-doc-form-and-metadata-genres.md、
-docs/adr/0017-database-design-eight-chapter-skeleton.md、
+设计关联（DesignRef）：docs/history/adr/v2/0008-fixed-doc-form-and-metadata-genres.md、
+docs/history/adr/v2/0017-database-design-eight-chapter-skeleton.md、
 docs/standards/doc-governance.md「元数据」「固定文档骨架与可对账契约」
 实现状态：Current
 被测代码：docs/architecture/、docs/design/、src/axiom_flow/api/、src/axiom_flow/db/models.py
@@ -27,10 +27,10 @@ ROOT = Path(__file__).resolve().parents[2]
 ARCHITECTURE = ROOT / "docs" / "architecture"
 DESIGN = ROOT / "docs" / "design"
 
-CONTRACT_DOCUMENTS = ("overview.md", "api.md", "database-design.md")
+CONTRACT_DOCUMENTS = ("overview.md", "api-contracts.md", "database-design.md")
 MAPPING_DOCUMENT = "code-map.md"
 DATABASE_DESIGN_DOCUMENT = "database-design.md"
-FOUR_SECTION_DOCUMENTS = ("overview.md", "api.md", MAPPING_DOCUMENT)
+FOUR_SECTION_DOCUMENTS = ("api-contracts.md", MAPPING_DOCUMENT)
 DESIGN_DOCUMENTS = (
     "parsing-pipeline.md",
     "parsing-management.md",
@@ -40,6 +40,13 @@ DESIGN_DOCUMENTS = (
 INDEX_DOCUMENTS = (ARCHITECTURE / "index.md", DESIGN / "index.md")
 
 SKELETON = ("目的与边界", "当前契约", "失败与兼容语义", "验证与追溯")
+OVERVIEW_SKELETON = (
+    "定位与边界",
+    "运行时结构",
+    "程序设计架构",
+    "数据与资源边界",
+    "验证与维护",
+)
 EIGHT_CHAPTER_SKELETON = (
     "一、前言",
     "二、遵循的规则",
@@ -54,8 +61,8 @@ TRACE_HEADING = "## 验证与追溯"
 DESIGN_TRACE_HEADING = "## 追溯"
 DATABASE_DESIGN_TRACE_HEADING = "## 八、守护与验证"
 
-CONTRACT_METADATA = ("设计状态", "确认状态", "实现状态", "最后更新", "关联代码", "关联测试", "关联 ADR")
-MAPPING_METADATA = ("状态", "确认状态", "最后更新", "覆盖范围")
+CONTRACT_METADATA = ("设计状态", "关联文档")
+MAPPING_METADATA = ("设计状态", "关联文档")
 
 PROCESS_REFERENCE = re.compile(r"\b(?:REQ|PLAN|ARCH|DEFECT)-\d")
 ABSOLUTE_DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
@@ -86,13 +93,14 @@ def _metadata_block(document: Path) -> list[str]:
 def _contract_body(document: Path) -> str:
     """契约正文段：首个 H2 起、到末段追溯段之前（追溯段允许归档壳式来源引用）。
 
-    追溯段的标题按体裁取——数据库设计篇用八章体的末章，其余取四段骨架的末段。
+    追溯标题按体裁取：数据库设计取八章末章，系统概览取五节末节，其余取四段或设计追溯段。
     """
-    trace_headings = (
-        (DATABASE_DESIGN_TRACE_HEADING,)
-        if document.name == DATABASE_DESIGN_DOCUMENT
-        else (TRACE_HEADING, DESIGN_TRACE_HEADING)
-    )
+    if document.name == DATABASE_DESIGN_DOCUMENT:
+        trace_headings = (DATABASE_DESIGN_TRACE_HEADING,)
+    elif document.name == "overview.md":
+        trace_headings = ("## 验证与维护",)
+    else:
+        trace_headings = (TRACE_HEADING, DESIGN_TRACE_HEADING)
     lines = _text(document).splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith("## "))
     trace = next(
@@ -105,26 +113,51 @@ def _contract_body(document: Path) -> str:
 # ---------------------------------------------------------------- 体裁元数据
 
 
+def test_database_contract_keeps_migration_and_four_table_guards() -> None:
+    """数据库契约的骨架与表族守护独立于运行语义正文；列清单继续由 ORM 对账。"""
+    document = _text(ARCHITECTURE / DATABASE_DESIGN_DOCUMENT)
+    assert tuple(H2.findall(document)) == EIGHT_CHAPTER_SKELETON
+    for table_name in ("af_books", "af_operations", "af_pages", "af_kp"):
+        assert f"### {table_name} 列清单" in document
+    assert "20261022_0001" in document and "20261106_0001" in document
+
+
+def test_database_structural_guard_detects_missing_table_section(tmp_path: Path) -> None:
+    """失败自证：删掉一张表的列清单标题不能被骨架守护掩盖。"""
+    original = _text(ARCHITECTURE / DATABASE_DESIGN_DOCUMENT)
+    mutated = original.replace("### af_kp 列清单", "### af_knowledge 列清单", 1)
+    document = tmp_path / DATABASE_DESIGN_DOCUMENT
+    document.write_text(mutated, encoding="utf-8")
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("tests.contract.test_fixed_document_form.ARCHITECTURE", tmp_path)
+        with pytest.raises(AssertionError, match="af_kp 列清单"):
+            test_database_contract_keeps_migration_and_four_table_guards()
+
+
 @pytest.mark.parametrize("name", CONTRACT_DOCUMENTS)
-def test_contract_documents_declare_contract_genre_metadata(name: str) -> None:
-    """契约正文类的元数据字段集合固定，且不得混入映射类的 `状态：` 字段。"""
+def test_contract_documents_declare_result_genre_metadata(name: str) -> None:
+    """结果文档只声明设计状态与稳定关联文档，不记录实现和过程。"""
     keys = _metadata_block(ARCHITECTURE / name)
     assert tuple(keys) == CONTRACT_METADATA, f"{name}: 元数据字段 {keys}"
     body = _text(ARCHITECTURE / name)
     assert "\n状态：" not in body, f"{name}: 契约正文类不得用映射类的 `状态`"
 
 
-def test_mapping_document_declares_mapping_genre_metadata() -> None:
-    """映射与索引类（code-map）只声明映射体裁字段，不得声明设计/实现状态。"""
+def test_mapping_document_declares_result_genre_metadata() -> None:
+    """code-map 与结果契约同体裁，不声明实现状态或过程日期。"""
     document = ARCHITECTURE / MAPPING_DOCUMENT
     assert tuple(_metadata_block(document)) == MAPPING_METADATA, _metadata_block(document)
     body = _text(document)
-    for forbidden in ("设计状态：", "实现状态："):
+    for forbidden in ("确认状态：", "实现状态：", "最后更新：", "关联代码：", "关联测试：", "关联 ADR："):
         assert forbidden not in body, f"{MAPPING_DOCUMENT}: 映射表不得声明 {forbidden}"
-    assert re.search(r"^状态：(?:Current|Superseded)\s*$", body, re.M), "映射表状态取值受限"
 
 
 # ---------------------------------------------------------------- 骨架白名单
+
+
+def test_overview_document_follows_five_section_skeleton() -> None:
+    headings = tuple(H2.findall(_text(ARCHITECTURE / "overview.md")))
+    assert headings == OVERVIEW_SKELETON, f"H2 = {headings}"
 
 
 @pytest.mark.parametrize("name", FOUR_SECTION_DOCUMENTS)
@@ -169,13 +202,17 @@ def test_design_body_carries_no_process_narrative(name: str) -> None:
 
 
 @pytest.mark.parametrize("document", INDEX_DOCUMENTS)
-def test_index_documents_declare_navigation_only_metadata(document: Path) -> None:
-    """目录索引类只声明 `状态` + `最后更新`，不得混入契约正文类或映射类的状态字段。"""
+def test_index_documents_are_pure_navigation(document: Path) -> None:
+    if document.parent.name == "design":
+        assert len(INDEX_STATUS_LINE.findall(_text(document))) == 1
+        assert len(INDEX_DATE_LINE.findall(_text(document))) == 1
+    else:
+        assert list(_metadata_block(document)) == [], f"{document.name}: 索引不得声明元数据"
+        assert not INDEX_STATUS_LINE.search(_text(document))
+        assert not INDEX_DATE_LINE.search(_text(document))
     body = _text(document)
     for key in ("设计状态：", "实现状态：", "确认状态："):
         assert not re.search(rf"^{key}", body, re.M), f"{document.name}: 目录索引类不得声明 {key}"
-    assert len(INDEX_STATUS_LINE.findall(body)) == 1, f"{document.name}: 状态行缺失或取值越界"
-    assert len(INDEX_DATE_LINE.findall(body)) == 1, f"{document.name}: 最后更新行缺失或重复"
 
 
 @pytest.mark.parametrize("document", INDEX_DOCUMENTS)
@@ -229,7 +266,7 @@ def _routes_of(app: FastAPI) -> set[tuple[str, str]]:
 
 
 def _overview_rows() -> list[tuple[str, str]]:
-    lines = _text(ARCHITECTURE / "api.md").splitlines()
+    lines = _text(ARCHITECTURE / "api-contracts.md").splitlines()
     start = next(i for i, line in enumerate(lines) if line == "### 端点总表")
     rows: list[tuple[str, str]] = []
     for line in lines[start + 1 :]:
@@ -260,7 +297,7 @@ def test_api_endpoint_table_matches_runtime_routes(runtime_routes: set[tuple[str
 
 def test_api_endpoint_sections_match_table() -> None:
     """总表每一行都要有同名端点小节；端点小节不得游离在总表之外（管理面单独登记）。"""
-    document = _text(ARCHITECTURE / "api.md")
+    document = _text(ARCHITECTURE / "api-contracts.md")
     sections = set(ENDPOINT_SECTION.findall(document))
     table = set(_overview_rows())
     missing = table - sections

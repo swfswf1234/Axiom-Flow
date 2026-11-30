@@ -9,6 +9,7 @@
 """
 
 import ast
+import re
 from pathlib import Path
 
 import pytest
@@ -31,7 +32,9 @@ def test_test_modules_live_in_exact_layer_directories():
 
 def test_pytest_registers_every_layer_and_uses_strict_imports():
     content = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'addopts = "--strict-markers --import-mode=importlib"' in content
+    match = re.search(r'^addopts\s*=\s*"([^"]+)"', content, re.MULTILINE)
+    assert match, "pyproject.toml 缺少 addopts"
+    assert {"--strict-markers", "--import-mode=importlib"} <= set(match.group(1).split())
     for layer in LAYERS:
         assert f'"{layer}:' in content
 

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：ARCH-024
+主题：2026-09-23-admin-purge-endpoint
+结论：Achieved
+关闭日期：2026-09-23
+承接文档：api.md、database-design.md、parsing-management.md、code-map.md
+-->
+
 # 非公开管理端点一键清除（af_* 与 QED_DATA_ROOT/parsed/）
 
 状态：Completed

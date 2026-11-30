@@ -11,7 +11,7 @@
 
 > **本篇回答的唯一问题**：在一册书的**已生效解析版本**之上，章／节／知识点**怎样被梳理出来、由谁写、
 > 人怎么背书、背完给谁用**。列语义与键的事实源是 [database-design.md](../architecture/database-design.md)
-> 第五章（本篇一处不复制）；端点参数与响应形状归 [api.md](../architecture/api.md)（本篇只写时序与
+> 第五章（本篇一处不复制）；端点参数与响应形状归 [api.md](../architecture/api-contracts.md)（本篇只写时序与
 > 判据）；产物文件的布局与合格判据归 [parsing-pipeline.md](parsing-pipeline.md)（`PP-n`）。
 
 ## 目标与非目标
@@ -31,14 +31,14 @@
 - 检索配方、向量索引与知识图谱：章腿的确定性定义检索由 `KA-72` 承载（`af_kp` 不是它的替代品）；向量索引与知识图谱仍属独立评审线。
 - 8903 界面与 8900 提升作业的实现（根侧另批；本篇只到通路与时序）。
 - 表结构与域值变更（→ [database-design.md](../architecture/database-design.md)；本篇只给消费判据）。
-- 端点参数与响应字段（→ [api.md](../architecture/api.md)）。
+- 端点参数与响应字段（→ [api.md](../architecture/api-contracts.md)）。
 
 ## 边界与事实源
 
 | 事项 | 本篇管 | 不管（事实源） |
 | --- | --- | --- |
 | `af_kp` 的列 | 谁写哪一列、写入时机、可见后果 | 列语义、键与索引：[database-design.md](../architecture/database-design.md) 的 `af_kp` 列清单 |
-| 梳理作业 | 发起面、受理门、批次三态、失败语义、进度读法 | 端点形状：[api.md](../architecture/api.md) |
+| 梳理作业 | 发起面、受理门、批次三态、失败语义、进度读法 | 端点形状：[api.md](../architecture/api-contracts.md) |
 | 锚点 | 锚点怎样被解释、失效时怎么办 | 版面块结构与 `index` 含义：[PP-7~PP-10](parsing-pipeline.md)、页行与产物：[PP-3、PP-4](parsing-pipeline.md) |
 | 长文叙述 | 落点路径、写入次序、孤儿文件处置 | 数据根白名单与逐本清除：[operations.md](../guides/operations.md)「数据目录」、[PP-4](parsing-pipeline.md) |
 | 提升与共享表写入 | 本侧导出面的读判据、幂等锚与课程级直写契约 | 主表结构与写者：[database-design.md](../architecture/database-design.md) 的共享表登记面（跨项目可读写；既有提升单向，课程级章腿直写） |
@@ -287,7 +287,7 @@ sequenceDiagram
 ## 追溯
 
 - **唯一事实源指针**：列与键 → [database-design.md](../architecture/database-design.md) 的「af_kp 列清单」「服务端不变式」「键与并发写入形态」「保留与裁剪」「共享表写入与既有提升通路」「流程落点」；
-  端点形状 → [api.md](../architecture/api.md)；产物合格判据 → [parsing-pipeline.md](parsing-pipeline.md)；
+  端点形状 → [api.md](../architecture/api-contracts.md)；产物合格判据 → [parsing-pipeline.md](parsing-pipeline.md)；
   任务与书目状态流转 → [parsing-management.md](parsing-management.md)。本篇不复制上述任何一张表。
 - **决策依据**：[ADR 0016](../adr/0016-af-family-rebuild-into-four-tables.md)（四表形状与事件／意图分工、
   `links` 越闸的例外与转表触发判据、扩展槽与「建值不建写者」的代价条款）、

@@ -1,27 +1,16 @@
 # 规范索引
 
 状态：Current
-确认状态：已确认
-最后更新：2026-09-11
+最后更新：2026-11-28
 
-本目录是 Axiom-Flow 工程治理规则的唯一事实源。根 [AGENTS.md](../../AGENTS.md) 负责快速路由，
-[文档治理规范](doc-governance.md) 负责文档事实边界与生命周期，[ADR 治理](adr-governance.md)
-负责决策登记。v1 时代规范（governance-contract、cross-project-collaboration、
-code-document-traceability）已归档至 `docs/history/v1-20260814/standards/`。
+本目录保存 Axiom-Flow 的六份工程治理标准。[AGENTS.md](../../AGENTS.md) 负责按任务路由，
+本索引只登记唯一入口；v1 规范留在 `docs/history/v1-20260814/standards/`。
 
-| 标准 | 确认状态 | 治理对象 | 关联测试 |
-| --- | --- | --- | --- |
-| [文档治理规范](doc-governance.md) | 已确认 | 文档分类边界、确认状态、生命周期、代码与文档追溯、版本末期整理、归档与删除 | `tests/contract/test_document_structure.py` 等 |
-| [任务生命周期](task-lifecycle.md) | 已确认 | A/B/C/D 分类、计划生命周期、探索节奏 | `tests/contract/test_plan_governance.py`、`test_tracker_governance.py` |
-| [测试架构与门禁](testing.md) | 已确认 | 测试分层、门禁组成、测试编写约定 | `tests/contract/test_test_suite_governance.py` |
-| [ADR 治理](adr-governance.md) | 已确认 | ADR 编号、结构、状态流转、归档 | `tests/contract/test_adr_governance.py` |
-| [跨项目协作流程](cross-project-collaboration.md) | 已确认 | 工作区边界、接收/发起跨项目请求 | `tests/contract/test_standard_governance.py` |
-| [本地开发环境](local-dev.md) | 已确认 | 机器标识、Python 环境、端口速查 | 无 |
-
-## 规则
-
-- 标准声明状态、确认状态、最后更新、治理对象、依据、关联测试，并使用统一公共章节
-  （目的与边界 / 强制规则 / 执行与门禁 / 变更与取代）。
-- 改变规范语义必须先新增 ADR（见 [ADR 索引](../adr/index.md)）。
-- 治理模式以 QED-Tracker 与 QED-Engine 根仓库标准为上游参照；本目录只保存适配本仓库的
-  副本，语义变化先经 ADR 评审。
+| 标准 | 治理对象 | 关联测试 |
+| --- | --- | --- |
+| [文档治理规范](doc-governance.md) | 文档分类、事实边界、确认状态、体裁、追溯、关闭与归档 | `test_document_structure.py`、`test_fixed_document_form.py`、`test_markdown_links.py`、`test_code_document_mapping.py` |
+| [ADR 治理](adr-governance.md) | ADR 准入、编号、结构、状态、承接与归档 | `test_adr_governance.py` |
+| [代码规范](code-standards.md) | 模块分层、DesignRef、类型、错误、日志、安全与依赖边界 | `test_code_document_mapping.py` |
+| [临时目录与数据存储规范](storage-conventions.md) | 数据根、原始文件、产物、临时目录、缓存与日志落点 | `test_storage_conventions_governance.py` |
+| [测试架构与门禁](testing.md) | 测试分层、默认隔离、显式真机层与本地门禁 | `test_test_suite_governance.py` |
+| [跨项目协作流程](cross-project-collaboration.md) | 独立工作区、请求接收/发起、回执与误写处置 | `test_standard_governance.py` |

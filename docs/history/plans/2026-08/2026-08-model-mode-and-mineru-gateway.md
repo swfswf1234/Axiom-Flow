@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-08-model-mode-and-mineru-gateway
+结论：Achieved
+关闭日期：2026-08-20
+承接文档：docs/design/model-mode-config.md（本计划将其 Draft 定稿为 Accepted）、docs/design/pdf-parsi
+-->
+
 # 计划 2026-08：模型模式与 MinerU 网关轮
 
 状态：Accepted

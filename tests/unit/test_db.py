@@ -552,7 +552,7 @@ class TestBookProgressColumns:
 class TestParseJobListQuery:
     """`GET /api/v1/parse-jobs` 的仓储面（PLAN-008 W2）：过滤、稳定倒序与过滤后总数。
 
-    契约口径见 `docs/architecture/api.md` ③ 类同名节。
+    契约口径见 `docs/architecture/api-contracts.md` ③ 类同名节。
     """
 
     def _seed(self, repo: OperationRepository, job_id: str, *, book_id: str, status: str, day: int) -> None:

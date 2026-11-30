@@ -1,11 +1,19 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-021
+主题：2026-09-29-workspace-directory-hygiene
+结论：Historical
+关闭日期：2026-09-29
+承接文档：overview.md（数据根顶层白名单哨兵区）、
+-->
+
 # 工作区目录卫生清理轮（workspace-directory-hygiene）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-29
-关联 ADR：[ADR 0006](../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、
 [ADR 0009](../adr/0009-data-root-must-be-explicit.md)（决定 2 把仓内 `data/` 定性为「永久留档与备份区」，
-本壳按 Q1 处置其定性走向）、[ADR 0008](../adr/0008-fixed-doc-form-and-metadata-genres.md)（固定文档骨架，
+本壳按 Q1 处置其定性走向）、[ADR 0008](../../adr/v2/0008-fixed-doc-form-and-metadata-genres.md)（固定文档骨架，
 W6/W7 同步时受其约束）
 关联设计：[overview.md](../architecture/overview.md)（数据根顶层白名单哨兵区）、
 [code-map.md](../architecture/code-map.md)（`web/`、`scripts/tmp/` 两行归属）、
@@ -135,7 +143,7 @@ W6/W7 同步时受其约束）
 
 | ID | 用户裁决（2026-09-29） | 落地动作 |
 | --- | --- | --- |
-| Q1 | 「真机窗口的证据和备份放 `tmp/` 因为不重要，将『ADR 0009 决定 2』删除」⇒ 比备选项 (A) 更激进 | 新增 [ADR 0012](../adr/0012-workspace-directory-hygiene.md) 统一立「工作区目录卫生」守则（根 `tmp/`＝唯一临时与留档区）；ADR 0009 决定 2 的「永久留档与备份区」定性按**取代**处理——0009 正文就地注记 + 取代节登记，决定 1/3/4/5 与「仓内目录不得当数据根」的代码守卫**继续有效** |
+| Q1 | 「真机窗口的证据和备份放 `tmp/` 因为不重要，将『ADR 0009 决定 2』删除」⇒ 比备选项 (A) 更激进 | 新增 [ADR 0012](../../adr/v2/0012-workspace-directory-hygiene.md) 统一立「工作区目录卫生」守则（根 `tmp/`＝唯一临时与留档区）；ADR 0009 决定 2 的「永久留档与备份区」定性按**取代**处理——0009 正文就地注记 + 取代节登记，决定 1/3/4/5 与「仓内目录不得当数据根」的代码守卫**继续有效** |
 | Q2 | 「需要改位置，改到 `tmp/` 目录下」⇒ 取 (B)，与壳内建议 (A) 相反 | 全仓字面改写 157 处/26 文件（含 `docs/history/**` 与 trackers 当时记录）：`scripts/tmp/…` ⇒ `tmp/…`、`data/probes/…` ⇒ `tmp/probes/…`；代价见「语义损失注记」 |
 | Q3 | **未答**（本批不裁） | `logs/qed-axiom-mode` **原地保留**，未获裁不删；`scripts/tmp/_plan018_adjudication_edits.py` 已由并行会话自行删除，留下的空目录随本批 `rmdir` 移除 ⇒「`scripts/tmp/` 不存在」断言本批即落地，无需后续轮补 |
 | Q4 | 「可以直接删，除非我要求不然不用备份」⇒ 取 (A) | `data/` 整目录真删，3 份 `af_backup_*.sql` 不迁出，业务库历史时点回滚锚点按裁决**放弃** |

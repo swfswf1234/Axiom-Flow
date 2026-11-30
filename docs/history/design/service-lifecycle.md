@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：service-lifecycle
+结论：Superseded
+关闭日期：2026-08-17
+承接文档：—
+-->
+
 # 服务生命周期脚本设计（service-lifecycle）
 
 > 归档说明：Superseded（v0.1 版本文档体系对齐，V2-015）。服务生命周期契约已固定落位于

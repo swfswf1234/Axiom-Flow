@@ -3,6 +3,8 @@
 ＋长文两条腿与删除通路（`KA-20`/`KA-21`/`KA-30`）＋批次流水的第十六键点名（`KA-27`/`KA-32`/`KA-33`）
 ＋书目结局回写（`KA-54`）。
 
+设计关联（DesignRef）：docs/design/knowledge-analysis.md、docs/architecture/database-design.md
+
 设计事实源：`docs/design/knowledge-analysis.md`——本文件只把 `KA-n` 落成代码，判据正文一处不复制。
 编排层不引 HTTP 类型：受理门与执行期复查抛 `KpGateError`，状态码由 API 面按 `status_code` 映射
 （与 `EngineSelectionError` → 400 同一条通路）。批次流水的构造（`kp_batch_row`）、导出序与

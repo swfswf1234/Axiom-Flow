@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-027
+主题：2026-11-01-kp-real-machine-window-closeout
+结论：Achieved
+关闭日期：2026-11-25
+承接文档：knowledge-analysis.md（KA-1~KA-73；17 条判据映射由 PLAN-025 承载）、
+-->
+
 # 整本真机梳理窗口与两壳收口（kp-real-machine-window-closeout）
 
 状态：Completed
@@ -5,10 +13,10 @@
 最后更新：2026-11-25
 关联 ADR：[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900，窗口的调用只经适配层出站）、
 [ADR 0005](../../../adr/0005-mysql-integration-test-isolation.md)（`qed_test` 白名单＝自有 `af_*` 四表＋`alembic_version`，共享 `qed_llm_calls` 只写行）、
-[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../../adr/0011-ledger-one-row-per-task.md)／[ADR 0013](../../../adr/0013-ledger-row-three-elements.md)（本案作为一枚镜像行的唯一承载）、
+[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../adr/v2/0011-ledger-one-row-per-task.md)／[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)（本案作为一枚镜像行的唯一承载）、
 [ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（窗口的就绪与取证页集只读 DB）、
 [ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（四表形状封闭，本案零 ALTER）、
-[ADR 0018](../../../adr/0018-task-column-bound-and-progress-ban.md)（待裁项不进台账行的判据根据）
+[ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（待裁项不进台账行的判据根据）
 关联设计：[knowledge-analysis.md](../../../design/knowledge-analysis.md)（`KA-1~KA-73`；17 条判据映射由 PLAN-025 承载）、
 [parsing-management.md](../../../design/parsing-management.md)（`PM-13` 单实例串行前提）、[model-integration.md](../../../design/model-integration.md)（出站与配置键）、
 [database-design.md](../../../architecture/database-design.md)（`af_kp` 与共享表登记面）、[api.md](../../../architecture/api.md)（④ 十条端点＝窗口驱动面）、
@@ -20,12 +28,12 @@
 > 家具剔除、目录条目腿与文本引擎接入。**立案时**两枚壳各自的最后一项（W9 与 W10 后半条）指的是同一件事＝
 > 一本书整本跑一轮真实梳理并在库侧与根侧屏上两侧读回。那件事是 D 类操作（大规模数据写入＋外部模型服务占用＋
 > 逐次批准），其规程、预算、门槛、备份与回滚当时散在两枚壳里。本案立案时把它们收在一处；
-> 并把审理轮登记的 `R7`／`R11~R17` 排成窗口的闸门清单——按 [任务生命周期](../../../standards/task-lifecycle.md)
+> 并把审理轮登记的 `R7`／`R11~R17` 排成窗口的闸门清单——按 [任务生命周期](../../../guides/development.md)
 > 「外部模型/工具实验前必须冻结假设、样本、预算和采纳门槛」的口径成文。
 >
 > **待裁项的登记位置（本案的台账判定）**：`R12~R17` 已在 [PLAN-025 壳](2026-10-23-kp-curation-implementation.md)
 > 的结构请求登记节安家，`R7~R11` 在 [PLAN-026 壳](2026-10-26-annotation-replay-and-kp-text-engine.md) 与其登记节。
-> 按进度单源与 [ADR 0018](../../../adr/0018-task-column-bound-and-progress-ban.md)（「任务」列禁词含 `待裁`），
+> 按进度单源与 [ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（「任务」列禁词含 `待裁`），
 > 本案**不给任何一枚 R 项开 todo 支线行**：裁决史与逐项状态只活在承载文档，本案用上面那张闸门表把它们排进窗口。
 > 先例同形＝PLAN-024 的 R1~R3 与 PLAN-026 的 R8~R11 全程只在壳内，出裁后由那条裁值直接改判条文与代码。
 > 「新缺陷登记为支线行」那条退役条款只在缺陷已是**可直接开工**的形态时成立；这些条目要先出一枚裁值才能定形状，

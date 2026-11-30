@@ -12,7 +12,7 @@
 > 产物怎么生成与什么算合格归 [parsing-pipeline.md](parsing-pipeline.md)；如何与模型服务对话归
 > [model-integration.md](model-integration.md)。表结构与列语义的唯一事实源是
 > [database-design.md](../architecture/database-design.md)，端点请求/响应形状的唯一事实源是
-> [api.md](../architecture/api.md)——本篇一处都不复制它们，只写「谁写、何时写、写完给谁读」。
+> [api.md](../architecture/api-contracts.md)——本篇一处都不复制它们，只写「谁写、何时写、写完给谁读」。
 
 ## 目标与非目标
 
@@ -28,7 +28,7 @@
 **非目标（各归其主）**：
 
 - 表 DDL、列类型、迁移与回填策略 → [database-design.md](../architecture/database-design.md)。
-- 端点参数、响应字段、错误码表 → [api.md](../architecture/api.md)。
+- 端点参数、响应字段、错误码表 → [api.md](../architecture/api-contracts.md)。
 - 页图渲染、归一化、产物目录布局与质量判据 → [parsing-pipeline.md](parsing-pipeline.md)。
 - 引擎选择、调用协议与探活语义 → [model-integration.md](model-integration.md)。
 - 旧版本磁盘清理与跨版本编辑继承：本篇**不做**（前者属 D 类数据操作需单独批准，后者会污染结论）。
@@ -38,7 +38,7 @@
 | 事项 | 本篇管 | 不管（事实源） |
 | --- | --- | --- |
 | af_* 表族 | 谁写哪一列、写入时机、可见性后果 | 列与约束：[database-design.md](../architecture/database-design.md) |
-| 8902 端点 | 每条端点在闭环里的职责与不变式 | 参数与响应：[api.md](../architecture/api.md) |
+| 8902 端点 | 每条端点在闭环里的职责与不变式 | 参数与响应：[api.md](../architecture/api-contracts.md) |
 | 任务/书目状态 | 六态判据、进度与结局分列、启动期归一 | 状态机的产物侧条件：[parsing-pipeline.md](parsing-pipeline.md) |
 | 人工编辑 | 幂等键、覆盖层语义、版本绑定 | 版面块结构与 `index` 含义：[parsing-pipeline.md](parsing-pipeline.md) |
 | 模块清单 | 不维护 | 职责与 DesignRef：[code-map.md](../architecture/code-map.md) |
@@ -170,7 +170,7 @@ sequenceDiagram
   「尚无生效版本」——根视图不再有清单正本，重算会把已退役的文件再写回磁盘。
 - **管理面**（`POST /admin/purge`）：**非公开**——默认不挂载、需管理 token 与逐字确认、`dry_run` 缺省，
   且只执行 DML（无 DDL、无 `DROP DATABASE`）。六条不变式与错误语义的事实源在
-  [api.md「非公开管理面」](../architecture/api.md)；8900 与 8903 不得透传。
+  [api.md「非公开管理面」](../architecture/api-contracts.md)；8900 与 8903 不得透传。
 
 ## 失败与质量语义
 
@@ -186,7 +186,7 @@ sequenceDiagram
 - **错误码归属**：400 参数非法（版面块下标越界、引擎槽位未实现、结构意图定位违规与每页意图条数超上限）；
   404 资源不存在**或生效版本产物缺失**（结构声明里页码越出 `af_books.page_count` 按「页不存在」同码）；
   422 入参 schema 违规（含列表端点查询参数）；503 只属于提交期探活失败。逐行定义见
-  [api.md 错误语义](../architecture/api.md)。
+  [api.md 错误语义](../architecture/api-contracts.md)。
 
 ## 验收判据
 

@@ -1,5 +1,7 @@
 """统一配置（三段式：服务 / 数据与数据库 / 解析引擎）。
 
+设计关联（DesignRef）：docs/design/model-integration.md、docs/architecture/api-contracts.md、docs/adr/0009-data-root-must-be-explicit.md、docs/guides/operations.md
+
 读取优先级：真实环境变量 > 自身 `.env` > 父目录 `.env`（向上走查）> 内置最小默认值。
 梳理出站三键是例外：键显式存在即取值，空值也优先，并作为停用／无效槽位保留，不回落默认值。
 **数据根 `QED_DATA_ROOT` 无默认值**：缺配、指向仓内 `data/`、或目录不存在时 `load_settings()`

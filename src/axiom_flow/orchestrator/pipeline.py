@@ -1,5 +1,6 @@
 """解析任务编排：全本（默认按页窗口分块）/逐页 → 引擎 → 归一化 → 分块 → 落盘 → 回写 af_*。
 
+设计关联（DesignRef）：docs/design/parsing-pipeline.md、docs/adr/0007-parse-status-semantics.md
 设计事实源：`docs/design/parsing-pipeline.md`、[ADR 0007](../../../docs/adr/0007-parse-status-semantics.md)。
 全本提交按 `window_size` 页切成**串行窗口**（PLAN-007 / REQ-086）：适配器一次调用只有一个 deadline，
 整本单提交使长书必然超时；分块后单块 `EngineError` 只把该块目标页记 `failed` 并继续下一块，块间

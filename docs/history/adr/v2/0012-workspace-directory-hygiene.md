@@ -1,16 +1,26 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0012
+主题：0012-workspace-directory-hygiene
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/standards/storage-conventions.md
+-->
+
 # ADR 0012：工作区目录卫生（仓内 `tmp/` 唯一临时区、仓内留档区退役、无前端、`logs/` 受限）
 
-状态：Accepted
-最后更新：2026-09-29
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：`.gitignore`（`/tmp/` 条目）、`scripts/axiom_flow_service.py`（`LOG_DIR`/`PID_FILE`/`SERVE_LOG`，
 本决定不改其代码）、`src/axiom_flow/config.py`（`_resolve_data_dir` 仍拒仓内目录作数据根）
 关联测试：`tests/contract/test_storage_conventions_governance.py`（本决定落地后新增的目录卫生断言）
+承接落点：docs/standards/storage-conventions.md
+承接日期：2026-11-28
 
 ## 背景
 
 仓库根的目录用途长期靠各处散文描述，且与真实落盘状态分叉：
 
-1. **留档区与数据根双身份的历史包袱**：[ADR 0009](0009-data-root-must-be-explicit.md) 决定 2 把仓内
+1. **留档区与数据根双身份的历史包袱**：[ADR 0009](../../../adr/0009-data-root-must-be-explicit.md) 决定 2 把仓内
    `data/` 定性为「**永久**留档与备份区」。实施后该区长到 2468 个文件 / 466 MiB（真机窗口证据 +
    3 份 `af_backup_*.sql`），既不入版本库（`.gitignore`）又无检索入口，实际作用是「只有本机知道的
    证据堆」，且每次 D 类窗口都往里追加，与「工作树干净、产物只落 `QED_DATA_ROOT`」的口径相斥。
@@ -34,7 +44,7 @@
    与数据根 `<QED_DATA_ROOT>/tmp/`（根仓库 ADR 0018 白名单区，本服务不写，见 `PP-6`）是**两个不同位置**，
    文档与本 ADR 凡指仓内者一律写「仓库根 `tmp/`」。
 2. **仓内 `data/` 留档与备份区退役**：不再存在、不再作为任何用途的落点，历史内容（窗口证据与
-   备份 sql）按用户裁决直接清空且不备份。**取代** [ADR 0009](0009-data-root-must-be-explicit.md) 决定 2
+   备份 sql）按用户裁决直接清空且不备份。**取代** [ADR 0009](../../../adr/0009-data-root-must-be-explicit.md) 决定 2
    中「仓内 `data/` 是永久留档与备份区」的定性；ADR 0009 的决定 1/3/4/5（数据根必须显式配置、
    顶层白名单哨兵区、写入面锁 `parsed/`、守护落地）**继续有效**，「仓内目录不得当数据根」的
    断言与代码守卫原样保留。
@@ -65,10 +75,10 @@
 
 ## 取代
 
-取代：[ADR 0009](0009-data-root-must-be-explicit.md) **决定 2**（仓内 `data/` 永久留档与备份区的定性）；
+取代：[ADR 0009](../../../adr/0009-data-root-must-be-explicit.md) **决定 2**（仓内 `data/` 永久留档与备份区的定性）；
 ADR 0009 其余决定与本 ADR 并存生效。
 被取代：无。
-关联：[ADR 0004](0004-model-boundary-and-pipeline-ownership.md)（无静默兜底）、
-[ADR 0009](0009-data-root-must-be-explicit.md)（数据根显式配置与顶层白名单）、
+关联：[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（无静默兜底）、
+[ADR 0009](../../../adr/0009-data-root-must-be-explicit.md)（数据根显式配置与顶层白名单）、
 根仓库 ADR 0018（数据根顶层白名单，跨仓库只读参照）、
-实施载体 [PLAN-021](../history/plans/2026-09/2026-09-29-workspace-directory-hygiene.md)（已按 Retain 归档）。
+实施载体 [PLAN-021](../../plans/2026-09/2026-09-29-workspace-directory-hygiene.md)（已按 Retain 归档）。

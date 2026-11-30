@@ -23,7 +23,7 @@ flowchart LR
 - 导入 PDF（页范围可控），以持久任务方式提交解析。
 - 经引擎适配器**直连**本地模型服务（MinerU 先落地）生成页级 Markdown、LaTeX 公式、表格与结构化块；镜像与启停由根仓库 8900 托管（[ADR 0004](docs/adr/0004-model-boundary-and-pipeline-ownership.md)）。
 - 页级质量信号与知识块切分；**无自动兜底**：引擎名显式分派，未实现或未知即报错。
-- 产物落盘 `<QED_DATA_ROOT>/parsed/<domain_id>/<course_id>/<book_id>/`：页图、markdown、blocks.json、chunks.json、manifest；数据根必须显式配置，仓内 `data/` 已退役（[ADR 0009](docs/adr/0009-data-root-must-be-explicit.md)／[ADR 0012](docs/adr/0012-workspace-directory-hygiene.md)）。
+- 产物落盘 `<QED_DATA_ROOT>/parsed/<domain_id>/<course_id>/<book_id>/`：页图、markdown、blocks.json、chunks.json、manifest；数据根必须显式配置，仓内 `data/` 已退役（[ADR 0009](docs/adr/0009-data-root-must-be-explicit.md)／[ADR 0012](docs/history/adr/v2/0012-workspace-directory-hygiene.md)）。
 - 对外 `/api/v1` 契约：书目、任务、单页数据与产物清单，供 QED-Engine 前端调用。
 
 ## 技术栈

@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-014
+主题：2026-09-23-arch010-v01-architecture-form-normalization
+结论：Achieved
+关闭日期：2026-09-23
+承接文档：docs/design/ 三篇的骨架与条文表是本轮的**形状范本**（六段骨架 + 就地条文编号），
+-->
+
 # V0.1 固定文档形式正规化（architecture 体裁与可对账契约）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-23
-关联 ADR：[ADR 0008](../../../adr/0008-fixed-doc-form-and-metadata-genres.md)（体裁化元数据、统一骨架、
+关联 ADR：[ADR 0008](../../adr/v2/0008-fixed-doc-form-and-metadata-genres.md)（体裁化元数据、统一骨架、
 正文去日期化、可对账契约表）
 关联设计：`docs/design/` 三篇的骨架与条文表是本轮的**形状范本**（六段骨架 + 就地条文编号），
 本轮只把 `architecture/` 对齐到同一套体裁规则，不改动任何契约事实
@@ -87,7 +95,7 @@ PLAN-014 为支线行）。
 
 ## 关闭与归档
 
-按 [任务生命周期](../../../standards/task-lifecycle.md) 六步收口。归档判定 **Retain**：本壳保留 ADR 0008
+按 [任务生命周期](../../../guides/development.md) 六步收口。归档判定 **Retain**：本壳保留 ADR 0008
 的落地推导、S1~S7 逐条判定与变异复验证据（这些是后续版本末期轮的参照，不在固定文档里）。
 关闭后迁 `docs/history/plans/2026-09/`，`plans/index.md` 登记去处，todo 的 PLAN-014 行移除、
 ARCH-010 证据列刷新，`确认状态` 处置结果记入 `completed.md`。

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-v03-architecture-rebuild
+结论：Achieved
+关闭日期：2026-07-27
+承接文档：—
+-->
+
 # v0.3 架构重建
 
 设计状态：Accepted

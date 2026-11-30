@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-evaluation-assessment-workspace
+结论：Achieved
+关闭日期：2026-07-30
+承接文档：docs/design/evaluation-governance.md、docs/design/web-workbench.md
+-->
+
 # 中性快照与单运行评估工作区
 
 状态：Completed

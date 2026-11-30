@@ -1,10 +1,18 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-022
+主题：2026-09-30-ledger-row-three-elements
+结论：Achieved
+关闭日期：2026-09-30
+承接文档：无代码面设计契约变更；治理面依据 task-lifecycle.md（列契约）、doc-governance.md
+-->
+
 # 台账行三要素改造（ledger-row-three-elements）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-30
-关联 ADR：[ADR 0013](../adr/0013-ledger-row-three-elements.md)（本壳的实施依据：成功标准＝完成时的具体终态、承载列＝唯一承载文档指针、行内禁日期）、[ADR 0006](../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载与进度单源——本壳只收紧其列名与列语义表述）、[ADR 0008](../adr/0008-fixed-doc-form-and-metadata-genres.md)（固定文档正文去日期化，同一纪律延伸到台账行）、[ADR 0011](../adr/0011-ledger-one-row-per-task.md)（一任务一行不变，请求接收标记改写入「任务」列）
-关联设计：无代码面设计契约变更；治理面依据 [task-lifecycle.md](../standards/task-lifecycle.md)（列契约）、[doc-governance.md](../standards/doc-governance.md)
+关联 ADR：[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)（本壳的实施依据：成功标准＝完成时的具体终态、承载列＝唯一承载文档指针、行内禁日期）、[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载与进度单源——本壳只收紧其列名与列语义表述）、[ADR 0008](../../adr/v2/0008-fixed-doc-form-and-metadata-genres.md)（固定文档正文去日期化，同一纪律延伸到台账行）、[ADR 0011](../../adr/v2/0011-ledger-one-row-per-task.md)（一任务一行不变，请求接收标记改写入「任务」列）
+关联设计：无代码面设计契约变更；治理面依据 [task-lifecycle.md](../../../guides/development.md)（列契约）、[doc-governance.md](../standards/doc-governance.md)
 关联 Tracker：docs/trackers/todo.md（PLAN-022 镜像行；本轮改造的台账自身即验收面）
 归档判定：Retain（含三轮列界/禁词/指针数读数与「补前删」零丢失核对记录，判例同 PLAN-021 的实施载体留档）
 
@@ -214,7 +222,7 @@
 **W16 去重结论（本轮口径的最终形状）**：三列语义、列界数值、禁词清单与四条守护判据的**唯一正文**在
 `docs/standards/task-lifecycle.md`「任务台账与承载」；`todo.md` 只保留读表必需的本地事实（ID 前缀、
 类别与状态取值、排版标记）并以指针承接其余，`doc-governance.md` 两处复写改为链接。立法记录留在
-[ADR 0013](../adr/0013-ledger-row-three-elements.md)（决定体裁，不随标准正文改写）。此后改列契约只动
+[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)（决定体裁，不随标准正文改写）。此后改列契约只动
 task-lifecycle 一处，`test_tracker_governance.py` 的断言与文档措辞随动，不再出现「同一规则三套说法」。
 
 **收口执行**（ADR 0006 六步）：结论入本壳 → todo「治理轮」节整节原子迁移（PLAN-022 行随节移除）→

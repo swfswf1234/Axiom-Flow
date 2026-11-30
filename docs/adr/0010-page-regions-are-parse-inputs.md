@@ -1,7 +1,7 @@
 # ADR 0010：页框图是页级解析输入，不是版本内覆盖层
 
 状态：Accepted
-最后更新：2026-10-22
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/db/models.py`（`AfOperation` 的 `intent` 行与 `intent_key` 唯一键、
 `AfPage` 的版本作用域 PK）、`src/axiom_flow/db/repositories.py`（`OperationRepository` 的
 `upsert_intent`/`replace_page_intents`/`region_id_for`、`EditRow`/`RegionRow` 意图读法）、
@@ -16,6 +16,10 @@
 受理框数门；区域读视图投影待实施）、
 `tests/unit/test_orchestrator.py`（`TestRegionDrivenParse` 每框一次调用、一框至多一块与退化路径）、
 `tests/contract/test_storage_conventions_governance.py` 的落盘面复用
+
+## 现行说明
+
+页级人工意图跨版本存活、版本级编辑结论绑定版本、区域驱动逐框解析及无生效版本拒绝结构操作继续有效。现行承载是 `af_operations` 的 structure/edit 意图行，旧 `af_page_regions` 与 `af_block_edits` 表名只用于说明历史；现行读投影以 API 设计为准。
 
 ## 背景
 

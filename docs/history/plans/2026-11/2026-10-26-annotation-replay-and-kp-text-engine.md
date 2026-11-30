@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-026
+主题：2026-10-26-annotation-replay-and-kp-text-engine
+结论：Achieved
+关闭日期：2026-11-25
+承接文档：knowledge-analysis.md（KA-2／KA-5／KA-20／KA-22／KA-29 的取材、目录阶段输入、长文与槽位、取材剔除判据＝本案条文正本
+-->
+
 # 块类型改判回放、页域识别与梳理文本引擎接入（annotation-replay-and-kp-text-engine）
 
 状态：Completed
@@ -6,7 +14,7 @@
 关联 ADR：[ADR 0004](../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、梳理调用只经适配层，且无静默兜底），
 [ADR 0005](../../adr/0005-mysql-integration-test-isolation.md)（`qed_test` 白名单＝自有 `af_*`＋`alembic_version`；本案只写共享 `qed_llm_calls` 的行、不改结构），
 [ADR 0010](../../adr/0010-page-regions-are-parse-inputs.md)（页级人工意图跨版本存活的先例，`corrected_type` 的绑定形状沿用），
-[ADR 0013](../../adr/0013-ledger-row-three-elements.md)／[ADR 0018](../../adr/0018-task-column-bound-and-progress-ban.md)（台账行列界），
+[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)／[ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（台账行列界），
 [ADR 0015](../../adr/0015-db-single-source-for-readiness.md)（就绪唯一源＝DB，页域判据不得反过来改判页状态），
 [ADR 0016](../../adr/0016-af-family-rebuild-into-four-tables.md)（四表形状已封闭：本案**零 ALTER、零新列、零新域值**）
 关联设计：[knowledge-analysis.md](../../design/knowledge-analysis.md)（`KA-2`／`KA-5`／`KA-20`／`KA-22`／`KA-29` 的取材、目录阶段输入、长文与槽位、取材剔除判据＝本案条文正本），

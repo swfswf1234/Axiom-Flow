@@ -1,16 +1,26 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0014
+主题：0014-develop-branch-rename
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/guides/development.md、AGENTS.md
+-->
+
 # ADR 0014：开发分支改名 `develop`，`release` 名称退役
 
-状态：Accepted
-最后更新：2026-09-30
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：无（分支口径与治理文档措辞，不映射具体模块；`src/` 与 `scripts/` 零分支名硬编码）
 关联测试：无（分支名不在契约断言面内；改动为文档措辞，由全量门禁与链接守护承接）
+承接落点：docs/guides/development.md、AGENTS.md
+承接日期：2026-11-28
 
 ## 背景
 
 本仓库分支模型只有两条：`main` 保存已确认的稳定基线，另一条承接日常开发。后者自 v2 纪元起名为
 `release`，与本仓库既有用词冲突：
 
-1. **与「发布」动作抢词**：`AGENTS.md` 与 [任务生命周期](../standards/task-lifecycle.md) 的 D 类定义、
+1. **与「发布」动作抢词**：`AGENTS.md` 与 [任务生命周期](../../../guides/development.md) 的 D 类定义、
    「不得隐式创建标签或 GitHub Release」条款都用 release 一词表达**发布动作**，而 `release` 分支本身
    不表示任何发布动作——日常提交全部落它，名字与实际职责相反。
 2. **与 v0.1 发布口径混读**：v0.1 收口时「打标签 `v0.1.0` 并把 `release` 合入 `main`」（见
@@ -29,8 +39,8 @@
 2. **纪律不变，只换名字**：合并回 `main` 仍需「用户明确要求 ＋ 适用门禁完成」两个条件，仍不得隐式
    创建标签或 GitHub Release；本仓库无远端 CI，本地门禁（`pytest tests -q` ＋ `ruff check src tests`）
    仍是唯一门禁，直接推送开发分支或合并回 `main` 前必须完成。
-3. **同步面**：`AGENTS.md`「分支与完成门禁」、[测试架构与门禁](../standards/testing.md) 的门禁前置、
-   [文档治理规范](../standards/doc-governance.md)「版本末期文档整理」触发条件三处正文改指 `develop`。
+3. **同步面**：`AGENTS.md`「分支与完成门禁」、[测试架构与门禁](../../../standards/testing.md) 的门禁前置、
+   [文档治理规范](../../../standards/doc-governance.md)「版本末期文档整理」触发条件三处正文改指 `develop`。
 4. **历史措辞不回改**：`docs/history/**`、`completed.md` 已关闭行、`project-status.md` 的日期化轮次记录
    与已归档计划壳中的 `release` 字样属**当时记录**，保留不改写；本 ADR 是两者的对照点
    （2026-09-30 之前的 `release` ＝之后的 `develop`）。
@@ -52,4 +62,4 @@
 被取代：无。
 关联：[ADR 0008](0008-fixed-doc-form-and-metadata-genres.md)（固定文档正文用词纪律）、v1 纪元归档决策
 `0023-remove-github-actions-ci`（无远端 CI 的结论继续适用，只读参照
-[历史 ADR 目录](../history/v1-20260814/adr/index.md)）。
+[历史 ADR 目录](../../v1-20260814/adr/index.md)）。

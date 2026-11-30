@@ -14,7 +14,7 @@ QED-Engine 负责，本仓库只保证 API 契约与产物格式稳定。
 
 接到任务后按顺序执行：
 
-1. 检查工作树和当前分支，保留用户已有变更。
+1. 检查工作树和当前分支，保留用户已有变更；根仓库 agent 在本仓库仅做非 git 只读检查，不执行 `status`/`log`/`diff` 等任何 git 命令。
 2. 先读 `docs/trackers/project-status.md`（30 秒现状）与 `docs/architecture/overview.md` 了解
    拓扑，再从 `docs/index.md` 进入对应文档域，阅读 `docs/trackers/todo.md`（任务清单）和
    关联计划。
@@ -22,7 +22,7 @@ QED-Engine 负责，本仓库只保证 API 契约与产物格式稳定。
    `docs/guides/development.md`，运行与数据操作查 `docs/guides/operations.md`。
 4. 按下方「标准映射」定位本任务需要的标准与文档；在 `docs/architecture/code-map.md` 定位受影响
    模块、DesignRef、实现状态和测试。
-5. 阅读对应 architecture、design 和 Accepted ADR；v1 时代资料只查
+5. 阅读对应 architecture、design 和 Accepted ADR；v0.x、v1 与已吸收 v2 资料只查
    `docs/history/`（解释背景，不覆盖当前设计）。
 
 常用定位命令：
@@ -41,10 +41,12 @@ rg -n "<接口或状态名>" docs/adr docs/design docs/history
 | 项目状态快照 | [docs/trackers/project-status.md](docs/trackers/project-status.md) |
 | 文档治理 | [docs/standards/doc-governance.md](docs/standards/doc-governance.md) |
 | ADR 治理 | [docs/standards/adr-governance.md](docs/standards/adr-governance.md) |
-| 任务生命周期 | [docs/standards/task-lifecycle.md](docs/standards/task-lifecycle.md) |
+| 任务分类、计划与并发 | [docs/guides/development.md](docs/guides/development.md) |
 | 测试门禁 | [docs/standards/testing.md](docs/standards/testing.md) |
 | 跨项目协作 | [docs/standards/cross-project-collaboration.md](docs/standards/cross-project-collaboration.md) |
-| 本地环境 | [docs/standards/local-dev.md](docs/standards/local-dev.md) |
+| 代码规范 | [docs/standards/code-standards.md](docs/standards/code-standards.md) |
+| 临时目录与数据存储 | [docs/standards/storage-conventions.md](docs/standards/storage-conventions.md) |
+| 本地环境 | [docs/guides/local-dev.md](docs/guides/local-dev.md) |
 | 模块映射 | [docs/architecture/code-map.md](docs/architecture/code-map.md) |
 | 开发/联调门禁 | [docs/guides/development.md](docs/guides/development.md) |
 | 全部入口汇总 | [docs/index.md](docs/index.md) |
@@ -58,7 +60,7 @@ rg -n "<接口或状态名>" docs/adr docs/design docs/history
 | PDF 导入与页图 | `src/axiom_flow/ingest/` | `docs/design/parsing-pipeline.md` | `tests/unit/test_ingest.py` |
 | 书目同步 / af_* 表 / 块编辑 | `src/axiom_flow/db/`（待实现） | `docs/design/parsing-management.md`、`docs/architecture/database-design.md` | `tests/unit/`、契约测试 |
 | 统一格式与 schemas | `src/axiom_flow/schemas.py` | `docs/design/parsing-pipeline.md` | `tests/unit/test_schemas.py` |
-| API 端点 | `src/axiom_flow/api/` | `docs/architecture/api.md` | `tests/contract/test_api_v1_contract.py` |
+| API 端点 | `src/axiom_flow/api/` | `docs/architecture/api-contracts.md` | `tests/contract/test_api_v1_contract.py` |
 | 模型启停、容器 | 根仓库 `scripts/image-model/`（本仓库只读引用） | `docs/design/model-integration.md` | 经 8900 控制台冒烟 |
 | 文档体系、计划、ADR | `docs/` | `docs/standards/doc-governance.md`、`adr-governance.md` | `tests/contract/` |
 | 测试分层与门禁 | `tests/`、`pyproject.toml` | `docs/standards/testing.md` | `tests/contract/test_test_suite_governance.py` |
@@ -83,18 +85,21 @@ rg -n "<接口或状态名>" docs/adr docs/design docs/history
 历史资料。历史资料只解释背景，不覆盖当前设计。
 
 - `docs/standards/` 是工程治理规则的唯一事实源，具体采用[文档治理规范](docs/standards/doc-governance.md)、
-  [任务生命周期](docs/standards/task-lifecycle.md)、[ADR 治理](docs/standards/adr-governance.md)、
-  [测试架构与门禁](docs/standards/testing.md)、[跨项目协作流程](docs/standards/cross-project-collaboration.md)
-  和[本地开发环境](docs/standards/local-dev.md)。
-- 任务先按任务生命周期分类并建立适用计划；需要长期决策时按 ADR 治理新增决定；关闭时按文档
-  规范选择归档或删除。日常小规模数据与发布操作不建立独立计划，由 git 提交与标签留痕；正式
-  发布、受保护环境和大规模数据操作仍要求 D 类计划。
+  [ADR 治理](docs/standards/adr-governance.md)、[代码规范](docs/standards/code-standards.md)、
+  [临时目录与数据存储规范](docs/standards/storage-conventions.md)、
+  [测试架构与门禁](docs/standards/testing.md)、
+  [跨项目协作流程](docs/standards/cross-project-collaboration.md)；机器绑定事实见
+  [本地开发环境](docs/guides/local-dev.md)。
+- 任务按[开发指南](docs/guides/development.md)的 A/B/C/D 分类、计划准入与并发规则推进；台账字段与
+  状态以 todo 为准，关闭按文档治理规范。A 类日常操作不新增任务或独立计划；D 类发布、受保护环境
+  与大规模数据操作必须有计划、备份、回滚和完整差异复核。
 - 外部模型/工具实验前必须冻结假设、样本、内容哈希、预算和采纳门槛；结果经 ADR 接受后才成为
   设计。
 
 ## 文档与代码追溯
 
-具体格式、豁免和同步触发项以[文档治理规范](docs/standards/doc-governance.md)为准。执行时先查
+具体格式、豁免和同步触发项以[文档治理规范](docs/standards/doc-governance.md)为准。`docs/architecture/` 是结果文档：
+正文只声明设计状态与稳定关联文档，不记录实现状态、确认状态、日期、任务过程或运行现状。执行时先查
 `docs/architecture/code-map.md`；职责或契约变化必须同步文件头、关联架构/设计和测试。架构变更
 运行 `tests/contract/test_architecture_documents.py`，设计变更运行
 `tests/contract/test_design_documents.py`，code-map 变化运行
@@ -107,23 +112,23 @@ rg -n "<接口或状态名>" docs/adr docs/design docs/history
 
 ## 工作区边界与跨项目协作
 
-本仓库（Axiom-Flow）是独立 git 仓库，也是 agent 的**唯一合法工作区**；QED-Engine 根仓库与
-QED-Tracker 一律**只读**（理解契约与联调上下文），禁止任何文件或 git 写入。用户口头指令
-（如「改造 QED-Engine 某服务」）不豁免此边界；对根仓库的代码改动必须由根仓库自身执行。
+本仓库（Axiom-Flow）是独立 git 仓库；本仓库 agent 的唯一合法工作区仍是本仓库，QED-Engine 根仓库与
+QED-Tracker 对本仓库 agent 一律**只读**（理解契约与联调上下文），禁止任何文件写入和任何 git 命令（含只读
+`status`/`log`/`diff`），不得逐次授权豁免。用户口头指令
+（如「改造 QED-Engine 某服务」）不豁免本边界；对根仓库的代码改动必须由根仓库自身执行。
+反向的根仓库 agent 默认仅可读取本仓库与修改文档；用户明确委派根侧执行并在根承载计划记录授权后，
+可在委派范围内修改本仓库源码、测试与配置（文档默认可写）（根 ADR 0043），但子项目 git 仍绝对禁止。
 跨项目请求的接收（评审 → 执行 → 回执）与发起流程见
 [跨项目协作流程](docs/standards/cross-project-collaboration.md)。误写入根仓库时立即登记
 todo 并请求用户协助回滚。
 
-工作区目录卫生（[ADR 0012](docs/adr/0012-workspace-directory-hygiene.md)）：仓库根 `tmp/` 是
-**唯一**临时与窗口留档区（临时脚本、探针、D 类备份一律落此，`.gitignore` 已收，内容不重要、
-可随手清理、不作为事实源）；仓内 `data/` 已退役且永久不是数据根；`scripts/` 只放长期受管脚本；
-`logs/` 只写本项目日志且文件数 ≤3；本仓库不含前端。根 `tmp/` 与 `<QED_DATA_ROOT>/tmp/` 是两个
-不同位置，后者服务永不写入（PP-6）。
+工作区目录、缓存、日志、数据根与测试落位统一按
+[临时目录与数据存储规范](docs/standards/storage-conventions.md)执行；本仓库不含前端。
 
 **技能正本两处受管目录**：`.qoder/skills/`（Qoder 端）与 `.dsh/skills/`（DSH 端，扫描 rank 100），
 均以内容模式白名单入库、其余本机面忽略；两端各自演进、不互为镜像，靠「同骨架、受控差异」约束
 （差异只在作用域、编号与本机实测事实三类，骨架不动）。机器绑定事实见
-`docs/standards/local-dev.md`「Agent 工具层（DSH 端）」节。
+`docs/guides/local-dev.md`「Agent 工具层（DSH 端）」节。
 
 ## 变更分级与边界（AI 开发守则）
 
@@ -140,14 +145,14 @@ todo 并请求用户协助回滚。
 | 一般小改（措辞、链接、错别字、无行为修正） | 豁免 | 差异 + 验证记录承接，不入 todo |
 | `standards/` 实质规则变更 | 先立 ADR | 按[文档治理规范](docs/standards/doc-governance.md)新增 ADR |
 
-任务工作类型（A 文档/低风险、B 确定性实现、C 实验性决策、D 发布/数据操作）与计划准入见
-[任务生命周期](docs/standards/task-lifecycle.md)；两类维度正交，均须遵守。
+任务工作类型（A 日常小规模源码/文档/数据、B 新功能或多步变更、C 外部依赖或实验、D 发布/受保护
+环境/大规模数据）与计划准入见[开发指南](docs/guides/development.md)；两类维度正交，均须遵守。
 
 ## 分支与完成门禁
 
-- `main` 保存已经确认的稳定基线，`develop` 承接后续开发（[ADR 0014](docs/adr/0014-develop-branch-rename.md)：
-  `release` 为旧名，2026-09-30 起改为此名，分支职责与门禁纪律不变）；开始实现前先确认当前位于
-  `develop`。历史资料与已关闭台账里的 `release` 分支字样按当时记录保留，不改写。
+- `main` 保存已经确认的稳定基线，`develop` 承接后续开发（决定已吸收至
+  [ADR 0014 归档件](docs/history/adr/v2/0014-develop-branch-rename.md)，`release` 为旧名）；
+  开始实现前先确认当前位于 `develop`。历史资料与已关闭台账里的 `release` 字样按当时记录保留。
 - 普通开发提交和推送进入 `develop`。只有用户明确要求并完成适用门禁后，才把 `develop` 合并回
   `main`；不得隐式创建标签或 GitHub Release。
 - 本仓库无远端 CI，本地门禁是唯一门禁（`pytest tests -q` + `ruff check src tests`）；直接推送
@@ -162,6 +167,7 @@ todo 并请求用户协助回滚。
 3. 架构与设计触发项已同步正文与 Mermaid，语义、映射、链接和适用回归/冒烟测试通过。
 4. 可复现失败已进入 todo；外部依赖失败有证据、恢复条件和责任位置。
 5. D 类操作已经完成备份、回滚和完整差异复核，没有隐式执行。
-6. 收口顺序完整（ADR 0006，缺任一项视为未收尾）：承载文档写结论 → todo 行压缩并关闭 →
-   completed.md 迁移 → plans/index.md 登记 Retain/Delete → project-status 刷新 → 门禁全绿。
+6. 收口顺序完整（见[文档治理规范](docs/standards/doc-governance.md)）：承载文档写结论 → todo 行
+   压缩并移出 → completed.md 迁移 → plans/index.md 登记 Retain/Delete → project-status 按需刷新 →
+   门禁全绿。
 7. 未越界：对 QED-Engine 根仓库 / QED-Tracker 只读，无任何写入；误写入已登记并请求回滚。

@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：af-books-sync
+结论：Archived
+关闭日期：2026-09-11
+承接文档：—
+-->
+
 # af_books 书目同步与块判定（Axiom-Flow × QED-Engine 文档解析管理）
 
 设计状态：Draft

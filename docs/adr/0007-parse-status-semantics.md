@@ -1,9 +1,13 @@
 # ADR 0007：解析状态语义三分（结局三态、进度/结局分列、启动期归一）
 
 状态：Accepted
-最后更新：2026-10-22
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/schemas.py`（`JobStatus`/`ParseStatus`）、`src/axiom_flow/orchestrator/pipeline.py`（终态判定）、`src/axiom_flow/orchestrator/jobs.py`（执行器）、`src/axiom_flow/db/models.py`（`AfBook` 的进度/结局两列与 `AfOperation` 的 parse 行状态列）、`src/axiom_flow/api/main.py`（lifespan）
 关联测试：`tests/unit/test_schemas.py`、`tests/unit/test_orchestrator.py`、`tests/unit/test_db_migrations.py`、`tests/contract/test_api_v1_contract.py`、`tests/integration/test_parse_persistence.py`
+
+## 现行说明
+
+六态任务状态、书级进度与结局分列、启动期归一及单实例前提继续有效。现行页齐备判据按 ADR 0015 保留 DB 状态与产物完整性双读；失败页与任务事件落在 `af_operations`，旧表名只用于解释历史迁移。
 
 ## 背景
 
@@ -75,5 +79,5 @@ DEFECT-006/007 的取证（[PLAN-003](../history/plans/2026-09/2026-09-20-parse-
 关联：承接 DEFECT-006（部分成功语义）与 DEFECT-007（假 `running`）的关闭条件成文；解除 ARCH-003
 的裁决阻塞；为 REQ-087 提供成文数据来源但不含其端点范围。实施载体 PLAN-006 已于 2026-09-21 关闭
 并按 Delete 删除计划壳（正文见锚点 `9034a19`），结论落 `design/parsing-management.md` 的 `PM-8`~`PM-14`
-（原编号 S1~S7，2026-09-23 叙述框架重整时就地改号）、`architecture/api.md` 状态机表与
+（原编号 S1~S7，2026-09-23 叙述框架重整时就地改号）、`architecture/api-contracts.md` 状态机表与
 `architecture/database-design.md` 列语义。

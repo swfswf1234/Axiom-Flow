@@ -95,7 +95,7 @@ def upgrade() -> None:
             "op_kind",
             sa.String(24),
             nullable=False,
-            comment="闭集 parse/edit/structure/confirm/ingest/sync/purge/index/kp（index 与 kp 本轮无写者）",
+            comment="闭集 parse/edit/structure/confirm/ingest/sync/purge/index/kp（index 无写者；kp 由仓储写入）",
         ),
         sa.Column(
             "lifecycle",
@@ -114,7 +114,7 @@ def upgrade() -> None:
             sa.String(64),
             nullable=False,
             server_default=_EMPTY,
-            comment="structure 行＝region_id、kp 相关行＝node_id，其余 ''",
+            comment="structure 行＝region_id、kp 批次行＝gen_batch，其余 ''",
         ),
         sa.Column(
             "intent_key",
@@ -164,7 +164,7 @@ def upgrade() -> None:
         sa.Column("note", sa.String(1000), nullable=False, server_default=_EMPTY),
         sa.Column("meta", sa.JSON(), nullable=True, comment="扩展槽"),
         sa.Column("created_at", sa.DateTime(), nullable=False, comment="事件发生时刻"),
-        sa.Column("updated_at", sa.DateTime(), nullable=False, comment="event 行恒等于 created_at"),
+        sa.Column("updated_at", sa.DateTime(), nullable=False, comment="event 行由 parse 行条件回写移动；非 parse event 恒等于 created_at"),
         sa.PrimaryKeyConstraint("op_id"),
         sa.UniqueConstraint("intent_key", name="uq_af_operations_intent"),
         comment="事件明细表：一次操作一行（解析版本 / 块编辑 / 结构声明 / 确认 / ingest / 同步 / 清除 / 梳理流水）",

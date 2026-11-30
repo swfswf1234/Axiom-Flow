@@ -10,6 +10,8 @@
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 CODE_MAP = ROOT / "docs" / "architecture" / "code-map.md"
 ACTIVE_DOCUMENTS = [
@@ -18,7 +20,7 @@ ACTIVE_DOCUMENTS = [
     ROOT / "docs" / "design" / "model-integration.md",
     ROOT / "docs" / "design" / "knowledge-analysis.md",
     ROOT / "docs" / "architecture" / "overview.md",
-    ROOT / "docs" / "architecture" / "api.md",
+    ROOT / "docs" / "architecture" / "api-contracts.md",
     ROOT / "docs" / "architecture" / "database-design.md",
 ]
 PATH_CELL = re.compile(r"`([^`]+)`")
@@ -94,8 +96,8 @@ def test_mapped_test_references_exist() -> None:
 
 
 def test_unmanaged_paths_exist() -> None:
-    rows = _table_rows("非受管配置")
-    assert rows
+    rows = _table_rows("路径边界")
+    assert rows, "路径边界未登记任何路径"
     for row in rows:
         if "根仓库" in " ".join(row):  # 根仓库侧路径不在本工作区，只登记不校验
             continue
@@ -103,12 +105,107 @@ def test_unmanaged_paths_exist() -> None:
             candidate = path.split("（")[0].rstrip("/")
             if not candidate:
                 continue
-            assert (ROOT / candidate).exists(), f"非受管配置指向不存在的路径：{candidate}"
+            assert (ROOT / candidate).exists(), f"路径边界指向不存在的路径：{candidate}"
 
 
-def test_active_architecture_and_design_documents_declare_metadata() -> None:
+def test_unmanaged_heading_guard_detects_renamed_section(tmp_path: Path) -> None:
+    """失败自证：标题漂移必须让路径存在性守护报错，而不是静默跳过空表。"""
+    document = tmp_path / "code-map.md"
+    document.write_text(CODE_MAP.read_text(encoding="utf-8"), encoding="utf-8")
+    document.write_text(
+        document.read_text(encoding="utf-8").replace("### 路径边界", "### 非受管配置", 1),
+        encoding="utf-8",
+    )
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("tests.contract.test_code_document_mapping.CODE_MAP", document)
+        with pytest.raises(AssertionError, match="路径边界"):
+            test_unmanaged_paths_exist()
+
+
+def _module_row_for(path: str) -> list[str]:
+    return next(row for row in _table_rows("受管模块") if row[0].strip("`").rstrip("/") == path)
+
+
+def _design_refs(source: str) -> set[str]:
+    marker = next((line for line in source.splitlines() if "设计关联（DesignRef）" in line), "")
+    return set(re.findall(r"docs/[^\s`)\]|，、（]+\.md", marker))
+
+
+def test_filesystem_modules_are_covered_by_exact_or_directory_mapping() -> None:
+    """文件系统 → code-map 反向扫描：每个业务 Python 文件必须被文件行或目录行覆盖。"""
+    rows = _table_rows("受管模块")
+    mapped = [row[0].strip("`") for row in rows]
+    uncovered: list[str] = []
+    for path in sorted((ROOT / "src" / "axiom_flow").rglob("*.py")):
+        relative = path.relative_to(ROOT).as_posix()
+        if path.name in {"__init__.py", "__main__.py"}:
+            continue
+        covered = relative in {item.rstrip("/") for item in mapped} or any(
+            candidate.endswith("/") and relative.startswith(candidate) for candidate in mapped
+        )
+        if not covered:
+            uncovered.append(relative)
+    assert not uncovered, f"文件系统模块未登记：{uncovered}"
+
+
+def test_reverse_coverage_guard_detects_unmapped_module() -> None:
+    """失败自证：临时新模块不在映射表时必须被反向扫描抓到。"""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(Path, "rglob", lambda self, pattern: [self / "unmapped.py"])
+        with pytest.raises(AssertionError, match="unmapped.py"):
+            test_filesystem_modules_are_covered_by_exact_or_directory_mapping()
+
+
+def test_file_headers_declare_exact_mapped_design_references() -> None:
+    """精确文件行 ↔ DesignRef 双向对账；目录行不冒充逐文件文件头声明。"""
+    for row in _table_rows("受管模块"):
+        token = row[0].strip("`")
+        path = ROOT / token.rstrip("/")
+        if not path.is_file() or path.suffix != ".py":
+            continue
+        header = path.read_text(encoding="utf-8").split('"""', 2)[1]
+        assert "设计关联（DesignRef）" in header, f"缺少 DesignRef：{token}"
+        mapped_refs = {path.relative_to(ROOT).as_posix() for path in _resolved_references(" ".join(row[1:4]))}
+        assert _design_refs(header) == mapped_refs, (
+            f"DesignRef 与映射不一致：{token}"
+        )
+
+
+def test_design_reference_guard_detects_old_filename(tmp_path: Path) -> None:
+    """失败自证：旧文件名残留在 DesignRef 时必须触发精确对账失败。"""
+    row = _module_row_for("src/axiom_flow/api/admin.py")
+    source = (ROOT / row[0].strip("`")).read_text(encoding="utf-8")
+    mutated = source.replace("docs/architecture/api-contracts.md", "docs/architecture/api.md", 1)
+    assert mutated != source
+
+    source_path = tmp_path / row[0].strip("`")
+    source_path.parent.mkdir(parents=True)
+    source_path.write_text(mutated, encoding="utf-8")
+    code_map = tmp_path / "docs" / "architecture" / "code-map.md"
+    code_map.parent.mkdir(parents=True)
+    code_map.write_text(
+        "### 受管模块\n\n"
+        "| 模块 | 层 | 职责 | 事实源 | 测试 |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        f"| `{row[0]}` | 运维接口层 | 临时变异 | docs/architecture/api-contracts.md | `tests/contract/test_api_v1_contract.py` |\n",
+        encoding="utf-8",
+    )
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("tests.contract.test_code_document_mapping.ROOT", tmp_path)
+        patch.setattr("tests.contract.test_code_document_mapping.CODE_MAP", code_map)
+        with pytest.raises(AssertionError, match="DesignRef 与映射不一致"):
+            test_file_headers_declare_exact_mapped_design_references()
+
+
+def test_active_documents_declare_metadata_by_genre() -> None:
     for document in ACTIVE_DOCUMENTS:
         content = document.read_text(encoding="utf-8")
-        assert "关联代码：" in content, document
-        assert "关联测试：" in content, document
-        assert "关联 ADR：" in content, document
+        if document.parent.name == "architecture":
+            assert "设计状态：" in content, document
+            assert "关联文档：" in content, document
+            for forbidden in ("确认状态：", "实现状态：", "最后更新：", "关联代码：", "关联测试：", "关联 ADR："):
+                assert forbidden not in content, f"{document}: {forbidden}"
+        else:
+            assert "关联代码：" in content, document
+            assert "关联测试：" in content, document
+            assert "关联 ADR：" in content, document

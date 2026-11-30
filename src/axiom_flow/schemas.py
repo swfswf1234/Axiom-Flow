@@ -1,5 +1,7 @@
 """Axiom-Flow 统一格式 schema：内外契约单一事实源（设计见 docs/design/parsing-pipeline.md）。
 
+设计关联（DesignRef）：docs/architecture/api-contracts.md
+
 产物形态（`<QED_DATA_ROOT>/parsed/<domain_id>/<course_id>/<book_id>/`）：
 - 根视图（ingest 拥有）   ← 只有 `pages/p*.png` 页图；`book.json`/`manifest.json` 已退役（REQ-097）
 - `versions/<job_id>/`   ← 一次解析任务 = 一个完整快照版本（book.json + pages/ + chunks.json + manifest.json，唯一正本）

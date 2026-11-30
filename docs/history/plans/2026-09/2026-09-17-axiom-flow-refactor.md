@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-002
+主题：2026-09-17-axiom-flow-refactor
+结论：Achieved
+关闭日期：2026-09-21
+承接文档：model-integration.md、parsing-pipeline.md、parsing-management.md
+-->
+
 # Axiom-Flow 配置简化与解析重构（axiom-flow-refactor）
 
 状态：Completed
@@ -258,7 +266,7 @@ D3 真机删除演练（需用户批准）与 DEFECT-006/007 语义裁决而长�
 
 ## 台账历史归档（2026-09-21 承载契约压缩）
 
-按 [ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md) 决定 4 压缩 todo 行证据列，以下为
+按 [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md) 决定 4 压缩 todo 行证据列，以下为
 PLAN-002 行被移除的历史日志原文（保留原貌，不回改）。
 
 > **2026-09-20 复核收窄**：Step 1 与 Step 2-A~E 交付、门禁 245 passed + ruff 全绿，DB 与存储支线关闭；**2026-09-20 收口**：Step 3 联调与缺陷修复由 PLAN-003 承接，本计划剩余仅「标准 6/7 随 PLAN-003 关闭即判达成 + 标准 8 回执」

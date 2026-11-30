@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：2026-07-isolated-evaluation-runtime
+结论：Achieved
+关闭日期：2026-07-30
+承接文档：docs/architecture/data-lifecycle.md、docs/design/evaluation-governance.md
+-->
+
 # 隔离真实评估运行环境
 
 状态：Completed

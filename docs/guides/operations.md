@@ -1,12 +1,12 @@
 # 运维指南
 
 状态：Current
-最后更新：2026-10-22
+最后更新：2026-11-28
 
 ## 8902 API 服务生命周期
 
 本仓库 8902 API 服务（`uvicorn axiom_flow.api.main:app`，Windows 侧）启停由生命周期脚本
-`scripts/axiom_flow_service.py` 管理（契约见 [8902 API 接口文档](../architecture/api.md) ①生命周期与健康）：
+`scripts/axiom_flow_service.py` 管理（契约见 [8902 API 接口文档](../architecture/api-contracts.md) ①生命周期与健康）：
 
 ```powershell
 & D:\software\anaconda3\envs\QED_env\python.exe scripts/axiom_flow_service.py start --wait
@@ -17,7 +17,7 @@
 
 - 就绪判据：`GET /api/v1/health` 返回 200（8900 控制中心与 `start-all.ps1` 探测路径一致）。
 - PID 文件 `logs/qed-axiom.pid`，子进程日志 `logs/qed-axiom-serve.log`（`"ab"` 追加、无轮转）。
-- `logs/` 守则（[ADR 0012](../adr/0012-workspace-directory-hygiene.md) 决定 4，人工执行、无代码轮转）：
+- `logs/` 守则（[临时目录与数据存储规范](../standards/storage-conventions.md)，人工执行、无代码轮转）：
   只写本项目日志与运行时文件、名字一律以 `qed-axiom` 开头（含 `qed-axiom.pid`）、**区内文件数固定不超过 3 个**，
   超出即删最旧者；外部组件（8900/8903/MinerU 容器）的日志不得写进本目录。
 - 端口来源：`QED_AXIOM_URL` 解析 > `AXIOM_PORT` > 8902。
@@ -64,13 +64,14 @@
 | `<QED_DATA_ROOT>/parsed/<domain_id>/<course_id>/<book_id>/` | **根视图**：`book.json`、`pages/p<NNNN>.png`（150 DPI 页图正本，ingest 产物）、`manifest.json`；重新 ingest 只原子替换这三者 |
 | `…/<book_id>/versions/<job_id>/` | **一次解析任务 = 一个版本**（PLAN-004 / REQ-080）：`book.json`、`pages/p<NNNN>.{png,md,blocks.json}`、`chunks.json`、`manifest.json`；生效版本由 `af_books.active_job_id` 指认，页图为根视图页图的**硬链接**（同一页图在 N 个版本不重复占盘） |
 | `<QED_DATA_ROOT>/raw/<domain_id>/<course_id>/*.pdf` | 源书库（只读，QED-Tracker 写入；如 `math-advanced/math_analysis/`） |
-| `<QED_DATA_ROOT>/backups/` | D 类数据操作的备份留痕例外区（根仓库 ADR 0018）：命名 `YYYY-MM-DD-<任务标识>`，对应操作必须在本仓 todo/收口记录登记；本仓一次性窗口的备份件落**仓库根** `tmp/backups/`（不在数据根内、`.gitignore` 排除、可随手清理，[ADR 0012](../adr/0012-workspace-directory-hygiene.md)）；需长期保值的回滚锚点必须写进本行数据根路径 |
+| `<QED_DATA_ROOT>/backups/` | D 类数据操作的备份留痕例外区（根仓库 ADR 0018）：命名 `YYYY-MM-DD-<任务标识>`，对应操作必须在本仓 todo/收口记录登记；本仓一次性窗口的备份件落**仓库根** `tmp/backups/`（不在数据根内、`.gitignore` 排除、可随手清理，[临时目录与数据存储规范](../standards/storage-conventions.md)）；需长期保值的回滚锚点必须写进本行数据根路径 |
 | `<QED_DATA_ROOT>/tmp/` | **本服务不写**：引擎中间产物只在内存（[PP-6](../design/parsing-pipeline.md)），`tmp/axiom-flow/<job_id>/` 一旦存在即缺陷 |
-| `<仓库工作区根>/tmp/` | **仓库内唯一临时与留档区**（[ADR 0012](../adr/0012-workspace-directory-hygiene.md)）：一次性窗口驱动与探针脚本、真机取证留档（`tmp/probes/<窗口>/`）、备份件（`tmp/backups/`）；`.gitignore` 排除 ⇒ **不入库、不作为事实源、可随手清理**，需长期保存的结论一律写进 `docs/`。其内 `tmp/probes/<窗口>/root/` 是窗口脚本显式声明的**探针数据根**，与真实数据根同受「只写 `parsed/`」约束。**与上一行的数据根 `tmp/` 是两个不同位置**，本仓凡指仓内者一律写「仓库根 `tmp/`」 |
+| `<仓库工作区根>/tmp/` | **仓库内唯一临时与留档区**（[临时目录与数据存储规范](../standards/storage-conventions.md)）：一次性窗口驱动与探针脚本、真机取证留档（`tmp/probes/<窗口>/`）、备份件（`tmp/backups/`）；`.gitignore` 排除 ⇒ **不入库、不作为事实源、可随手清理**，需长期保存的结论一律写进 `docs/`。其内 `tmp/probes/<窗口>/root/` 是窗口脚本显式声明的**探针数据根**，与真实数据根同受「只写 `parsed/`」约束。**与上一行的数据根 `tmp/` 是两个不同位置**，本仓凡指仓内者一律写「仓库根 `tmp/`」 |
 
 **留档区与瞬态核对步**（发现即登记处置，勿随手删）：
 
-1. 仓内**不得存在 `data/`**（留档区已按 [ADR 0012](../adr/0012-workspace-directory-hygiene.md) 决定 2 退役，
+1. 仓内**不得存在 `data/`**（留档区已按
+   [临时目录与数据存储规范](../standards/storage-conventions.md) 退役，
    2026-09-29 清空且不备份）；仓库根 `tmp/` 内的留档件不受产物形状约束（非数据根、内容可弃），
    但探针数据根 `tmp/probes/<窗口>/root/` 内的布局仍须与真实数据根同构——由
    `tests/contract/test_storage_conventions_governance.py` 在默认门禁断言。
@@ -269,7 +270,7 @@
 
 ## 管理面一键清除 runbook（`POST /api/v1/admin/purge`）
 
-契约与不变式见 [api.md「非公开管理面」节](../architecture/api.md)（PLAN-010 / ARCH-024）。这里只写
+契约与不变式见 [api.md「非公开管理面」节](../architecture/api-contracts.md)（PLAN-010 / ARCH-024）。这里只写
 操作口径。**它与 `DELETE /books/{id}` 的分工**：后者是面向消费方的常规删除，保留 parse 事件行作审计；
 审计行；前者是「先清后建」的运维重置，**连任务行一起清**、可按书目或全项目，且默认不挂载。
 
@@ -310,4 +311,4 @@
 ## 数据操作分类
 
 日常小规模数据操作（单书导入、重跑单页）为 A 类，git 提交留痕即可；大规模批量（如全部
-12 本重解析）或受保护环境操作需按任务生命周期建立 D 类计划（备份 + 回滚 + 差异复核）。
+12 本重解析）或受保护环境操作需按[开发指南](development.md)建立 D 类计划（备份 + 回滚 + 差异复核）。

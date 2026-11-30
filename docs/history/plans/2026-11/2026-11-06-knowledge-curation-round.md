@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-028
+主题：2026-11-06-knowledge-curation-round
+结论：Achieved
+关闭日期：2026-11-24
+承接文档：knowledge-analysis.md（KA-1~KA-50 在册条文＝本案改动面基线，新条从 KA-51 起）、
+-->
+
 # 知识梳理轮接口与链路统一实施（knowledge-curation-round）
 
 状态：Completed
@@ -7,7 +15,7 @@
 [ADR 0007](../../../adr/0007-parse-status-semantics.md)（进度与结局分列是本案梳理结局位的形状来源）、
 [ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（就绪的唯一事实源是 DB，本案不把产物文件升成判据）、
 [ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md)（决定 2 的「当前态四源」与决定 10 ① 的「同步 upsert 禁写 `af_books.meta`」＝本案必须加真列的直接依据；决定 11 已立「加列不加表」的先例）、
-[ADR 0013](../../../adr/0013-ledger-row-three-elements.md)／[ADR 0018](../../../adr/0018-task-column-bound-and-progress-ban.md)（本案台账行的三列口径）
+[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)／[ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（本案台账行的三列口径）
 本案另需一枚新 ADR（ADR 0019）：把「梳理结局」写进 `af_books` 当前态清单，并为档 B 加列放行——W1 的前置立法。
 关联设计：[knowledge-analysis.md](../../../design/knowledge-analysis.md)（`KA-1~KA-50` 在册条文＝本案改动面基线，新条从 `KA-51` 起）、
 [parsing-management.md](../../../design/parsing-management.md)（`PM-13` 单实例串行前提）、[model-integration.md](../../../design/model-integration.md)（出站与槽位登记）、
@@ -429,7 +437,7 @@
 - 行位去向＝具体小任务与在册壳（PLAN-025／026／027／029、REQ-139／142／143／146／155）的 todo 行在「普通
   任务轮」节，随挂靠的大任务收尾逐个关闭；本案收口只关 PLAN-028 镜像行与 ARCH-035~041 七行。
 - 归档判定 **Retain**：种类分流的裁决推导、真库加列窗口的前后指纹、与根侧两级闸的对账读数不可再生。
-- 收口按 [任务生命周期](../../../standards/task-lifecycle.md)「计划生命周期」第 5 步的六步顺序执行，缺任一项视为未收尾。
+- 收口按 [任务生命周期](../../../guides/development.md)「计划生命周期」第 5 步的六步顺序执行，缺任一项视为未收尾。
 
 ## ARCH-036 收口结论（2026-11-24）
 
@@ -440,7 +448,7 @@
 
 | 功能判据 | 达成证据 |
 | --- | --- |
-| W1 前置立法 | [ADR 0019](../../../adr/0019-curation-outcome-and-book-kind-columns.md) `状态：Accepted`，`af_books` 两列入当前态清单；`database-design.md` 列清单随步 |
+| W1 前置立法 | [ADR 0019](../../adr/v2/0019-curation-outcome-and-book-kind-columns.md) `状态：Accepted`，`af_books` 两列入当前态清单；`database-design.md` 列清单随步 |
 | W2 种类列入站 | `db/models.py:72` `derive_doc_kind`（两义按教材、缺位未声明）；`migrations/20261106_0001_af_books_kind_and_curation.py` 两列升降级往返；`db/repositories.py:589-626` 同步腿每次重算 `doc_kind`，是唯一写者 |
 | W3 受理门种类闸 | `orchestrator/knowledge.py:446-458` 未声明 422「先同步书目」、非法 `stage`×种类 422；`api/main.py:181-182` 书目读面透出两列；`TestKindGate`／`TestBooksEndpoints` 有用例 |
 | W4 结局位写者 | `knowledge.py:7215` `curation_result_for`、`repositories.py:681` `mark_curation_result`、`repositories.py:1499` `curating_book_ids`；`TestCurationResult` 六形覆盖（干净／失败节／缺页／未解析／异常／中断不回写失败） |

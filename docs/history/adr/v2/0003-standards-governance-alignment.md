@@ -1,9 +1,19 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0003
+主题：0003-standards-governance-alignment
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/standards/index.md、docs/guides/local-dev.md、docs/trackers/project-status.md
+-->
+
 # ADR 0003：文档治理体系对齐 QED-Tracker 成熟范本
 
-状态：Accepted
-最后更新：2026-09-11
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：无（文档治理，不映射具体模块）
 关联测试：`tests/contract/test_standard_governance.py`、`tests/contract/test_tracker_governance.py`、`tests/contract/test_document_structure.py`
+承接落点：docs/standards/index.md、docs/guides/local-dev.md、docs/trackers/project-status.md
+承接日期：2026-11-28
 
 ## 背景
 
@@ -56,7 +66,7 @@ QED-Tracker 已通过 ADR 0003/0004/0008 完成同类对齐，其 `doc-governanc
 
 ## 取代
 
-取代：无（细化并扩展 [文档规范](../standards/doc-governance.md) 治理机制）。
+取代：无（细化并扩展 [文档规范](../../../standards/doc-governance.md) 治理机制）。
 被取代：无。
 来源范本：QED-Tracker（兄弟仓库，本工作区只读，路径以对方仓库为准，故不作可解析链接）
 `QED-Tracker/docs/adr/0004-standards-governance-alignment.md`、

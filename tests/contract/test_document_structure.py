@@ -22,7 +22,7 @@ DOCUMENT_DIRECTORIES = (
     "trackers",
     "history",
 )
-ACTIVE_GUIDES = {"index.md", "development.md", "operations.md"}
+ACTIVE_GUIDES = {"index.md", "development.md", "operations.md", "local-dev.md"}
 HISTORY_DIRECTORIES = {"adr", "baselines", "design", "plans", "v1-20260814"}
 RETAINED_2026_07_PLANS = {
     "2026-07-v02-first-loop.md",
@@ -60,13 +60,14 @@ def test_active_architecture_and_guides_use_stable_names():
     assert not versioned
 
 
-def test_guides_are_two_human_handbooks_and_an_index():
+def test_guides_are_three_human_handbooks_and_an_index():
     guide_names = {path.name for path in (DOCS / "guides").glob("*.md")}
     assert guide_names == ACTIVE_GUIDES
 
     index = (DOCS / "guides" / "index.md").read_text(encoding="utf-8")
     assert "development.md" in index
     assert "operations.md" in index
+    assert "local-dev.md" in index
     assert "testing.md" not in index
 
     operations = (DOCS / "guides" / "operations.md").read_text(encoding="utf-8")
@@ -150,7 +151,9 @@ def test_agents_routes_tasks_problems_and_completion():
         "docs/architecture/code-map.md",
         "docs/index.md",
         "docs/trackers/todo.md",
-        "docs/standards/task-lifecycle.md",
+        "docs/standards/code-standards.md",
+        "docs/standards/storage-conventions.md",
+        "docs/guides/local-dev.md",
         "tests/contract/test_architecture_documents.py",
         "tests/contract/test_design_documents.py",
         "docs/guides/development.md",

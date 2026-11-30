@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：pdf-parsing-and-rendering
+结论：Superseded
+关闭日期：2026-08-16
+承接文档：—
+-->
+
 # PDF 解析与渲染（v2 探索基线）
 
 > 归档说明：Superseded（v0.1 版本文档体系对齐，V2-015）。解析管线主体已由

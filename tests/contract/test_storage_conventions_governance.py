@@ -17,7 +17,7 @@
 被测代码：docs/architecture/overview.md、docs/{standards,architecture,design,guides,adr}/**、
 src/axiom_flow/config.py、src/axiom_flow/ingest/artifacts.py、.gitignore 与仓内工作区目录。
 关联设计：docs/adr/0009-data-root-must-be-explicit.md 决定 1~5、
-docs/adr/0012-workspace-directory-hygiene.md 决定 1~4、
+docs/history/adr/v2/0012-workspace-directory-hygiene.md 决定 1~4、
 docs/architecture/overview.md「数据边界与产物布局」与「仓库工作区目录卫生」、
 docs/design/parsing-pipeline.md PP-5/PP-6、docs/guides/operations.md 数据目录表。
 失效后果：白名单漂移、缺配静默回退复活、越界写入、退役目录复活或临时区重新入库时无人发现。

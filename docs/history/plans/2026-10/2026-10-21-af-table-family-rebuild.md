@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-024
+主题：2026-10-21-af-table-family-rebuild
+结论：Achieved
+关闭日期：2026-10-23
+承接文档：database-design.md（af_* 结构与迁移链唯一事实源，W3 晋升对象）、
+-->
+
 # af_* 表族整族重建设计（af-table-family-rebuild）
 
 状态：Completed
@@ -9,9 +17,9 @@
 [ADR 0010](../adr/0010-page-regions-are-parse-inputs.md)（区域是跨版本页级解析输入——折叠后仍是该判据）、
 [ADR 0015](../adr/0015-db-single-source-for-readiness.md)（就绪 DB 单源，本案的 `artifacts` 列不得升为判据）、
 [ADR 0016](../adr/0016-af-family-rebuild-into-four-tables.md)（本案四表形状与档 B 整族重建的决策正本）、
-[ADR 0017](../adr/0017-database-design-eight-chapter-skeleton.md)（W14：`database-design.md` 改用八章编号体）、
-[ADR 0006](../adr/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../adr/0011-ledger-one-row-per-task.md)／
-[ADR 0013](../adr/0013-ledger-row-three-elements.md)（承载与台账行契约）、
+[ADR 0017](../../adr/v2/0017-database-design-eight-chapter-skeleton.md)（W14：`database-design.md` 改用八章编号体）、
+[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)／[ADR 0011](../../adr/v2/0011-ledger-one-row-per-task.md)／
+[ADR 0013](../../adr/v2/0013-ledger-row-three-elements.md)（承载与台账行契约）、
 根仓库 ADR 0024（1.0 前 schema 重建档位与 demo 门；本案取**档 B 整族重建**）、
 根仓库 ADR 0025（前缀即所有权；`af_*` 列级正本在本仓库文档，根侧只随表级）
 关联设计：[database-design.md](../architecture/database-design.md)（`af_*` 结构与迁移链唯一事实源，W3 晋升对象）、
@@ -408,7 +416,7 @@ R4 逻辑引用不建跨命名空间外键、R5 只引用不复制、R6 人工�
 
 **骨架冲突与本案裁决（不擅自改体裁）**：总纲用的是它自己那侧的**八章编号体**（前言／规则／总览／架构／
 详细设计／同步契约／变更运维／守护），而本仓 `docs/standards/doc-governance.md`「固定文档骨架与可对账契约」
-节由 [ADR 0008](../adr/0008-fixed-doc-form-and-metadata-genres.md) 立法，把 `architecture/` 契约正文的 H2
+节由 [ADR 0008](../../adr/v2/0008-fixed-doc-form-and-metadata-genres.md) 立法，把 `architecture/` 契约正文的 H2
 **白名单穷举**固定为四段（目的与边界／当前契约／失败与兼容语义／验证与追溯），守护＝
 `tests/contract/test_fixed_document_form.py:103-106` 的 `test_architecture_documents_follow_four_section_skeleton`
 （H2 序列逐等，多一段少一段都转红）。本案因此把「按总纲做」落地为**内容维度按总纲补齐、H2 骨架守本仓 ADR**：
@@ -421,7 +429,7 @@ R4 逻辑引用不建跨命名空间外键、R5 只引用不复制、R6 人工�
 **该备次于 2026-10-22 被用户点名启用（W14）**：用户要求本篇「按 一、前言／二、遵循的规则／三、本项目表总览／
 四、整体架构／五、详细设计／六、与 QED-Engine 的交互与同步契约／七、变更与运维／八、守护与验证
 重新梳理」，与总纲按章对读的对账收益从此由用户判定而非由本壳判定。按上段的既有路径另批：先立
-[ADR 0017](../adr/0017-database-design-eight-chapter-skeleton.md)（骨架体裁分治，部分取代 ADR 0008
+[ADR 0017](../../adr/v2/0017-database-design-eight-chapter-skeleton.md)（骨架体裁分治，部分取代 ADR 0008
 决定 2／3 的**适用范围**——四段体仍是其余三篇与 `design/` 的默认，八章体只给 `database-design.md`），
 再同批改 `doc-governance.md`「固定文档骨架与可对账契约」节与守护白名单（`EIGHT_CHAPTER_SKELETON` +
 按体裁取追溯段边界：本篇的一~七章仍是零过程叙述的契约正文段，任务编号与日期只许出现在第八章）。
@@ -513,7 +521,7 @@ W4／W6 已把 7 处全部改完，S7 的复算判据＝`rg -n "github\.com" doc
 | 迁移 | `migrations/versions/` 全部 6 个文件（见上「链重置」） | 删旧链 + 一条新 base；`20260928_0001` 的 `parser_signature` 加列被吸收，PLAN-019 W2 的落库面在本案里**改判为形状的一部分**（不是回退，是合并） |
 | 测试夹具 | `tests/support/mysql.py:30,36,116-117`（`OWNED_TABLES` 由 `AF_TABLES` 派生 + DROP 名白名单断言） | 随 `AF_TABLES` 自动收窄；**ADR 0005 的白名单句必须同批逐名枚举新表** |
 | 守护（会红清单） | `tests/unit/test_db_table_family_governance.py:48,71,81,92,104,120`；`tests/contract/test_fixed_document_form.py:270,291,296-307`（`### <table> 列清单` 标题 + 约束/索引名 + PK 序）；`tests/contract/test_architecture_documents.py:120`（**硬编码 4 表名，漏 `af_page_regions`**）；`tests/contract/test_code_document_mapping.py:91,108`；`tests/unit/test_db_migrations.py:60,71,106,121,236,277,284,461-482,494,528`；`tests/unit/test_db.py:75-81`（硬编码 5 表名）；`tests/unit/test_db_page_regions.py:55`（`AF_TABLES[-1] is AfPageRegion.__table__`）；`tests/contract/test_api_v1_contract.py:1918-1921,1988`（purge 计数字典硬编码三表名） | 逐条同批改写。**行为用例不减少**：区域幂等/缺席即撤销/超限判 400/legacy 拒绝、编辑覆盖与版本作用域互不干扰、启动期归一、purge 闸门——每条从「旧表断言」改挂「新表 + `lifecycle`/`intent_key` 断言」。**本轮新增三条**（裁决⑮⑯）：① 非空 `embedding_signature` 计数恒 0、② `op_kind='index'` 计数恒 0（两条＝「建列不建写者」的守护，撤掉即无人发现检索面被偷偷接线）、③ 同步作业重跑后先前写入的 `af_books.meta` 键集合不变（把 `upsert_many` 改成整行覆写即转红） |
-| 文档 | `database-design.md`（**结构改造**＝`目的与边界` 内新增三类登记面（A 共享 `qed_*`／B Tracker 同步面／C `af_*` 正本）并把 R1~R12 类通则改为指针、`:14` 的跨仓 GitHub URL 改纯路径（另 6 处随 W6，见「跨仓引用写法」）；**形状随步**＝表清单 `:44-52`、mermaid `:65-111`、三份列清单 `:156-192`/`:213-235`/`:237-262`、`af_pages:194-211`、迁移序列 `:264-279`、`AF_TABLES` 改动面段 `:301-304`、准入守则 `:33-37`、入库边界 `:31-32`）；`parsing-management.md` PM-3/5/6/8/9/10/11/16/17/18（`:100-140`）；`parsing-pipeline.md` PP-14/17/21（`:212-229`）；`api.md`（13 处表名引用）；`code-map.md`；`operations.md:110`（mysqldump 逐名五表）；`adr/0005:42-44`（五表白名单）；`adr/0010`（10 处） | 全部随步，逐处不留「旧表名 + 新表名」并存的过渡措辞；H2 骨架在 W4／W6 时按 ADR 0008 的四段体**保持不变**，2026-10-22 由 W14 按用户点名改判为八章编号体（[ADR 0017](../adr/0017-database-design-eight-chapter-skeleton.md)），该行的「不动」口径已被 W14 取代 |
+| 文档 | `database-design.md`（**结构改造**＝`目的与边界` 内新增三类登记面（A 共享 `qed_*`／B Tracker 同步面／C `af_*` 正本）并把 R1~R12 类通则改为指针、`:14` 的跨仓 GitHub URL 改纯路径（另 6 处随 W6，见「跨仓引用写法」）；**形状随步**＝表清单 `:44-52`、mermaid `:65-111`、三份列清单 `:156-192`/`:213-235`/`:237-262`、`af_pages:194-211`、迁移序列 `:264-279`、`AF_TABLES` 改动面段 `:301-304`、准入守则 `:33-37`、入库边界 `:31-32`）；`parsing-management.md` PM-3/5/6/8/9/10/11/16/17/18（`:100-140`）；`parsing-pipeline.md` PP-14/17/21（`:212-229`）；`api.md`（13 处表名引用）；`code-map.md`；`operations.md:110`（mysqldump 逐名五表）；`adr/0005:42-44`（五表白名单）；`adr/0010`（10 处） | 全部随步，逐处不留「旧表名 + 新表名」并存的过渡措辞；H2 骨架在 W4／W6 时按 ADR 0008 的四段体**保持不变**，2026-10-22 由 W14 按用户点名改判为八章编号体（[ADR 0017](../../adr/v2/0017-database-design-eight-chapter-skeleton.md)），该行的「不动」口径已被 W14 取代 |
 
 ## 事实错更正（本案查证到的三处，随 W3/W4 同批改）
 
@@ -549,7 +557,7 @@ W4／W6 已把 7 处全部改完，S7 的复算判据＝`rg -n "github\.com" doc
 - **范围（本壳与 W3~W6、W11、W13、W14）**：四张表的逐列设计与判据；三表折叠映射；并发写入判据；知识点单表的
   关系形状与例外登记；保留与裁剪判据；档 B 重建批次与迁移链重置方案；`database-design.md` 的
   **三类登记面重构**（按根侧总纲的内容维度、按裁决⑬转暂定；章体后经 W14 改为根侧八章编号体，
-  立法＝[ADR 0017](../adr/0017-database-design-eight-chapter-skeleton.md)）；**解析／分析两模块的
+  立法＝[ADR 0017](../../adr/v2/0017-database-design-eight-chapter-skeleton.md)）；**解析／分析两模块的
   边界与承接顺序**（裁决⑭，W11 设计篇）；**承载力审计与流程落点**（W13：roadmap 四条与在飞三线逐条
   给存储判定、扩展槽分布（裁决⑮后四表对称）、唯一未来结构请求的落法（裁决⑯＝甲且本轮建列）、
   十二步流程的判据位归属）；
@@ -702,7 +710,7 @@ W4／W6 已把 7 处全部改完，S7 的复算判据＝`rg -n "github\.com" doc
 | S4 | 达成：稳定期读法与 ARCH-023 第六表预留位由 [ADR 0016](../adr/0016-af-family-rebuild-into-four-tables.md) 决定 8 明文改判；`links` 越闸例外与转表触发判据写在 `database-design.md` 的准入守则节正文（非脚注），并经裁决⑲ 终审追认 |
 | S5 | 达成：「档 B 重建批次」节四件必答逐条给答，迁移链重置采（唯一 base `20261022_0001`，拒绝留旧链的理由各一句），D 类窗口的备份／回滚判据按 C-1~C-7 逐件留档（两库 `mysqldump`＋逐表 DDL 双份，sha256 前缀 `29bb119e…`／`519d4da0…`，读数在 `tmp/window-20261022/`） |
 | S6 | 达成：todo 一枚 PLAN-024 镜像行单行承载 REQ-136（ADR 0011），REQ-123／REQ-129 两行按并案口径处置并在「承载 REQ-136」节留处置记录；「事实错更正」节的三处（① 库内 head 自陈落后、② 「local 模式直写 `qed_llm_calls`」超前于实现、③ PM-3 的 `BlockEditRepository` 类名）按实读更正 |
-| S7 | 达成：`database-design.md` 的 H2 等于八章编号体白名单（立法＝[ADR 0017](../adr/0017-database-design-eight-chapter-skeleton.md)），A／B／C 三登记面成立且共享 `qed_*` 与 `qt_*` 小节零列清单零索引名，通则只以指针出现，跨仓引用 7 处 URL 全改纯路径；表级变更（5→4 与新 head）已按总纲 6.2 通知根并留「W9 回执」节 |
+| S7 | 达成：`database-design.md` 的 H2 等于八章编号体白名单（立法＝[ADR 0017](../../adr/v2/0017-database-design-eight-chapter-skeleton.md)），A／B／C 三登记面成立且共享 `qed_*` 与 `qt_*` 小节零列清单零索引名，通则只以指针出现，跨仓引用 7 处 URL 全改纯路径；表级变更（5→4 与新 head）已按总纲 6.2 通知根并留「W9 回执」节 |
 | S8 | 达成：目标形状节逐表标明解析／分析归属并写清「分析模块在现役库内无表」；`确认状态＝暂定` 未漂移，于裁决⑲ 转正（原因与三项评审项一直在 header＋blockquote 双处，未新增元数据键）；分析模块未反向改动解析表形状 |
 | S9 | 达成：通路判据晋升为 [knowledge-analysis.md](../design/knowledge-analysis.md)（`KA-1~KA-28`，验收判据 13 条），两处结构请求与四项开放裁决分别落 `KA-27`／`KA-24~KA-26` 与「目标 6」；消费闭环另立 PLAN-025 |
 | S10 | 达成：`af_books.meta` 使四表扩展槽对称且同步写者与人工写者列域不重叠（反向判据＝同步重跑后 `meta` 键集合不变）；`embedding_signature` 与 `op_kind='index'`／`'kp'` 建值不建写者，四条「计数恒 0」守护随 W7 落地、W8 收尾批补全并各挂变异反向判据；索引行语义在两篇权威文档与本壳均**未定义**＝检索面边界未越 |

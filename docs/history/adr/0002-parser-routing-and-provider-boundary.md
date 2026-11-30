@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0002
+主题：0002-parser-routing-and-provider-boundary
+结论：Superseded
+关闭日期：2026-07-27
+承接文档：—
+-->
+
 ﻿# ADR 0002：分层解析路由与供应商适配边界
 
 状态：Superseded

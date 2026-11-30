@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：model-mode-config
+结论：Achieved
+关闭日期：2026-09-11
+承接文档：—
+-->
+
 # 模型模式与 MinerU 移交设计（model-mode-config）
 
 设计状态：Accepted

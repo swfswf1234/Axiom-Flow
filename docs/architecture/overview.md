@@ -1,20 +1,13 @@
 # 系统概览
 
 设计状态：Accepted
-确认状态：已确认
-实现状态：Verified（8902 服务面、解析版本与梳理通路已实现）
-最后更新：2026-11-27
-关联代码：`src/axiom_flow/api/main.py`（应用装配与生命周期）、`src/axiom_flow/config.py`（端口、数据根、引擎地址）、`scripts/axiom_flow_service.py`（8902 启停入口）
-关联测试：`tests/contract/test_architecture_documents.py`、`tests/contract/test_fixed_document_form.py`
-关联 ADR：[ADR 0001](../adr/0001-v2-exploration-direction.md)、
-[ADR 0004](../adr/0004-model-boundary-and-pipeline-ownership.md)、
-[ADR 0008](../adr/0008-fixed-doc-form-and-metadata-genres.md)
+关联文档：[API 契约](api-contracts.md)、[数据库设计](database-design.md)、[代码映射](code-map.md)、[解析管线](../design/parsing-pipeline.md)、[解析管理](../design/parsing-management.md)、[模型集成](../design/model-integration.md)、[知识分析](../design/knowledge-analysis.md)、[四服务架构](../../../docs/architecture/four-service-architecture.md)、[根数据库设计](../../../docs/architecture/database-design.md)
 
 > 本篇只回答：**这套系统由哪些进程组成、各段职责归谁、边界画在哪里**。
-> 端点字段见 [api.md](api.md)，模块映射见 [code-map.md](code-map.md)，全库列级设计见根文档
+> 端点字段见 [api.md](api-contracts.md)，模块映射见 [code-map.md](code-map.md)，全库列级设计见根文档
 > `../../../docs/architecture/database-design.md`；本篇不复制字段或 DDL。
 
-## 目的与边界
+## 定位与边界
 
 Axiom-Flow 是运行在 **8902** 的独立后端解析服务，把已登记的 PDF 资料转化为可对照、可复核、可继续梳理的
 结构化产物。它负责：
@@ -47,12 +40,12 @@ Axiom-Flow 是运行在 **8902** 的独立后端解析服务，把已登记的 P
 | 三项目四服务总体边界 | `../../../docs/architecture/four-service-architecture.md` |
 | 8900 对外契约 | `../../../docs/architecture/api-contracts.md` |
 | 全库 16 表列级设计 | `../../../docs/architecture/database-design.md` |
-| Axiom-Flow 端点 | [api.md](api.md) |
+| Axiom-Flow 端点 | [api.md](api-contracts.md) |
 | Axiom-Flow 数据库迁移与实现镜像 | [database-design.md](database-design.md) |
 | 模块、设计与测试映射 | [code-map.md](code-map.md) |
 | 解析、模型与梳理判据 | [design/](../design/index.md) |
 
-## 当前契约
+## 运行时结构
 
 ### 进程与端口
 
@@ -74,14 +67,13 @@ flowchart TB
     end
     subgraph AF["Axiom-Flow 8902"]
         API["FastAPI<br/>API + 作业编排"]
-        ENG["引擎适配器<br/>mineru / paddleocr-vl / qwen-vl"]
+        ENG["引擎适配器<br/>mineru；PaddleOCR-VL 预留"]
         DB[("qed 库<br/>af_* 四表")]
         DATA["QED_DATA_ROOT/parsed/<br/>页图 + Markdown + blocks + chunks + versions + kp"]
         RAW["QED_DATA_ROOT/raw/<br/>源 PDF（只读）"]
     end
     subgraph MODELS["本地模型服务"]
         MA["MinerU 5002"]
-        PV["PaddleOCR-VL（预留）"]
     end
 
     UI -->|"REST：唯一入口"| GW
@@ -89,7 +81,6 @@ flowchart TB
     API -->|"书目同步 HTTP"| BOOK
     API --> ENG
     ENG -->|"HTTP 直连"| MA
-    ENG -.->|"预留"| PV
     API -->|"文本梳理 HTTP"| GW
     API -->|"任务、页、意图与梳理状态"| DB
     API -->|"只读源 PDF"| RAW
@@ -104,7 +95,18 @@ flowchart TB
 - 8902 离线时 8900 返回 503 并降级展示；8901 离线只影响同步，已同步书目照常可读。
 - 模型提交期探活失败返回 503 且不创建任务行；受理后的故障落入任务终态，不伪造从未运行的任务。
 
-### 程序设计架构
+### 失败与兼容语义
+
+- **失败隔离**：逐页路径单页最多重试一次；窗口级失败不重试，同 job 续跑恢复。已成功页先落产物再提交页行，
+  执行中异常不回滚已落盘页。
+- **重启归一**：服务在受理首个请求前把遗留 `queued`/`running` 改为 `interrupted`，书目进度收回 `pending`；
+  该规则以单实例部署为前提。
+- **600s 墙是单次调用预算，不是整本作业总墙**：OCR 的一个窗口或一页共享 600 秒 deadline，梳理单次文本
+  调用同为 600 秒。全本最坏挂钟随窗口数增长，约为“窗口数 × 600 秒”加处理开销；900 秒模型占用等待是另一道闸。
+- **不静默回落**：生效版本目录缺失返回 404；页行称已解析而产物缺失时逐页披露，不改判为根视图。
+- **兼容基线**：SQLite 与 MySQL 双栈共用契约；既有版本产物按 `versions/<job_id>/` 保留，不被自动删除。
+
+## 程序设计架构
 
 ### 分层
 
@@ -140,7 +142,7 @@ API 不直接拼装引擎协议；作业服务不绕过仓储写文件或写库�
 知识点梳理从生效版本读取页产物，经文本网关生成目录与知识点，写入 `af_kp` 和 `kp/<node_id>.md`；
 人工复核只更新人工域与确认位，跨仓提升仍走 8900 的契约通路。
 
-### 数据与资源边界
+## 数据与资源边界
 
 ### 数据库所有权
 
@@ -198,32 +200,20 @@ Axiom-Flow 只拥有 `af_*` 四张私有表：
 - 模型文件、启停、探针、资源互斥与调参归 8900；8902 只持有调用协议与必要地址。
 - 密钥只从环境或 `.env` 读取，不进入响应、日志、异常或数据库自由文本。
 - 默认测试不访问公网、不调用外部模型、不写运行数据库；MySQL 集成测试仅在显式 opt-in 时使用 `qed_test`。
-- 本服务不隐式扫描用户数据根；测试与运维动作使用临时目录或显式批准的人工窗口。
+- 本服务不隐式扫描用户数据根；测试与运维动作只使用临时目录或显式批准的范围。
 
-## 失败与兼容语义
-
-- **失败隔离**：逐页路径单页最多重试一次；窗口级失败不重试，同 job 续跑恢复。已成功页先落产物再提交页行，
-  后续异常不回滚已交付页。
-- **重启归一**：服务在受理首个请求前把遗留 `queued`/`running` 改为 `interrupted`，书目进度收回 `pending`；
-  该规则以单实例部署为前提。
-- **600s 墙是单次调用预算，不是整本作业总墙**：OCR 的一个窗口或一页共享 600 秒 deadline，梳理单次文本
-  调用同为 600 秒。全本最坏挂钟随窗口数增长，约为“窗口数 × 600 秒”加处理开销；900 秒模型占用等待是另一道闸。
-- **不静默回落**：生效版本目录缺失返回 404；页行称已解析而产物缺失时逐页披露，不改判为根视图。
-- **兼容基线**：SQLite 与 MySQL 双栈共用契约；旧版本产物按 `versions/<job_id>/` 保留，不被自动删除。
-
-## 验证与追溯
+## 验证与维护
 
 ### 守护面
 
-- 架构契约测试守护元数据、拓扑图边界标签、数据库表族与文档结构。
-- 固定文档测试守护正文去过程化、端点表和列清单与运行真源双向对账。
-- 单元测试覆盖 ingest、引擎适配、归一化、编排、仓储、迁移和启动归一；集成测试覆盖显式隔离的 MySQL
-  提交与并发语义。
+- 架构契约必须持续守护拓扑图边界标签、数据库表族与文档结构。
+- 固定文档契约必须持续守护正文去过程化、端点表和列清单与运行真源双向对账。
+- ingest、引擎适配、归一化、编排、仓储、迁移与启动归一的不变式由单元测试和隔离集成测试守护。
 - 跨仓联调只通过 8900/8901/8902 的 HTTP 契约与共享数据根布局，不以代码共享替代服务边界。
 
 ### 维护规则
 
-- 迁移链只线性追加，唯一 base 不改写；ORM、迁移与本仓库数据库实现镜像必须同窗口同步。
-- 服务启动不自动迁移；生产 `qed` 库 DDL 属人工窗口，须先备份留指纹、批准、执行并复核。
+- 迁移链只线性追加，唯一 base 不改写；ORM、迁移与本仓库数据库实现镜像必须同步。
+- 服务启动不自动迁移；schema 变更必须由独立迁移 revision 交付。
 - 解析版本、事件/意图、确认位和保留裁剪口径变更时，同步设计、实现镜像、code-map 与对应测试。
 - 跨项目端口、HTTP 契约、数据根布局和共享表设计以根仓库架构文档为准；本仓库只维护自身实现事实。

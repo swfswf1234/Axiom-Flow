@@ -1,13 +1,17 @@
 # ADR 0016：af_* 表族整族重建为四表（事件与意图两态承载、档 B 迁移链重置）
 
 状态：Accepted
-最后更新：2026-10-22
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/db/models.py`（`AfOperation`／`AfKp`／`AF_TABLES`）、
 `src/axiom_flow/db/repositories.py`（`OperationRepository`／`KpRepository`／`job_timing`／`public_progress`）、
 `src/axiom_flow/migrations/versions/20261022_0001_af_family_rebuild.py`
 关联测试：`tests/unit/test_db.py`、`tests/unit/test_db_table_family_governance.py`、
 `tests/unit/test_db_migrations.py`、`tests/integration/test_parse_persistence.py`、
 `tests/contract/test_fixed_document_form.py`、`tests/contract/test_architecture_documents.py`
+
+## 现行说明
+
+`af_books`、`af_operations`、`af_pages`、`af_kp` 四表及事件／意图两态继续有效，后续只加列不新增表级形态。`doc_kind` 与 `last_curation_result` 已按 ADR 0019 落入；产物字段只作完整性披露，不作就绪判据；`af_kp.links` 例外及其转表触发条件继续以数据库设计为准。
 
 ## 背景
 

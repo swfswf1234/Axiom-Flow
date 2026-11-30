@@ -1,5 +1,7 @@
 """数据库连接与时间工具：`qed` 库 af_* 表接入点。
 
+设计关联（DesignRef）：docs/architecture/database-design.md、docs/adr/0005-mysql-integration-test-isolation.md
+
 `QED_DB_*` 经 `config.Settings` 注入；DB 不可达时由上层降级，不在此层抛错。
 测试可传 `url`（如 sqlite://）绕过 MySQL，保持默认测试隔离。
 """

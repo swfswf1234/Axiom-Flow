@@ -1,10 +1,20 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0008
+主题：0008-fixed-doc-form-and-metadata-genres
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/standards/doc-governance.md
+-->
+
 # ADR 0008：固定文档的体裁化元数据、统一骨架与可对账契约表
 
-状态：Accepted
-最后更新：2026-10-22
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：`docs/standards/doc-governance.md`、`docs/architecture/`、`docs/design/`
 关联测试：`tests/contract/test_fixed_document_form.py`（体裁元数据、按体裁的骨架白名单、正文去日期化）、
 `tests/contract/test_architecture_documents.py`（端点与列清单对账）
+承接落点：docs/standards/doc-governance.md
+承接日期：2026-11-28
 
 ## 背景
 
@@ -12,7 +22,7 @@
 
 - **元数据三套写法**：`overview/api/database-design` 用「设计状态 + 实现状态 + 确认状态 + 关联\*」，
   `code-map.md` 用「`状态：Current`」，`index.md` 只用「状态 + 最后更新」。而
-  [文档治理规范](../standards/doc-governance.md)「元数据」节只写了「架构和设计声明设计状态、实现状态……」，
+  [文档治理规范](../../../standards/doc-governance.md)「元数据」节只写了「架构和设计声明设计状态、实现状态……」，
   **没有为映射类与索引类规定形状**，所以 `Current` 是一个不在任何枚举里的自造取值，偏离也无据可判。
 - **正文混入过程叙述**：固定文档里散落数十行 `REQ-nn` / `PLAN-nnn` / `ARCH-0nn` / 具体日期的台账式
   叙述（治理规则要求日期化过程只写承载文档）。代价已经显形：`database-design.md` 的表清单仍写
@@ -41,7 +51,7 @@
    末段追溯段（`architecture/` 的 `## 验证与追溯`、`design/` 的 `## 追溯`；
    八章体的 `database-design.md` 取末章 `## 八、守护与验证`，规则本身不变，只换锚点）。追溯段沿用既有的
    「来源：PLAN-0xx（已归档）」写法并链接 `docs/history/` 归档壳，但**不得**指向已归档壳的条文编号
-   （[PLAN-012](../history/plans/2026-09/2026-09-23-design-narrative-framework.md) 的 R2 裁决不变）。
+   （[PLAN-012](../../plans/2026-09/2026-09-23-design-narrative-framework.md) 的 R2 裁决不变）。
    日期化过程的事实源仍是 `trackers/completed.md` 与承载计划。
 4. **契约表必须可对账**：`architecture/api.md` 每个端点一节，节标题固定为
    `#### METHOD /path`（四段骨架占 H2、接口四类占 H3，故端点节落在 H4；管理面端点同形但单独成节、
@@ -69,8 +79,8 @@
 
 不取代任何既有 ADR。[ADR 0003](0003-standards-governance-alignment.md) 建立的治理体系仍然有效，
 本决定只补它欠定义的「体裁」维度并细化「版本末期整理」的判据。承接本决定的标准正文是
-[文档治理规范](../standards/doc-governance.md)「元数据」「固定文档骨架与可对账契约」「版本末期文档整理」
-三节；执行承载是 [PLAN-014](../history/plans/2026-09/2026-09-23-arch010-v01-architecture-form-normalization.md)。
+[文档治理规范](../../../standards/doc-governance.md)「元数据」「固定文档骨架与可对账契约」「版本末期文档整理」
+三节；执行承载是 [PLAN-014](../../plans/2026-09/2026-09-23-arch010-v01-architecture-form-normalization.md)。
 
 **被部分收窄（不是被取代）**：决定 2 的「统一四段骨架」与决定 3 的追溯段锚点，其**适用范围**经
 [ADR 0017](0017-database-design-eight-chapter-skeleton.md) 改为按体裁分治（`database-design.md` 用

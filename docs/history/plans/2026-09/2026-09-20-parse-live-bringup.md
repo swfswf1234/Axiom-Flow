@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-003
+主题：2026-09-20-parse-live-bringup
+结论：Achieved
+关闭日期：2026-09-22
+承接文档：model-integration.md、parsing-pipeline.md、parsing-management.md
+-->
+
 # 解析真机打通：设计偏差核对与契约修正（parse-live-bringup）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-22
-关联 ADR：[ADR 0002](../../../adr/0002-pending-design-location.md)（待评审设计先入 plans/）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（引擎由配置选择、不设自动兜底）、[ADR 0005](../../../adr/0005-mysql-integration-test-isolation.md)（MySQL 集成测试隔离边界）
+关联 ADR：[ADR 0002](../../adr/v2/0002-pending-design-location.md)（待评审设计先入 plans/）、[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（引擎由配置选择、不设自动兜底）、[ADR 0005](../../../adr/0005-mysql-integration-test-isolation.md)（MySQL 集成测试隔离边界）
 关联设计：[model-integration.md](../../../design/model-integration.md)、[parsing-pipeline.md](../../../design/parsing-pipeline.md)、[parsing-management.md](../../../design/parsing-management.md)
 关联 Tracker：docs/trackers/todo.md（PLAN-003、ARCH-001/003/004/005/006/009/016/017/018/019、REQ-001、REQ-075、REQ-080、REQ-081、REQ-083、REQ-084、REQ-085、REQ-036/057/074/086/087、DEFECT-001/002/003 与本轮新登 DEFECT-004/005/006/007/008）
 归档判定：Retain（契约条文晋升 design/architecture、实现收口后，计划壳归档 `docs/history/plans/2026-09/`）
@@ -1022,8 +1030,8 @@ A 类（文档/回执，零代码）收口：先核对事实，再在本节写�
 | # | 根侧行（关闭条件原文） | 我方实况与结论 | 回执要点 |
 | --- | --- | --- | --- |
 | X1 | **REQ-036**（高，「对方承接回执后关闭」；它同时卡住根侧 REQ-034 前置解除与 C 组第一阶段联调） | ① V2-003 越界产物**已于 2026-08-20 审阅并自行提交**（`importer.py` + 8 测试，81 passed + ruff clean，见 completed 该行），此后 ingest 已推进到真机 486 页 E2E（ARCH-015 关闭）；② V2-004 orchestrator / V2-005 MinerU 接入 / V2-007 API v1 **全部交付**：`orchestrator/pipeline.py`（全本+逐页+页级持久化+断点续跑+单一占用闸门）、`engines/mineru.py`（3.4.4 `/tasks`→`/tasks/{id}`→`/tasks/{id}/result` + `model_load()`）、15 条 `/api/v1/*` 路由 + `tests/contract/test_api_v1_contract.py`，契约事实源 [api.md](../../../architecture/api.md)；③ 8902 真机只读面 L7 九端点全可用，根侧 2026-09-20「联调最小打通轮」的四处自修与我方契约一致 | **正式承接并回执**：三项子请求均由本仓库实施完毕，根侧可据此解除 REQ-034 的「等 8902 API 建立」前置。风险声明：本仓库不感知 8900 侧改造，联调结论以根侧实测为准 |
-| X2 | **REQ-057**（中，「Axiom-Flow 需完成文档审阅后回执关闭」；根侧记我方「已建文档但未审阅」） | 本仓库 [ADR 0002](../../../adr/0002-pending-design-location.md)（待评审设计先入 `plans/`，确定后晋升 `design/`）**状态 = Accepted，2026-08-23**，由 `tests/contract/test_adr_governance.py` 守护；且一直在实际执行：本计划「契约条文草案（晋升输入）」与 PLAN-004 条文 V1~V10 即该 ADR 的产物，晋升动作发生在 W7 / PLAN-004 P7 | 根侧台账「未审阅」一行**已过时**：审阅与接受均已完成 3 周，无需本仓库改动，请根侧改记「已审阅」并关闭 REQ-057 |
-| X3 | **REQ-074**（中，「对方回执后关闭」——Agent 标准体系对齐根 REQ-071 口径） | 本仓库走的是 [ADR 0003](../../../adr/0003-standards-governance-alignment.md) 的**同源不同名**路线（范本取自 QED-Tracker 成熟版 + 根仓库治理对齐）：根 `code-document-traceability.md` ≡ `standards/doc-governance.md`「代码与文档追溯」节 + `code-map.md` **逐模块登记职责/状态/设计/测试** + `test_code_document_mapping.py` 双向守护；根 `code-standards.md` ≡ `AGENTS.md`「变更分级与边界」「中文与注释」+ `guides/development.md` 六步 + `standards/testing.md` 分层与隔离铁律 + **ruff 门禁**（机器可判定，比条文更硬）；根 `storage-conventions.md` ≡ `design/parsing-pipeline.md` 条文 12（本组件不产生数据根中间产物，比「任务结束清理 tmp」更严）+ `operations.md` 数据根口径 + 测试只用 `tmp_path` | 回执「**等价覆盖，不新增同义文件**」。三条**明确差异**一并声明：① 根 `storage-conventions.md:62`「改数据根/三区/tmp/原子落盘规则需先立 ADR」本仓库**不作为 ADR 触发条件**（2026-09-20 用户裁决：该条只约束根仓库），改走本仓库「变更分级」大修改路径（todo + `plans/` 计划 + architecture/design 同步）；② **唯一实质不等价处（本轮实测）**：本仓库 `src/` 26 个 Python 模块**未普遍**采用根侧推荐的「模块职责 / 设计关联（DesignRef） / 实现状态」文件头（实测仅 `ingest/importer.py` 与 `ingest/__init__.py`，测试侧 12/29 份带「模块职责」行），追溯事实源集中在 code-map。是否补齐 26 份文件头属**新增代码规范执行**，本轮不做，留给用户裁决（见下「REQ-074 遗留裁决项」）；③ 若根侧坚持三仓库文件同名镜像，那属本仓库 `standards/` 实质规则变更，**必须先新增 ADR** 才能落地 |
+| X2 | **REQ-057**（中，「Axiom-Flow 需完成文档审阅后回执关闭」；根侧记我方「已建文档但未审阅」） | 本仓库 [ADR 0002](../../adr/v2/0002-pending-design-location.md)（待评审设计先入 `plans/`，确定后晋升 `design/`）**状态 = Accepted，2026-08-23**，由 `tests/contract/test_adr_governance.py` 守护；且一直在实际执行：本计划「契约条文草案（晋升输入）」与 PLAN-004 条文 V1~V10 即该 ADR 的产物，晋升动作发生在 W7 / PLAN-004 P7 | 根侧台账「未审阅」一行**已过时**：审阅与接受均已完成 3 周，无需本仓库改动，请根侧改记「已审阅」并关闭 REQ-057 |
+| X3 | **REQ-074**（中，「对方回执后关闭」——Agent 标准体系对齐根 REQ-071 口径） | 本仓库走的是 [ADR 0003](../../adr/v2/0003-standards-governance-alignment.md) 的**同源不同名**路线（范本取自 QED-Tracker 成熟版 + 根仓库治理对齐）：根 `code-document-traceability.md` ≡ `standards/doc-governance.md`「代码与文档追溯」节 + `code-map.md` **逐模块登记职责/状态/设计/测试** + `test_code_document_mapping.py` 双向守护；根 `code-standards.md` ≡ `AGENTS.md`「变更分级与边界」「中文与注释」+ `guides/development.md` 六步 + `standards/testing.md` 分层与隔离铁律 + **ruff 门禁**（机器可判定，比条文更硬）；根 `storage-conventions.md` ≡ `design/parsing-pipeline.md` 条文 12（本组件不产生数据根中间产物，比「任务结束清理 tmp」更严）+ `operations.md` 数据根口径 + 测试只用 `tmp_path` | 回执「**等价覆盖，不新增同义文件**」。三条**明确差异**一并声明：① 根 `storage-conventions.md:62`「改数据根/三区/tmp/原子落盘规则需先立 ADR」本仓库**不作为 ADR 触发条件**（2026-09-20 用户裁决：该条只约束根仓库），改走本仓库「变更分级」大修改路径（todo + `plans/` 计划 + architecture/design 同步）；② **唯一实质不等价处（本轮实测）**：本仓库 `src/` 26 个 Python 模块**未普遍**采用根侧推荐的「模块职责 / 设计关联（DesignRef） / 实现状态」文件头（实测仅 `ingest/importer.py` 与 `ingest/__init__.py`，测试侧 12/29 份带「模块职责」行），追溯事实源集中在 code-map。是否补齐 26 份文件头属**新增代码规范执行**，本轮不做，留给用户裁决（见下「REQ-074 遗留裁决项」）；③ 若根侧坚持三仓库文件同名镜像，那属本仓库 `standards/` 实质规则变更，**必须先新增 ADR** 才能落地 |
 | X4 | **REQ-075**（高，「对方回执后关闭」；根侧 2026-09-21 复核仍写「待对方回执」） | 本仓库**已关闭**（completed 2026-09-21 行），回执正文就在本计划「跨项目回执稿（W8-g，2026-09-21）」的 REQ-075 段：唯一键 `QED_OCR_MODEL_URL` / 生效端口 5002、无旧键别名；MinerU 3.4.4 三段端点与 `return_content_list`/`return_middle_json` 必开；legacy `/file_parse` 与 `/get_task_results/{id}` 在 3.4.4 均 404 | 本批回执**点名**根侧读取该段并关闭 REQ-075；连带 **ARCH-020-E 的「前置阻塞 REQ-075」可解除**（其证据列仍记「HTTP 404」属修复前旧状态） |
 
 **本方侧终态**：X1~X4 无遗留动作，全部转为「等根仓库读取并关闭其台账行」。三条入站行的关闭结果已写入
@@ -1263,7 +1271,7 @@ skip、PLAN-006 收口时未跑** ⇒ 这正是 ARCH-003 判据要求真机复�
   **2026-09-22 R2 窗口：两项剩余依赖全部达成** —— D3 已执行并登记（见「W-B」），REQ-001 随六个
   跨项目行关闭 ⇒ **本计划自列的关闭条件已全部满足**。但正文此刻仍是三条**活行**的承载
   （REQ-086 / REQ-087 / ARCH-019，且 REQ-086/087 各含未实施的 B 类工作项）：按
-  [ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md)「一任务一承载」，Retain 归档会把活承载
+  [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)「一任务一承载」，Retain 归档会把活承载
   一起搬进 `history/` 并使其脱离活跃计划集合（契约测试的镜像判定只扫 `plans/`）⇒ **故本计划保持
   In Progress，关闭与否作为待用户裁决项**：(A) 先为 REQ-086/087 另立 B 类计划、把 ARCH-019 挂到其下，
   再关本计划（Retain）；(B) 维持现状直到这三行全部关闭。默认取 (B)，不动。
@@ -1297,7 +1305,7 @@ skip、PLAN-006 收口时未跑** ⇒ 这正是 ARCH-003 判据要求真机复�
 
 ## 台账历史归档（2026-09-21 承载契约压缩）
 
-按 [ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md) 决定 4，todo 行证据列压缩为「最新结论 +
+按 [ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md) 决定 4，todo 行证据列压缩为「最新结论 +
 承载引用」，以下为被移除的历史日志原文（本计划为这些行的承载文档；行文中的 `~~划掉~~` 与日期段
 保留原貌，不回改）。
 

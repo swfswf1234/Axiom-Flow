@@ -1,23 +1,28 @@
-# 2026-09 已关闭计划索引
+# 2026-09 已关闭计划归档索引
 
-状态：Historical
-最后更新：2026-09-30
+状态：Current
+归档日期：历史批次（W40 口径回填 2026-11-30）
 
-本目录按月份保留符合 [ADR 0013](../v1-20260814/adr/0013-selective-history-retention.md) 的关闭计划：
-已执行的 D 类数据操作、迁移/发布里程碑、事故复盘或不可替代外部证据。其余关闭计划按
-[ADR 0006](../../../adr/0006-ledger-plan-carrier-contract.md) 判 `Delete`，事实并入固定文档，
-详细过程由 Git 恢复。
+> W40 归档索引：本表只导航已关闭归档，详情与判据回正文；摘要卡在正文头部，超过 50 KB 的文件附 `.summary.md`。查询顺序：L1 → L2 → 摘要卡 → 正文证据锚。
 
-| 计划 | 保留证据 | 完成提交 |
-| --- | --- | --- |
-| [Axiom-Flow 配置简化与解析重构（PLAN-002）](2026-09-17-axiom-flow-refactor.md) | 2026-09-17 重构基线七条用户裁决（三段式 `.env`、af_* 四表一次迁移、chunks 不入库、解析粒度、`--mode` 退役）+ 8 条成功标准逐条判定 + 标准 7 真机取证（生效版本 17 chunks / 18 公式块零腰斩、反向判据四色齐红）；af_* 真机迁移里程碑与 `a5d2e96` 代码审查记录 | PLAN-002 关闭（2026-09-21，Retain） |
-| [解析产物按解析版本划分（PLAN-004 / REQ-080）](2026-09-20-req080-parse-version-layout.md) | 根仓库需求对表 R1~R10、本仓库现状约束 L1~L10 与条文 V1~V10 的**推导依据**；`20260920_0002` 迁移与写时复制播种的设计取舍；R1 真机单窗口取证（版本布局上首次激活 `86ab56ae2b6c`、486 页图硬链接一致） | PLAN-004 关闭（2026-09-22，Retain） |
-| [解析真机打通：设计偏差核对与契约修正（PLAN-003）](2026-09-20-parse-live-bringup.md) | W0 冻结清单与留档哈希（MinerU 3.4.4 异步协议、`page_idx` 0-based、三段端点）、23 项三方对表偏差台账、契约条文晋升 `design/`+`architecture/` **之前的推导依据**、R0/R1/R2 三个真机窗口的逐条取证表与 2026-09-20 收尾范围裁决 | PLAN-003 关闭（2026-09-22，Retain；六条活行改挂 PLAN-007/PLAN-008） |
-| [全本解析按页窗口分块提交与空白页合法化（PLAN-007 / REQ-086 / REQ-087）](2026-09-22-req086-whole-book-window.md) | W0 窗口协议真机冻结（`start/end_page_id` 0 基含两端、`page_idx` **窗口内相对**、空白页只出现在 `pdf_info`、56 页/245 秒）、实施设计裁决 1~5（块级不重试、块间探活即止、失败域只到块、空白页判据、窗口接线）、**W6 四次尝试的归因更正链**（OOM ⇄ 发行版空闲回收，含 `dmesg`/`journalctl` 鉴别读数）、b05 全本真机读数（`job=652a3e3be33c`：317/317、718s、激活、丢弃 0、空白五页）、REQ-086/087 回执正文与台账历史归档 | PLAN-007 关闭（2026-09-22，Retain；根侧复测与环境侧按用户裁决移交 QED-Engine 图像模型维护线） |
-| [非公开管理端点一键清除（PLAN-010 / ARCH-024）](2026-09-23-admin-purge-endpoint.md) | 真机演练两形态的 dry-run 清单与 `af_*` 整表备份锚点（`tmp/probes/purge-20260923/`）、首轮 K6 守卫次序缺陷的归因与修正链、进场三项裁决（隐藏端点＋默认关闭／jobs 行一并清除＋条文 9 例外／排在 PLAN-008 收口后）与「不对外开放」的可测化推导 | PLAN-010 关闭（2026-09-23，Retain） |
-| [清除端点书目录枚举改深度无关（PLAN-011 / ARCH-026）](2026-09-23-purge-book-dir-depth-agnostic.md) | 业务侧**首次 dry-run** 的缺陷读数（`targets` 误报 8 条 `pages/`、`versions/` 子目录 ⇔ 修复后 4 条书目录）、「测试数据形状替真实数据背书」这一根因链（PLAN-010 的 13 例与 K1~K9 全用非空 `domain_id`）、2026-09-23 业务侧全项目真删与书目回灌的 D 类留档（四表备份 17/24/1015/2 ⇒ 真删零失败 ⇒ `synced:17`）与「三本生效版本产物随清除消失」的连带事实 | PLAN-011 关闭（2026-09-23，Retain；`Delete` 判定因未提交而改判） |
-| [设计叙述框架重整（PLAN-012，承载 ARCH-010 第一轮实质执行）](2026-09-23-design-narrative-framework.md) | 三篇「现有章节 → 新骨架」**逐节映射表**与 S1~S6 逐条判定（六段归属为什么这样分、哪些内容判给 `architecture/`、哪些整节跨篇搬家）、三条硬规则 R1/R2/R3 的立法理由与 13 例变异复验清单、`S1~S7`→`PM-8~PM-14` 与 `V1~V10`→`PP-14~PP-18` 的编号沿革、守护暴露的 `CONTRACT_TABLE` 缺 `re.MULTILINE` 缺陷 | PLAN-012 关闭（2026-09-23，Retain；`Delete` 判定因未提交而改判） |
-| [V0.1 固定文档形式正规化（PLAN-014，承载 ARCH-010 第二轮实质执行）](2026-09-23-arch010-v01-architecture-form-normalization.md) | ADR 0008 落地的三体裁判定与四段骨架白名单、S1~S7 逐条判定、**25 例守护变异复验清单**、零丢失证明的**判据替代说明**（反引号 token 覆盖比对取代 8-gram 及其理由）、`code-map.md` 备注列「删 → 存于 `PP-n`/`PM-n`/`MI-n`/`api.md`/列清单」的逐条登记、七篇 `确认状态` 转正的逐篇依据、端点小节层级 `###`→`####` 的编辑性修订记录 | PLAN-014 关闭（2026-09-23，Retain；立项判定即 Retain，未提交 ⇒ Delete 锚点条件本就不成立） |
-| [存储规范对齐实施（PLAN-016，承载 ARCH-034）](2026-09-24-storage-convention-alignment.md) | C1~C7 逐条对账表（全部带文件与行号证据）与 Q1~Q4 裁决记录、**W7 经批清理的前后指纹**（`data/books/` 399 文件 / 1.2 GB 删除，属已执行 D 类数据操作的不可再生留档）、变异复验 M1~M4 与第二窗口逐条独立复验链（含「`if False:` 缺配分支不构成静默回退」的无效变异重做判例）、ADR 0009 决定 5 措辞按实现收窄的记录 | PLAN-016 关闭（2026-09-26，Retain；同批关闭 ARCH-034、PLAN-015/REQ-095——后两者按 `Delete`，锚点 `a97ccc7`） |
-| [`af_*` 表族措辞收口与守护断言（PLAN-020）](2026-09-29-af-table-family-governance.md) | 加表评审判据（`af_page_regions` 列清单/逐字段用处/表族关联）、表数演进对账与两条准入守则、W1 口径位置定判表、W2 先红与变异复验记录、放行 PLAN-018 W2 的关闭结论 | PLAN-020 关闭（2026-09-29，Retain；立项判 Delete 后按判据唯一落点改判） |
-| [台账行三要素改造（PLAN-022）](2026-09-30-ledger-row-three-elements.md) | 三轮用户裁决原文与逐轮落地范围、守护三轮先红读数、两批各五条变异复验、两轮「补前删」零丢失核对表（行内删掉的现状/design 指针各自在何处安家）、W16 **口径去重结论**（三列语义唯一正文＝`standards/task-lifecycle.md`「任务台账与承载」） | PLAN-022 关闭（2026-09-30，Retain；立法记录见当前纪元 ADR 0013） |
+本表只导航 2026-09 已关闭计划；原证据与判据回正文。
+
+## 计划（按文件名）
+
+| 任务ID | 主题 | 结论 | 关闭日期 | 承接文档 | 文件 |
+| --- | --- | --- | --- | --- | --- |
+| PLAN-002 | 2026-09-17-axiom-flow-refactor | Achieved | 2026-09-21 | model-integration.md、parsing-p | [2026-09-17-axiom-flow-refactor.md](2026-09-17-axiom-flow-refactor.md) |
+| PLAN-003 | 2026-09-20-parse-live-bringup | Achieved | 2026-09-22 | model-integration.md、parsing-p | [2026-09-20-parse-live-bringup.md](2026-09-20-parse-live-bringup.md) |
+| PLAN-004 | 2026-09-20-req080-parse-version-layout | Achieved | 2026-09-22 | parsing-pipeline.md、parsing-ma | [2026-09-20-req080-parse-version-layout.md](2026-09-20-req080-parse-version-layout.md) |
+| REQ-086 | 2026-09-22-req086-whole-book-window | Achieved | 2026-09-22 | parsing-pipeline.md、model-inte | [2026-09-22-req086-whole-book-window.md](2026-09-22-req086-whole-book-window.md) |
+| ARCH-024 | 2026-09-23-admin-purge-endpoint | Achieved | 2026-09-23 | api.md、database-design.md、pars | [2026-09-23-admin-purge-endpoint.md](2026-09-23-admin-purge-endpoint.md) |
+| PLAN-014 | 2026-09-23-arch010-v01-architecture-form-normalization | Achieved | 2026-09-23 | docs/design/ 三篇的骨架与条文表是本轮的**形状 | [2026-09-23-arch010-v01-architecture-form-normalization.md](2026-09-23-arch010-v01-architecture-form-normalization.md) |
+| PLAN-012 | 2026-09-23-design-narrative-framework | Achieved | 2026-09-23 | parsing-pipeline.md、parsing-ma | [2026-09-23-design-narrative-framework.md](2026-09-23-design-narrative-framework.md) |
+| ARCH-026 | 2026-09-23-purge-book-dir-depth-agnostic | Achieved | 2026-09-23 | parsing-management.md、api.md | [2026-09-23-purge-book-dir-depth-agnostic.md](2026-09-23-purge-book-dir-depth-agnostic.md) |
+| PLAN-016 | 2026-09-24-storage-convention-alignment | Achieved | 2026-09-26 | parsing-pipeline.md | [2026-09-24-storage-convention-alignment.md](2026-09-24-storage-convention-alignment.md) |
+| PLAN-018 | 2026-09-26-parsing-region-edit-typography-request | Achieved | 2026-11-23 | docs/design/parsing-pipeline.m | [2026-09-26-parsing-region-edit-typography-request.md](2026-09-26-parsing-region-edit-typography-request.md) |
+| PLAN-017 | 2026-09-26-parsing-root-view-cleanup | Historical | 2026-09-26 | docs/design/parsing-pipeline.m | [2026-09-26-parsing-root-view-cleanup.md](2026-09-26-parsing-root-view-cleanup.md) |
+| PLAN-019 | 2026-09-28-parse-artifact-trust | Achieved | 2026-11-23 | parsing-pipeline.md、parsing-ma | [2026-09-28-parse-artifact-trust.md](2026-09-28-parse-artifact-trust.md) |
+| PLAN-020 | 2026-09-29-af-table-family-governance | Achieved | 2026-09-29 | database-design.md | [2026-09-29-af-table-family-governance.md](2026-09-29-af-table-family-governance.md) |
+| PLAN-021 | 2026-09-29-workspace-directory-hygiene | Historical | 2026-09-29 | overview.md | [2026-09-29-workspace-directory-hygiene.md](2026-09-29-workspace-directory-hygiene.md) |
+| PLAN-022 | 2026-09-30-ledger-row-three-elements | Achieved | 2026-09-30 | 无代码面设计契约变更；治理面依据 task-lifecycl | [2026-09-30-ledger-row-three-elements.md](2026-09-30-ledger-row-three-elements.md) |

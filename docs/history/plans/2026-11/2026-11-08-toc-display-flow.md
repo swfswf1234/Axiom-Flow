@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-031
+主题：2026-11-08-toc-display-flow
+结论：Achieved
+关闭日期：2026-11-09
+承接文档：knowledge-analysis.md（KA-5／KA-6／KA-27／KA-33／KA-35／KA-38／KA-41／KA-42／KA-46／KA-49／
+-->
+
 # 目录整理流程与页段显示规则（toc-display-flow）
 
 状态：Completed

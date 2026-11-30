@@ -1,9 +1,13 @@
 # ADR 0020：共享表业务写入与调用记账边界
 
 状态：Accepted
-最后更新：2026-11-26
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/engines/kp_gateway.py`、`src/axiom_flow/orchestrator/jobs.py`、`src/axiom_flow/db/llm_ledger.py`
 关联测试：`tests/contract/test_design_documents.py`、`tests/contract/test_fixed_document_form.py`、`tests/unit/test_engine_kp_gateway.py`、`tests/unit/test_db_llm_ledger.py`
+
+## 现行说明
+
+共享 `qed_*` 表按已确认契约允许业务 DML，但结构变更仍归所有权方；生产 `qed_llm_calls` 统一由根仓库写入，一次调用只记一行。`af_kp` 拉取式提升与课程级 outline 直写是两条分路，启动不依赖根仓库在线；现行落点以共享表边界设计与调用账测试为准。
 
 ## 背景
 

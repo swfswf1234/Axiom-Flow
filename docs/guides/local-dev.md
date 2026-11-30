@@ -2,10 +2,10 @@
 
 状态：Current
 确认状态：已确认
-最后更新：2026-11-22
+最后更新：2026-11-28
 治理对象：本地机器标识、环境依赖、配置走查链与开发约定（仅机器绑定事实）
-依据：QED-Tracker `docs/standards/local-dev.md` 治理模式（[ADR 0003](../adr/0003-standards-governance-alignment.md)），
-结构对齐 QED-Engine 根仓库 `docs/standards/local-dev.md`（环境事实唯一维护位置）
+依据：本仓库治理收敛决定（[ADR 0022](../adr/0022-governance-standards-and-trackers-convergence.md)），
+结构对齐 QED-Engine 根仓库 `docs/guides/local-dev.md`（环境事实唯一维护位置）
 关联测试：无
 
 ## 目的与边界
@@ -17,7 +17,7 @@
 **本地 vs 可移植边界**：本文只登记机器绑定事实（机器标识、绝对路径、conda 环境名、端口、
 本机配置实际取值）；可移植配置以仓库内文件为唯一事实源——Python 版本与依赖看 `pyproject.toml`，
 变量语义看 [model-integration](../design/model-integration.md)，运行与数据操作看
-[开发指南](../guides/development.md)与[运维指南](../guides/operations.md)。可移植事实与本文
+[开发指南](development.md)与[运维指南](operations.md)。可移植事实与本文
 冲突时，以仓库内文件为准并回修本文。
 
 ## 机器标识
@@ -40,7 +40,7 @@
 | 版本 | `git version 2.41.0.windows.1` |
 | 用户名 | `swfswf1234` |
 | 邮箱 | `812146364@qq.com` |
-| 当前开发分支 | `develop`（[ADR 0014](../adr/0014-develop-branch-rename.md)） |
+| 当前开发分支 | `develop`（分支职责见 AGENTS.md 与 [ADR 0022](../adr/0022-governance-standards-and-trackers-convergence.md)） |
 
 ## Python 环境
 
@@ -52,7 +52,7 @@
 | pytest | 9.0.3 |
 | ruff | 0.16.1 |
 
-命令统一经环境内解释器执行（与[开发指南](../guides/development.md)一致）：
+命令统一经环境内解释器执行（与[开发指南](development.md)一致）：
 
 ```powershell
 & D:\software\anaconda3\envs\QED_env\python.exe -m <命令>
@@ -82,7 +82,7 @@ Windows 文件系统大小写不敏感，历史文档曾写作 `qed_env`，与�
   启停/探针/资源互斥/调参由 8900 统一管理，本仓库只连接 `QED_OCR_MODEL_URL`
   （默认 `http://127.0.0.1:5002`，健康端点 `/health`）。
 - 5002 未监听是本机常态（容器按需启动），不是配置故障；此时解析类调用按设计返回 503。
-- 详细操作与排障见[运维指南](../guides/operations.md)与根仓库 `scripts/image-model/`。
+- 详细操作与排障见[运维指南](operations.md)与根仓库 `scripts/image-model/`。
 
 ## 本地配置链与有效值
 
@@ -122,10 +122,9 @@ Windows 文件系统大小写不敏感，历史文档曾写作 `qed_env`，与�
   该块页；模型调参仍在 QED-Engine 侧（模型服务配置），本仓库不暴露调参入口。
 - **`.env` 值内联注释**：值中 ` #`（空白+井号）会被视为注释并剥离；带 `#` 的真实值请确保
   `#` 前不留空格。
-- **工作区目录卫生（[ADR 0012](../adr/0012-workspace-directory-hygiene.md)）**：临时脚本、探针与
-  窗口留档一律落仓库根 `tmp/`（不入库、不作事实源），`scripts/` 只放长期受管脚本，`logs/`
-  只写本项目日志且文件数 ≤3；根 `tmp/` 与 `<QED_DATA_ROOT>/tmp/` 是两个位置，后者服务永不写入（PP-6）。
-  **该口径只约束「落在哪里」，不保证 shell 写得进去**——见下节完整性级别边界。
+- **工作区目录卫生**：临时目录、缓存、日志与数据根边界统一见
+  [临时目录与数据存储规范](../standards/storage-conventions.md)；该口径只约束「落在哪里」，
+  不保证 shell 写得进去——见下节完整性级别边界。
 - **停止脚本回显**：`stop` 回显 `stopped (forced)` 表示 taskkill 强杀兜底成功（conda run 等
  跨 console 语境常见），属正常现象；`stop failed` 需按提示手动 `taskkill /PID <pid> /T /F`。
 
@@ -195,10 +194,10 @@ QED 技能**不会**在 Axiom-Flow 会话中被扫描到（它不是本会话的
 
 | 技能 | 作用 | 受控差异 |
 | --- | --- | --- |
-| `qed-intake` | 任务进场：读必读 → 定级 → 立项 | 作用域只指本仓；ADR 编号改本仓同义编号（0006/0011/0013/0018）；台账列名按本仓七列 |
+| `qed-intake` | 任务进场：读必读 → 定级 → 立项 | 作用域只指本仓；治理决定改指 ADR 0022；台账列名按本仓七列 |
 | `qed-plan` | 计划壳编写与 todo 镜像登记 | 同上；新增「ADR 编号只在本仓库内解释」条 |
 | `qed-implement` | code-map 定位 + TDD + 隔离铁律 | 同上；隔离铁律补 `QED_TEST_MYSQL` 例外与工作区边界；工具选择改指针不复制；先红／根因两处裸调用改指 `qed-verification` |
-| `qed-closeout` | 门禁 → 关闭 → 同步 | 门禁命令改本仓两条；补六步收口顺序与 `develop` 分支纪律（ADR 0014）；完成前验证的裸调用改指 `qed-verification` |
+| `qed-closeout` | 门禁 → 关闭 → 同步 | 门禁命令改本仓两条；补六步收口顺序与 `develop` 分支纪律（ADR 0022）；完成前验证的裸调用改指 `qed-verification` |
 | `qed-verification` | 先红 → 根因 → 完成前证据（2026-11-25 新增） | 本仓新增，非受控差异项：三条纪律按本仓 `testing.md`／`development.md` 指针就地成文；供 `qed-implement`／`qed-closeout` 引用 |
 | `dsh-tooling-conventions` | 本机工具选择与环境摩擦 | 全部实测事实按本仓重写（完整性边界、缓存目录、扫描根、脚本位置） |
 | `cjk-safe-edit-and-verify` | 中文检索/编辑的安全流水线 | 探针示例锚改本仓实体（`KA-22`、`/kp-jobs`）；补 DSH 缓存目录回避 |
@@ -215,4 +214,4 @@ QED 技能**不会**在 Axiom-Flow 会话中被扫描到（它不是本会话的
 
 环境变更时更新本文档对应字段；机器迁移时复制本文档并修改 UUID 和主机名。新增「非机器绑定」
 事实请写入对应事实源（配置语义 → [model-integration](../design/model-integration.md)，命令 →
-[开发指南](../guides/development.md)），本文只留链接。
+[开发指南](development.md)），本文只留链接。

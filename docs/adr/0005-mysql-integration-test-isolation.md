@@ -1,11 +1,15 @@
 # ADR 0005：MySQL 集成测试的隔离边界（qed_test 显式 opt-in）
 
 状态：Accepted
-最后更新：2026-10-22
+最后更新：2026-11-28
 关联代码：`tests/support/mysql.py`（ADR 接受后实现）、`tests/conftest.py`（既有
 `mysql_settings` / `mysql_store` 夹具入口）
 关联测试：`tests/integration/test_parse_persistence.py`、
 `tests/contract/test_test_suite_governance.py`、`tests/unit/test_db_table_family_governance.py`
+
+## 现行说明
+
+显式 MySQL 测试仍只连回环 `qed_test`，只重建本仓库 `af_*` 表族与 `alembic_version`，不删整库、不读写业务库；未显式启用时跳过。现行表白名单由 `AF_TABLES` 派生，测试分层与隔离正本见测试规范。
 
 ## 背景
 

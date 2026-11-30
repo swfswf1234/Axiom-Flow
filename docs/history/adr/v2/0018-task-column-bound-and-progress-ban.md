@@ -1,10 +1,20 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0018
+主题：0018-task-column-bound-and-progress-ban
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/trackers/todo.md
+-->
+
 # ADR 0018：台账「任务」列的列界与进度措辞禁词（把 ADR 0013 的口头约束收成可判据）
 
-状态：Accepted
-最后更新：2026-10-23
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：`docs/trackers/todo.md`（表列；其「规则」段与节首只链接标准正文）、
 `docs/standards/task-lifecycle.md`（列契约的**唯一正文**，本决定改的是那一节）
 关联测试：`tests/contract/test_tracker_governance.py`（新增列界与禁词、禁裁决序号两条断言）
+承接落点：docs/trackers/todo.md
+承接日期：2026-11-28
 
 ## 背景
 
@@ -35,7 +45,7 @@
    另禁**裁决序号引用** `裁决[①-⑳]`（裁决史属于壳的「用户裁决」表；写「按用户裁决」这类无序号措辞
    不在禁止之列）。
 3. **唯一正文仍是一处**：列界数值与禁词清单只写在
-   [任务生命周期](../standards/task-lifecycle.md)「任务台账与承载」，本 ADR 只作决定记录，
+   [任务生命周期](../../../guides/development.md)「任务台账与承载」，本 ADR 只作决定记录，
    `todo.md` 节首段与本地技能一律链接该节、不复制数值（ADR 0013 后果「缓解」条的纪律不变）。
 4. **实施按先红后绿＋变异复验**：先加断言使当代存量行转红（两条实测红＝PLAN-024 以 918 字触发列界、
    PLAN-018 以 `已落地／当前在／进度＝` 触发禁词），再逐行瘦身到绿；瘦身前先在各自壳确认被删事实
@@ -63,4 +73,4 @@
 被取代：无。
 关联：[ADR 0006](0006-ledger-plan-carrier-contract.md)（进度单源）、
 [ADR 0013](0013-ledger-row-three-elements.md)（三要素，本决定为其补齐判据）、
-口径唯一正文[任务生命周期](../standards/task-lifecycle.md)「任务台账与承载」。
+口径唯一正文[任务生命周期](../../../guides/development.md)「任务台账与承载」。

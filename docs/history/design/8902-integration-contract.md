@@ -1,3 +1,11 @@
+<!-- HIST-SUMMARY
+任务ID：—
+主题：8902-integration-contract
+结论：Superseded
+关闭日期：2026-08-16
+承接文档：—
+-->
+
 # 8902 集成契约与联调对齐（Axiom-Flow × QED-Engine）
 
 > 归档说明：Superseded（v0.1 版本文档体系对齐，V2-015）。8902 API 契约已固定落位于

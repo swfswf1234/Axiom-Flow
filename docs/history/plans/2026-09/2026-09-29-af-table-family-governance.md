@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-020
+主题：2026-09-29-af-table-family-governance
+结论：Achieved
+关闭日期：2026-09-29
+承接文档：database-design.md（表清单与列清单的权威口径处）、testing.md（隔离铁律与唯一例外）、operations.md（备份/清除 runb
+-->
+
 # `af_*` 表族措辞收口与守护断言（af-table-family-governance）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-29
-关联 ADR：[ADR 0006](../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0005](../adr/0005-mysql-integration-test-isolation.md)（`qed_test` 隔离白名单＝本方自有 `af_*` 表；本壳只改「张数措辞」不改其决定，措辞触及实质规则时按 ADR 治理先行评审）、[ADR 0010](../adr/0010-page-regions-are-parse-inputs.md)（决定 1 的 `af_page_regions` 是第五张表，本壳是其加表前置）
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0005](../adr/0005-mysql-integration-test-isolation.md)（`qed_test` 隔离白名单＝本方自有 `af_*` 表；本壳只改「张数措辞」不改其决定，措辞触及实质规则时按 ADR 治理先行评审）、[ADR 0010](../adr/0010-page-regions-are-parse-inputs.md)（决定 1 的 `af_page_regions` 是第五张表，本壳是其加表前置）
 关联设计：[database-design.md](../architecture/database-design.md)（表清单与列清单的权威口径处）、[testing.md](../standards/testing.md)（隔离铁律与唯一例外）、[operations.md](../guides/operations.md)（备份/清除 runbook 的四表措辞）
 关联 Tracker：docs/trackers/todo.md（PLAN-020 镜像行；本任务唯一台账行）
 归档判定：Retain（关闭时改判，原立项判 Delete）：①本壳是**加表评审判据**的唯一落点（`af_page_regions` 列清单/逐字段用处/表族关联/生命周期），PLAN-018 W2 建表以本节为准且活链接在案；②W1 定判表与 W2 变异复验记录是不可再生的评审证据（判例同 PLAN-021 的 D 类指纹保留）

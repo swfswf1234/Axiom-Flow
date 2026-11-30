@@ -1,9 +1,17 @@
+<!-- HIST-SUMMARY
+任务ID：PLAN-017
+主题：2026-09-26-parsing-root-view-cleanup
+结论：Historical
+关闭日期：2026-09-26
+承接文档：docs/design/parsing-pipeline.md（PP-2/PP-14/PP-15/PP-16 为 R5 修订对象）、docs/architect
+-->
+
 # 解析产物根视图清理实施（parsing-root-view-cleanup）
 
 状态：Completed
 任务类型：B
 最后更新：2026-09-26
-关联 ADR：[ADR 0006](../adr/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0009](../adr/0009-data-root-must-be-explicit.md)（数据根显式，其实施轮 PLAN-016/ARCH-034 已于 2026-09-26 关闭）；无新增 ADR
+关联 ADR：[ADR 0006](../../adr/v2/0006-ledger-plan-carrier-contract.md)（一任务一承载）、[ADR 0009](../adr/0009-data-root-must-be-explicit.md)（数据根显式，其实施轮 PLAN-016/ARCH-034 已于 2026-09-26 关闭）；无新增 ADR
 关联设计：`docs/design/parsing-pipeline.md`（PP-2/PP-14/PP-15/PP-16 为 R5 修订对象）、`docs/architecture/database-design.md`（af_books 列迁移随 R1）；根仓库权威上下文（只读）：`QED-Engine/docs/design/parsing-flow.md` §5、`QED-Engine/docs/design/dataset-conventions.md`
 关联 Tracker：docs/trackers/todo.md（PLAN-017 行；本任务唯一台账行，根侧请求号 REQ-097 只作来源标注，不单独立行）
 归档判定：Retain（含实施锚点、迁移版本号、门禁读数与 REQ-097 回执正文，作根侧关闭证据）；已归档至

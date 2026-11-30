@@ -1,7 +1,15 @@
+<!-- HIST-SUMMARY
+任务ID：ADR 0019
+主题：0019-curation-outcome-and-book-kind-columns
+结论：Archived
+关闭日期：2026-11-28
+承接文档：docs/architecture/database-design.md、docs/design/knowledge-analysis.md
+-->
+
 # ADR 0019：梳理结局位与种类位入 af_books（两枚真列、base 之后加列）
 
-状态：Accepted
-最后更新：2026-11-06
+状态：Absorbed
+最后更新：2026-11-28
 关联代码：`src/axiom_flow/schemas.py`（`BookSyncItem.roles`）、`src/axiom_flow/db/models.py`（`DOC_KINDS`、
 `derive_doc_kind`、`AfBook.doc_kind`／`AfBook.last_curation_result`）、`src/axiom_flow/db/repositories.py`
 （`BookSyncRow.roles`、`BookRepository.upsert_many`）、
@@ -9,13 +17,15 @@
 关联测试：`tests/unit/test_db.py`（派生写与两列的保护区）、`tests/unit/test_schemas.py`（同步行收 `roles`）、
 `tests/unit/test_db_migrations.py`（列集合、默认值与升降级往返）、
 `tests/contract/test_fixed_document_form.py`（列清单 ↔ ORM 逐列对账）
+承接落点：docs/architecture/database-design.md、docs/design/knowledge-analysis.md
+承接日期：2026-11-28
 
 ## 背景
 
 知识点梳理要按「教材／习题集」两类书分流，也要能回答「上一批梳理跑到什么结局」。这两个问题今天在
 存储层没有合法判据位：
 
-- [ADR 0016](0016-af-family-rebuild-into-four-tables.md) 决定 2 把当前态收成四个来源，其中 `af_books` 的
+- [ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md) 决定 2 把当前态收成四个来源，其中 `af_books` 的
   职责只列为「进度／结局／生效指针」三项，且三项**专指解析**；种类与梳理结局不在这个清单里。
 - 同一 ADR 的决定 10 ① 明文禁止同步 upsert 触碰 `af_books.meta`（该列是双写者风险列，人工侧走整列覆写）。
   把种类写成 `meta` 键，会让同步腿与人工写撞同一列，且同步重跑会把种类键当成人工读数保留或覆盖，
@@ -23,7 +33,7 @@
 - 写成读时派生视图也不行：种类是**同步输入**（根侧 `qt_books.roles`）的函数，本仓自有数据里没有这份
   输入；梳理结局是批次收尾的结论，不落列就只能靠读流水现算，而流水按 ADR 0016 决定 2 永远不作当前态判据。
 
-故先立本决定：按 [ADR 0016](0016-af-family-rebuild-into-four-tables.md) 决定 11 的「加列不加表」先例，
+故先立本决定：按 [ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md) 决定 11 的「加列不加表」先例，
 把两问各落一枚真列，形状仍为四表。
 
 ## 决定
@@ -35,7 +45,7 @@
    正是习题集批次合并的落点。
 2. **`af_books.last_curation_result`**（VARCHAR(16)、非空、默认 `''`）只由批次收尾与启动期归一写：
    闭集 `''`／`completed`／`partial`／`failed`／`interrupted`，与 `last_parse_result` 同形同轴
-   （[ADR 0007](0007-parse-status-semantics.md) 的进度与结局分列）。端点不得直写；「梳理中」不另立列，
+   （[ADR 0007](../../../adr/0007-parse-status-semantics.md) 的进度与结局分列）。端点不得直写；「梳理中」不另立列，
    仍由在册的 `gen_status='draft'` 存在性派生。
 3. **未声明种类的书不受理梳理**：`doc_kind=''` 时受理门当场拒。这与根侧「空即教材」的显示容错
    **有意不同**——本侧若照抄，每一本未同步到 `roles` 的书都会白跑一轮目录与逐节模型调用并把花费挂账。
@@ -59,7 +69,7 @@
 
 ## 取代
 
-- 补充：[ADR 0016](0016-af-family-rebuild-into-four-tables.md) 决定 2 的当前态清单由「进度／结局／生效
+- 补充：[ADR 0016](../../../adr/0016-af-family-rebuild-into-four-tables.md) 决定 2 的当前态清单由「进度／结局／生效
   指针」三项扩为「进度／结局／生效指针／种类／梳理结局」五项，四源结构与「流水不作判据」不变。
 - 明文不改判：ADR 0016 决定 10 ①（同步 upsert 禁写 `meta`）与决定 11（加列不加表）照旧。
 - 取代：无。被取代：无。
