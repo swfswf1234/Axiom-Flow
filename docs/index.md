@@ -14,5 +14,5 @@
 | `standards/` | 六份工程治理标准 | [规范索引](standards/index.md) |
 | `guides/` | 开发、本地环境与运维步骤 | [指南索引](guides/index.md) |
 | `plans/` | 尚未关闭的短期与长期实施计划 | [计划索引](plans/index.md) |
-| `trackers/` | 待做任务、关闭证据、阶段快照、能力方向与导航 | [追踪索引](trackers/index.md) |
+| `trackers/` | 任务台账、关闭证据、阶段快照、能力方向与导航 | [追踪索引](trackers/index.md) |
 | `history/` | 归档 ADR、v1 快照、计划与旧基线 | [历史索引](history/index.md) |

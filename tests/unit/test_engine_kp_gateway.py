@@ -675,6 +675,25 @@ class TestTocPageSelectionAndOrganizeLegs:
         assert sent[0]["step"] == "toc_entries"
         assert sent[0]["meta"]["toc_page"] == 4
 
+    def test_chapter_label_level_field_is_kept_as_level_one(self):
+        """b14 真机缺口（REQ-164）：`20 章.`／`第21章` 是明写章标签，应按一级收下；非章标签与越界数字仍丢。"""
+        sent: list[dict] = []
+        reply = "\n".join([
+            "20 章.|474|二十章 傅里叶级数 (续).... 474",
+            "第21章|476|第二十一章 重积分",
+            "2|475|§3. 函数的三角展开式的唯一性",
+            "20 节|476|节标签不当一级章收",
+            "4|476|层级越界仍丢",
+        ])
+
+        entries = _engine(_capturing(sent, reply=reply)).toc_entries(11, "目录原文")
+
+        assert [(e.level, e.printed_page, e.name) for e in entries] == [
+            (1, 474, "二十章 傅里叶级数 (续).... 474"),
+            (1, 476, "第二十一章 重积分"),
+            (2, 475, "§3. 函数的三角展开式的唯一性"),
+        ]
+
     def test_a_non_arabic_page_keeps_the_name_and_has_no_page(self):
         """罗马页码／粘连数字按「这一行没有印刷页码」处理（`KA-37`）：丢行比缺页更难查。"""
         sent: list[dict] = []

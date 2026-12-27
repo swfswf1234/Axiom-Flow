@@ -20,6 +20,7 @@
 | PLAN-031 | 2026-11-08-toc-display-flow | Achieved | 2026-11-09 | knowledge-analysis.md | [2026-11-08-toc-display-flow.md](2026-11-08-toc-display-flow.md) |
 | PLAN-033 | 2026-11-09-chapter-summary-retrieval | Achieved | 2026-11-23 | knowledge-analysis.md | [2026-11-09-chapter-summary-retrieval.md](2026-11-09-chapter-summary-retrieval.md) |
 | PLAN-034 | 2026-11-10-merge-chapter-text-generation | Achieved | 2026-11-26 | knowledge-analysis.md | [2026-11-10-merge-chapter-text-generation.md](2026-11-10-merge-chapter-text-generation.md) |
+| REQ-164 | 2026-11-12-toc-shape-postpass-and-rejudge | Achieved | 2026-12-25 | knowledge-analysis.md、api-contracts.md | [2026-11-12-toc-shape-postpass-and-rejudge.md](2026-11-12-toc-shape-postpass-and-rejudge.md) |
 | PLAN-036 | 2026-11-13-exercise-outline-set-matching | Achieved | 2026-11-25 | knowledge-analysis.md | [2026-11-13-exercise-outline-set-matching.md](2026-11-13-exercise-outline-set-matching.md) |
 | PLAN-044 | 2026-11-22-dsh-skill-placement | Achieved | 2026-11-26 | 无 | [2026-11-22-dsh-skill-placement.md](2026-11-22-dsh-skill-placement.md) |
 | REQ-179 | 2026-11-22-req179-exercise-split-fixes | Achieved | 2026-11-25 | docs/design/knowledge-analysis | [2026-11-22-req179-exercise-split-fixes.md](2026-11-22-req179-exercise-split-fixes.md) |

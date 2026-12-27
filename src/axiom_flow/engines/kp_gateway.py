@@ -289,23 +289,33 @@ def _as_page(value: object) -> int | None:
     return None
 
 
+#: 模型偶发把层级段写成章标签（真机 b14 的 `20 章.`），它是明写章号而非坏层级，按一级收下后交书级归一。
+_PIPE_CHAPTER_LEVEL = re.compile(r"^第?\s*[0-9０-９一二三四五六七八九十百]+\s*章[.．]?$")
+
+
 def _pipe_row(line: str) -> OutlineEntry | None:
     """`层级|印刷页码|条目名` → `OutlineEntry`；三形坏任一形回 `None`，页码坏只缺页不丢行。
 
-    页码段认不出数字（`-`／罗马数字／OCR 粘连）按「这一行没有印刷页码」处理（`KA-37`）：名字是
-    书自己写的话，定锚还有一条按序回定位的路可走，丢行等于把目录少一行且账面查不到原因。
-    名字段不裁剪尾部标点——把 `Appendix.` 洗成 `Appendix` 就是机器替书改了名。列表符号只从层级段剥。
+    层级段认 `1`／`2`／`3` 与明写「章」标签（`20 章.`／`第21章`，收为 1 级交 `KA-35` 书级归一）；
+    其余非 1/2/3 数字（如 `4`）或节标签仍判坏形状丢弃（`KA-37`）。页码段认不出数字（`-`／罗马数字／
+    OCR 粘连）按「这一行没有印刷页码」处理：名字是书自己写的话，定锚还有一条按序回定位的路可走，
+    丢行等于把目录少一行且账面查不到原因。名字段不裁剪尾部标点——把 `Appendix.` 洗成 `Appendix`
+    就是机器替书改了名。列表符号只从层级段剥。
     """
     parts = line.split("|")
     if len(parts) != 3:
         return None
     level_text = parts[0].strip("-·*• \t")
     name = parts[2].strip()
-    if level_text not in ("1", "2", "3") or not name:
+    if level_text in ("1", "2", "3"):
+        level = int(level_text)
+    elif _PIPE_CHAPTER_LEVEL.match(level_text):
+        level = 1
+    else:
         return None
-    return OutlineEntry(
-        level=int(level_text), printed_page=_as_page(parts[1].strip()), name=name[:200]
-    )
+    if not name:
+        return None
+    return OutlineEntry(level=level, printed_page=_as_page(parts[1].strip()), name=name[:200])
 
 
 def _toc_verdict(line: str) -> bool | None:

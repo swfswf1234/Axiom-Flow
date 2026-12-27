@@ -72,6 +72,7 @@ from axiom_flow.engines.base import (
     TocPageReading,
     TocVerifyAnswer,
 )
+from axiom_flow.engines.kp_gateway import _pipe_row
 from axiom_flow.ingest import scan_transient_residue
 from axiom_flow.normalize.toc import (
     CONTENT_INPUT_BUDGET_CHARS,
@@ -1368,6 +1369,49 @@ class TestModelLedOutline:
             ("索 索引", "reference", "index"),
         ]
         assert outline.nodes[1].row.meta["toc_role"] == "knowledge"
+
+    def test_chapter_label_pipe_row_produces_parent_for_section_and_folds_numbers(self, session, tmp_path):
+        """b14 真机父行缺口（REQ-164）：`20 章.` 不被 `_pipe_row` 丢，§3 归二级挂对父、746～751 折入零行。"""
+        pages_dir = _toc_scene(session, tmp_path)
+        session.get(AfBook, "b05").page_count = 5
+        PageRepository(session).upsert("b05", "job-a1", 5, status="parsed", source="mineru", error="")
+        for page_no, body in {
+            2: "二十章 傅里叶级数 (续)\n正文。",
+            3: "§3. 函数的三角展开式的唯一性\n正文。",
+            4: "§4. 收敛判别补充\n正文。",
+            5: "附录 极限的一般观点\n正文。",
+        }.items():
+            _write_page_artifacts(pages_dir, page_no, [], body=body)
+        evidence = build_evidence_set(session, data_root=tmp_path, acceptance=_accepted(session))
+        raw_reply = "\n".join([
+            "20 章.|474|二十章 傅里叶级数 (续).... 474",
+            "1|475|§3. 函数的三角展开式的唯一性",
+            *[f"2|475|{num}. 数值细目{num}" for num in range(746, 752)],
+            "1|476|§4. 收敛判别补充",
+            "1|477|附录 极限的一般观点",
+        ])
+        parsed = [entry for line in raw_reply.splitlines() if (entry := _pipe_row(line)) is not None]
+        engine = FakeKnowledgeEngine(
+            on_toc_pages=lambda samples: TocPagePick(toc_pages=(1,)),
+            on_toc_entries=lambda page_no, text: parsed,
+        )
+
+        outline = build_outline(_accepted(session), evidence, engine)
+
+        by_name = {node.row.name: node.row for node in outline.nodes}
+        assert set(by_name) == {
+            "二十章 傅里叶级数 (续)",
+            "§3. 函数的三角展开式的唯一性",
+            "§4. 收敛判别补充",
+            "附录 极限的一般观点",
+        }
+        chapter = by_name["二十章 傅里叶级数 (续)"]
+        section3 = by_name["§3. 函数的三角展开式的唯一性"]
+        assert chapter.depth == 1
+        assert section3.depth == 2 and section3.parent_id == chapter.node_id
+        appendix = by_name["附录 极限的一般观点"]
+        assert appendix.meta["toc_role"] == "reference" and appendix.meta.get("toc_kind") == "appendix"
+        assert outline.folded_sub_items == 6
 
     def test_the_organize_legs_dirty_names_are_cleaned_before_they_are_registered(self, session, tmp_path):
         """`KA-41`：整理腿的名字入册前过同一把清洗——脏名让前缀命中永不成立，锚就落回目录页自己。"""

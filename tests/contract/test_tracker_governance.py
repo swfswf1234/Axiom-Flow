@@ -1,5 +1,5 @@
 """
-模块职责：验证任务 ID、七列台账、任务状态、唯一计划承载、列界、关闭证据与薄 tracker 保持一致。
+模块职责：验证任务 ID、统一七列任务台账（含父任务列）、中文状态、唯一计划承载、列界、关闭证据与薄 tracker 保持一致。
 设计关联（DesignRef）：docs/trackers/todo.md、docs/standards/doc-governance.md、
 docs/guides/development.md、docs/adr/0022-governance-standards-and-trackers-convergence.md
 实现状态：Current
@@ -18,13 +18,18 @@ PLANS = ROOT / "docs" / "plans"
 TASK_ID = re.compile(r"[A-Z][A-Z0-9]*-\d{1,3}")
 PLAN_LINK = re.compile(r"^\[(?P<title>[^]]+)]\(\.\./plans/(?P<path>[^)]+\.md)\)")
 PLAN_REF = re.compile(r"\.\./plans/([^\s)]+\.md)")
-TODO_STATUSES = {"Open", "In Progress", "Blocked"}
+TODO_STATUSES = {"待开始", "进行中", "待验收", "Blocked"}
 PLAN_STATUSES = {"Accepted", "In Progress", "Blocked"}
+PLAN_STATUS_TO_TODO = {
+    "Accepted": "待开始",
+    "In Progress": "进行中",
+    "Blocked": "Blocked",
+}
 TERMINAL_STATUSES = {"Completed", "Cancelled", "Superseded"}
 CLOSE_RESULTS = {"Achieved", "Rejected", "Partial", "Not Applicable"}
-TODO_COLUMNS = ("ID", "类别", "优先级", "状态", "任务", "成功标准", "承载")
+TODO_COLUMNS = ("ID", "类别", "优先级", "状态", "父任务", "任务描述", "成功标准")
 SUCCESS_LIMIT = 80
-ROW_COLUMNS = ("任务", "成功标准", "承载")
+ROW_COLUMNS = ("任务描述", "成功标准")
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
 DATE_LIKE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MARKDOWN_LINK = re.compile(r"\[[^\]]*]\([^)]+\)")
@@ -35,7 +40,7 @@ SUCCESS_BANNED_RE = re.compile(r"S\d+~S\d+")
 TASK_LIMIT = 600
 TASK_BANNED = ("已执行", "已落地", "已完成", "当前在", "进度＝", "已了结", "待裁")
 TASK_BANNED_RE = re.compile(r"裁决[①-⑳]")
-ACTIVE_CATEGORIES = {"核心任务", "普通任务", "跨项目支持任务", "长期任务"}
+ACTIVE_CATEGORIES = {"核心任务", "普通任务", "修复任务", "长期任务"}
 UNSTARTED_DIRECTIONS = ("知识图谱", "学习交互闭环")
 STARTED_DIRECTIONS = ("Milvus", "数学解析器")
 
@@ -120,9 +125,20 @@ def test_task_ids_are_stable_unique_and_rows_are_complete():
 
 
 def test_active_task_ids_use_req_and_categories_are_confirmed():
-    for row in _todo_rows():
+    rows = _todo_rows()
+    core_long_ids = {r["ID"] for r in rows if r["类别"] in {"核心任务", "长期任务"}}
+    for row in rows:
         assert row["ID"].startswith("REQ-"), f"{row['ID']}: 活跃任务必须使用 REQ-NNN"
         assert row["类别"] in ACTIVE_CATEGORIES, f"{row['ID']}: 未知类别 {row['类别']}"
+        parent = row["父任务"]
+        if row["类别"] == "普通任务":
+            # 跨项目请求承接行（描述含「请求接收」）允许父任务列为 —，否则指向本仓核心/长期父任务
+            if parent != "—":
+                assert parent in core_long_ids, f"{row['ID']}: 父任务 {parent} 未注册或不是核心/长期"
+            else:
+                assert "请求接收" in row["任务描述"], f"{row['ID']}: 普通任务缺父任务须为请求承接豁免行"
+        else:
+            assert parent == "—", f"{row['ID']}: 核心/修复/长期任务父任务列须为 —"
 
 
 def test_todo_task_sections_follow_main_ordinary_longterm_order():
@@ -143,8 +159,8 @@ def test_todo_uses_task_status_vocabulary_only():
 def test_active_plans_are_carried_by_exactly_one_req_row():
     plan_carriers: dict[str, list[dict[str, str]]] = {}
     for row in _todo_rows():
-        link = PLAN_LINK.match(row["承载"])
-        assert link, f"{row['ID']}: 活跃任务必须直接承载计划"
+        link = PLAN_LINK.match(row["任务描述"])
+        assert link, f"{row['ID']}: 任务描述必须以主计划链接开头承载计划"
         plan_carriers.setdefault(link.group("path"), []).append(row)
 
     plan_files = {path.name: path for path in PLANS.glob("*.md") if path.name != "index.md"}
@@ -153,7 +169,11 @@ def test_active_plans_are_carried_by_exactly_one_req_row():
         assert len(rows) == 1, f"{filename}: 活跃计划必须且只能由一枚 REQ 行承载"
         row = rows[0]
         content = plan_files[filename].read_text(encoding="utf-8")
-        assert _field(content, "状态") in PLAN_STATUSES, filename
+        plan_status = _field(content, "状态")
+        assert plan_status in PLAN_STATUSES, filename
+        assert PLAN_STATUS_TO_TODO[plan_status] == row["状态"] or (
+            row["状态"] == "待验收" and plan_status == "In Progress"
+        ), f"{row['ID']}: todo 状态 {row['状态']} 与计划状态 {plan_status} 不映射"
         tracker = _field(content, "关联 Tracker")
         assert "docs/trackers/todo.md" in tracker
         assert row["ID"] in tracker
@@ -169,11 +189,11 @@ def _expand_ids(text: str) -> set[str]:
 
 def test_task_column_is_scope_only_and_bounded():
     for row in _todo_rows():
-        cell = row["任务"]
-        assert len(cell) <= TASK_LIMIT, f"{row['ID']}: 任务列 {len(cell)} 字超界（范围列表应留壳内）"
+        cell = MARKDOWN_LINK.sub("", row["任务描述"]).strip("— \t")
+        assert len(cell) <= TASK_LIMIT, f"{row['ID']}: 任务描述 {len(cell)} 字超界（范围列表应留壳内）"
         hits = [word for word in TASK_BANNED if word in cell]
-        assert not hits, f"{row['ID']}: 任务列含进度措辞 {hits}（进度只写承载文档）"
-        assert not TASK_BANNED_RE.search(cell), f"{row['ID']}: 任务列引用裁决序号（裁决史只写承载文档）"
+        assert not hits, f"{row['ID']}: 任务描述含进度措辞 {hits}（进度只写承载文档）"
+        assert not TASK_BANNED_RE.search(cell), f"{row['ID']}: 任务描述引用裁决序号（裁决史只写承载文档）"
 
 
 def test_success_criteria_are_concrete_and_bounded():
@@ -187,25 +207,21 @@ def test_success_criteria_are_concrete_and_bounded():
 
 def test_pointer_column_is_a_single_document_link():
     for row in _todo_rows():
-        for column in ("任务", "成功标准"):
-            stray = MARKDOWN_LINK.findall(row[column])
-            assert not stray, f"{row['ID']}: {column} 列含文档链接 {stray}（链接只登记在「承载」列）"
-        cell = row["承载"]
-        links = MARKDOWN_LINK.findall(cell)
-        assert links, f"{row['ID']}: 承载列缺文档指针"
+        assert not MARKDOWN_LINK.findall(row["成功标准"]), f"{row['ID']}: 成功标准列不得含链接"
+        assert not MARKDOWN_LINK.findall(row["父任务"]), f"{row['ID']}: 父任务列不得含链接"
+        links = MARKDOWN_LINK.findall(row["任务描述"])
         assert len(links) == POINTER_LINKS_EXACT, (
-            f"{row['ID']}: 承载列指针数 {len(links)}，一任务只有一个承载文档"
+            f"{row['ID']}: 任务描述链接数 {len(links)}，一任务只有一个主计划链接"
         )
-        residual = POINTER_SEPARATORS.sub("", MARKDOWN_LINK.sub("", cell))
-        assert not residual, f"{row['ID']}: 承载列混入自然语言残余 {residual!r}"
+        assert PLAN_LINK.match(row["任务描述"]), f"{row['ID']}: 唯一链接须位于任务描述开头"
 
 
 def test_rows_are_date_free_and_plan_carrier_reference_registered():
     for row in _todo_rows():
         for column in ROW_COLUMNS:
-            stripped = LINK_TARGET.sub("]", row[column])
+            stripped = MARKDOWN_LINK.sub("", row[column])
             assert not DATE_LIKE.search(stripped), f"{row['ID']}: {column} 列含日期字面量"
-        refs = PLAN_REF.findall(row["承载"])
+        refs = PLAN_REF.findall(row["任务描述"])
         for ref in refs:
             path = PLANS / ref
             assert path.exists(), f"{row['ID']}: 承载计划不存在 {ref}"

@@ -1,13 +1,14 @@
 # 关闭台账
 
 状态：Current
-最后更新：2026-11-26
+最后更新：2026-12-25
 
 本表登记已关闭任务（v2 纪元）。v1 关闭台账已归档
 （`docs/history/v1-20260814/trackers/completed.md`）。
 
 | 日期 | ID | 任务 | 终态 | 关闭结果 | 证据 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | REQ-164 | **目录行层级与身份确定性后置＋既有行改判腿（历史别名 PLAN-035）**——模型目录整理行成行前过 `normalize_entry_levels` 层级后置与按名字身份兜底，既有未确认目录行支持就地改判 `depth`／`toc_role`／`toc_kind` | Completed | Achieved | 承载＝[目录行层级与身份确定性后置＋既有行改判腿](../history/plans/2026-11/2026-11-12-toc-shape-postpass-and-rejudge.md)「关闭与归档」节。S1 代码达成＝模型行过 `normalize_entry_levels` 且 `_pipe_row` 补收 `20 章.`／`第N章` 明写章标签（2026-12-25 根侧受用户委派 ADR 0043 补齐的唯一剩余代码缺口），离线全链路断言章名清洗为「二十章 傅里叶级数 (续)」一级、§3 二级且挂对父、746～751 零行且 `folded_sub_items=6`；S2 代码达成＝模型行按名字集合派生 `reference`／`toc_kind`（附录 reference/appendix、§N 不误判）；S3 全达成＝`KpNodePatch` 扩三字段、`confirmed=1` 拒、有效 depth=2 父校验、环检查、矛盾组合与显式 `depth:null` 422、子行原子入 `rejected` 与并发 409/422 区分，条文 `KA-35`／`KA-37`／`KA-39`／`KA-40` 与 `api-contracts.md` 已同步；S4 真机重跑与四本对拍经用户 2026-12-25 明确裁决豁免作关闭前置（比照 PLAN-034 免除真模型 demo 先例），在册存量 b14 行未重跑改写、由根侧 8900 读时投影继续兜底。门禁＝契约加两单测文件 989 passed、`tests/contract` 408 passed、全量 `pytest tests -q`（`QED_TEST_MYSQL=0`）1859 passed／18 skipped（另 5 个存量 error 为 `test_wholebook_probe_holder.py` 硬编码加载缺失的 `tmp/live_wholebook_req086.py` 探针，与本次无关）、`ruff check src tests --no-cache` All checks passed。计划 **Retain** 迁 `history/plans/2026-11/`，去向已登记 `plans/index.md` 与月度索引；跨仓回执已写根侧 `REQ-205` 壳；零提示词改动、零 ALTER、零运行库与数据根写入、零子仓 git 与提交。 |
 | 2026-11-26 | ARCH-042 | **知识梳理轮跨项目请求长线（退役聚合壳）**——知识梳理主链已分项验收，原聚合行只收容 REQ-163／PLAN-034；用户裁决模型真机窗口反复超时，不再把本行作为课程级能力的完成门 | Completed | Achieved | 承载＝[课程级章总结与导读生成腿（merge-chapter-text-generation）](../history/plans/2026-11/2026-11-10-merge-chapter-text-generation.md)「ARCH-042 聚合壳关闭」节。Achieved 仅指聚合壳退役与残余边界登记：PLAN-034 的 W2～W4 代码和自动回归已交付，W1 的 b05＋b18 真模型 demo 未执行；PLAN-035 的真书重跑、四本源行回归与条文同步仍在册。ARCH-042 无独立计划壳，不产生 Retain／Delete 动作；收口门禁＝`QED_TEST_MYSQL=0` 下 1823 passed／18 skipped，Ruff 全绿；本批未跑 MySQL 层或模型真机。 |
 | 2026-11-26 | PLAN-034 | **课程级章总结与两段导读生成腿**——多本证据经现有章腿检索／校验／同模型重试，由 8900 统一记账、AF 直接写共享课程章行；显式目标保护、内容寻址导读与幂等回读，根侧不建第二套生成链 | Completed | Achieved | 承载＝[课程级章总结与导读生成腿（merge-chapter-text-generation）](../history/plans/2026-11/2026-11-10-merge-chapter-text-generation.md)「关闭与归档」节。W0、W2～W5 完成；W1 的 b05＋b18 真模型 demo 经用户 2026-11-26 明确免除，不补跑、不阻塞关闭。独立复核三处缺陷已修复，定向 188 passed，Critical／Important 0；全量门禁 1823 passed／18 skipped，Ruff 全绿。**Retain** 保留设计推导、评审修复与门禁证据；未跑显式 MySQL 层、真实模型 demo 或运行库写入。 |
 | 2026-11-26 | PLAN-046 | **请求接收（QED-Engine 根仓库 REQ-139）**——批量取页 C7：把同书多次单页请求合并为一次 1–32 个唯一有效页号请求，一次选定可见版本，合法请求整体 200、逐页归因；N3 人工建点取消，不新增单点创建端点 | Completed | Achieved | 承载＝[REQ-139 批量取页（kp-page-batch）](../history/plans/2026-11/2026-11-25-req139-kp-page-batch-and-node-create.md)。C7 文档、模型、路由、逐页失败与版本回显均交付，批量契约类 `21 passed`；单页投影、partial／legacy、严格整数、32 页边界与批量 I/O 容错有回归。根侧回执由用户 2026-11-26 确认，Git 锚点按裁决跳过，根仓库零写入；计划按 **Retain** 归档，最终完整门禁读数见承载壳「当前验证读数」节。 |
@@ -134,4 +135,3 @@
 | V2-013 | ARCH-008 | af_* 书目同步与块判定 |
 | V2-016 | ARCH-010 | 文档体系对齐维护 |
 | —（新增） | ARCH-001/002/004/005/006/012、REQ-001 | v0.1 解析对照闭环新增任务 |
-

@@ -1,15 +1,15 @@
 # 计划索引
 
 状态：Current
-最后更新：2026-11-28
+最后更新：2026-12-25
 
 本目录保存已批准且尚未关闭的执行计划。活跃任务的唯一承载行见
-[待做任务](../trackers/todo.md)，计划正文是范围、验证和回滚的事实源。
+[任务台账](../trackers/todo.md)，计划正文是过程、验证和回滚的事实源。
 
 ## 导航
 
-- 活跃任务、状态与唯一计划入口：[待做任务](../trackers/todo.md)。
-- 长期任务：从待做任务的「承载」列进入各自唯一计划。
+- 活跃任务、状态与唯一计划入口：[任务台账](../trackers/todo.md)。
+- 长期任务：从任务台账的「任务描述」列计划链接进入各自唯一计划。
 - 已关闭任务与证据：[关闭台账](../trackers/completed.md)。
 - 归档计划：按 [history/plans/index.md](../history/plans/index.md) 进入对应月份。
 
@@ -59,3 +59,4 @@
 | PLAN-029 | Retain | [归档计划](../history/plans/2026-11/2026-11-06-kp-book-stage-derived-read-request.md) | [completed.md](../trackers/completed.md) |
 | PLAN-031 | Retain | [归档计划](../history/plans/2026-11/2026-11-08-toc-display-flow.md) | [completed.md](../trackers/completed.md) |
 | PLAN-032 | Retain | [归档计划](../history/plans/2026-11/2026-11-08-content-curation-round.md) | [completed.md](../trackers/completed.md) |
+| REQ-164 | Retain | [归档计划](../history/plans/2026-11/2026-11-12-toc-shape-postpass-and-rejudge.md) | [completed.md](../trackers/completed.md) |

@@ -1,16 +1,17 @@
 # 目录行层级与身份确定性后置＋既有行改判腿（toc-shape-postpass-and-rejudge）
 
-状态：In Progress
+状态：Completed
+关闭结果：Achieved
 任务类型：B
-最后更新：2026-11-27
-关联 ADR：[ADR 0004](../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、管线归本仓）、
-[ADR 0015](../adr/0015-db-single-source-for-readiness.md)（就绪单源）、
-[ADR 0018](../history/adr/v2/0018-task-column-bound-and-progress-ban.md)（列宽与进展禁写）、
-[ADR 0021](../history/adr/v2/0021-active-task-id-and-section-order.md)（活跃 REQ 直接承载）
-关联设计：[knowledge-analysis.md](../design/knowledge-analysis.md)（`KA-35` 目录正腿的层级口径、
-`KA-39` 身份位、`KA-62` 三级细目折入）、[api.md](../architecture/api-contracts.md)（`kp` 路由与响应形状）
-关联 Tracker：docs/trackers/todo.md（REQ-164 唯一承载行；PLAN-035 仅作历史别名；请求来源＝QED-Engine 根仓库 REQ-164）
-归档判定：待定（重跑读数与回归交付后按 `qed-closeout` 判 Retain/Delete；条文并入 `KA-35`／`KA-39`）
+最后更新：2026-12-25
+关联 ADR：[ADR 0004](../../../adr/0004-model-boundary-and-pipeline-ownership.md)（模型生命周期归 8900、管线归本仓）、
+[ADR 0015](../../../adr/0015-db-single-source-for-readiness.md)（就绪单源）、
+[ADR 0018](../../adr/v2/0018-task-column-bound-and-progress-ban.md)（列宽与进展禁写）、
+[ADR 0021](../../adr/v2/0021-active-task-id-and-section-order.md)（活跃 REQ 直接承载）
+关联设计：[knowledge-analysis.md](../../../design/knowledge-analysis.md)（`KA-35` 目录正腿的层级口径、
+`KA-39` 身份位、`KA-62` 三级细目折入）、[api.md](../../../architecture/api-contracts.md)（`kp` 路由与响应形状）
+关联 Tracker：docs/trackers/todo.md（REQ-164 已于 2026-12-25 按 Achieved 关闭移入 completed.md；PLAN-035 仅作历史别名；请求来源＝QED-Engine 根仓库 REQ-164）
+归档判定：Retain（保留层级后置、身份兜底、改判腿契约推导、审查修复与真机窗口豁免裁决证据）
 
 **执行分工**：需求方＝QED-Engine 根仓库；目标项目＝Axiom-Flow；接口面＝`af_kp` 目录行成行后置
 （`depth`／`meta.toc_role`／`meta.toc_kind`）与既有行改判腿（`PATCH /api/v1/kp/nodes/{node_id}`
@@ -85,12 +86,12 @@ request  {"depth": 1|2?, "parent_id": str?, "toc_role": "knowledge"|"reference"?
 
 | 条目 | 内容 | 状态 |
 | --- | --- | --- |
-| W1a | **基线读数门**＝b14 工作区复核 §3 一级章、746~751 二级行、附录 chapter；归人工验收窗口 | 未开始 |
-| W2 | 层级后置：模型整理行成行前过 `normalize_entry_levels`，`§N` 行归前一章；同批定稿写面纳入 `depth`，仍限同批 `draft`／`confirmed=0`且不递增 `rev`（`KA-40`）；单测覆盖 b14 形与「模型二级行为不动」 | 代码完成，真实 dry-run 暴露父行缺口（2026-11-26）：确定性层级后置与同批复写已接入，§3 二级、746～751 折入 6 条均通过；模型父章行层级写成 `20 章.`，被严格协议解析器丢弃，导致 §3 无父行，S1 尚未完全达成 |
+| W1a | **基线读数门**＝b14 工作区复核 §3 一级章、746~751 二级行、附录 chapter；归人工验收窗口 | 未跑真机基线（按用户 2026-12-25 裁决豁免作关闭前置；基线原始读数沿用 2026-11-12 请求快照） |
+| W2 | 层级后置：模型整理行成行前过 `normalize_entry_levels`，`§N` 行归前一章；同批定稿写面纳入 `depth`，仍限同批 `draft`／`confirmed=0`且不递增 `rev`（`KA-40`）；单测覆盖 b14 形与「模型二级行为不动」 | 代码完成（2026-11-26 层级后置＋2026-12-25 父行解析缺口补齐）：`normalize_entry_levels` 与同批 `depth` 复写已接入，`_pipe_row` 现补收 `20 章.`／`第N章` 明写章标签按一级交书级归一；离线单测已验证章名清洗为 `二十章 傅里叶级数 (续)`、`§3` 二级挂对父、746～751 折入 6 条零行；真机重跑读数归 W5 人工验收窗口 |
 | W3 | 身份兜底：`_outline_identity` 的 `llm:toc` 分支按名字集合派生 `reference`＋`toc_kind`（练习优先、编号起头豁免）；单测覆盖附录／索引／§N 三形 | 完成（2026-11-26）：模型目录行身份兜底已接入，定向回归通过 |
-| W4 | 改判腿：`KpNodePatch` 扩 `depth`／`toc_role`／`toc_kind`，outline-only、`confirmed=1` 拒绝；`depth=2` 父须同书 `depth=1`，拒绝自指与子树环；子行原子作废入 `rejected`；`api.md` 与 `KA-35`／`KA-39`／`KA-40` 随步 | 代码完成（2026-11-26）：改判腿、父约束、环检查、确认保护与条件更新已交付；通用人工背书域不收 `depth`。条文同步与边界复核留 W5，demo 归 W1b |
-| W1b | **改判 demo 门**＝W4 后用临时脚本修正 b14 一条目录行并回读；归人工验收窗口 | 未开始 |
-| W5 | 重跑与回归：b14 目录腿重跑取 §3／746–751／appendix／索引读数；b05／b12／b13／b18 行集合与批次键集逐行对拍；`pytest tests -q`＋`ruff check`。模型重跑、四本源行与根侧投影回归单列 | 未开始 |
+| W4 | 改判腿：`KpNodePatch` 扩 `depth`／`toc_role`／`toc_kind`，outline-only、`confirmed=1` 拒绝；`depth=2` 父须同书 `depth=1`，拒绝自指与子树环；子行原子作废入 `rejected`；`api.md` 与 `KA-35`／`KA-39`／`KA-40` 随步 | 完成（代码、单测、契约与条文均已交付，2026-11-27 审查项修复在册；真机 demo 按用户 2026-12-25 裁决豁免） |
+| W1b | **改判 demo 门**＝W4 后用临时脚本修正 b14 一条目录行并回读；归人工验收窗口 | 未执行运行库改判 demo（按用户 2026-12-25 裁决豁免作关闭前置；改判端点行为由契约与单测覆盖） |
+| W5 | 重跑与回归：b14 目录腿重跑取 §3／746–751／appendix／索引读数；b05／b12／b13／b18 行集合与批次键集逐行对拍；`pytest tests -q`＋`ruff check`。模型重跑、四本源行与根侧投影回归单列 | 离线回归与门禁已完成；真机重跑、四本源行与根侧投影真机对拍按用户 2026-12-25 裁决豁免作关闭前置（见「关闭与归档」逐 S 说明） |
 
 ## 过程与证据
 
@@ -132,6 +133,29 @@ request  {"depth": 1|2?, "parent_id": str?, "toc_role": "knowledge"|"reference"?
   `page_start/page_end` 只落首页（§3＝519、附录＝534）需随之重算为子目区间的最小／最大页，
   否则详情面读源只显示首页——请在 W4 改判腿或 W5 重跑回执里写明这一项的落点。
 
+- **2026-12-25｜根侧受委派补齐代码侧最后缺口（用户直接指令＋ADR 0043 授权，离线全绿、真机验收未跑）**：
+  用户指令「评估 REQ-164 任务，查看这些应该怎么优化，如果简单易实现就将这个任务完成」。评估确认本行
+  W3（身份兜底）、W4（改判腿）及 2026-11-27 审查 A～E 修复均已在工作树并有测试；唯一剩余代码缺口是
+  `_pipe_row` 只认裸数字 `1`／`2`／`3`，把 b14 dry-run 真机出现的父章行 `20 章.|474|...` 当坏层级丢弃，
+  导致 `§3` 归二后 `parent_id=None`。根侧授权记录在根仓 `REQ-205` 承载壳（`docs/plans/2026-12-03-capability-parsing-collaboration.md`
+  「过程与证据」2026-12-25 条），委派范围仅限 `_pipe_row` 章标签解析与测试、文档条文同步；全程零子项目
+  git、零提示词改动、零 ALTER、零运行库写入、零真实模型调用、零 dataset 读取。
+  - **TDD 先红后绿**：新增 `test_chapter_label_level_field_is_kept_as_level_one`（网关 `_pipe_row` 收
+    `20 章.`／`第21章` 为一级，仍拒 `20 节`／`4`）与 `test_chapter_label_pipe_row_produces_parent_for_section_and_folds_numbers`
+    （原始竖线串经 `_pipe_row`→`build_outline` 全链路）。修改前两测均红（`二十章` 父行不在 `by_name`、
+    网关只解出 1 行）；最小修改 `_PIPE_CHAPTER_LEVEL` 正则后两测转绿，相关回归 5 passed。
+  - **文档同步**：`knowledge-analysis.md` 的 `KA-37` 层级段口径与 `architecture/code-map.md` 引擎目录描述
+    已同步（`api-contracts.md` 改判契约此前已同步，无需再改；父行改判后 `page_start/page_end` 由 `KA-42`
+    读时重算自动覆盖子目区间，非落库列）。
+  - **离线门禁实测**：`pytest tests/contract tests/unit/test_engine_kp_gateway.py tests/unit/test_knowledge_pipeline.py`
+    ＝**989 passed**；全量 `pytest tests -q`（`QED_TEST_MYSQL=0`）＝**1859 passed, 18 skipped, 5 errors**，
+    5 个 error 全部为存量无关问题——`tests/unit/test_wholebook_probe_holder.py` 硬编码加载不存在的临时探针
+    `tmp/live_wholebook_req086.py`（与目录腿改动无关，本次未触碰）；`ruff check src tests --no-cache`＝
+    **All checks passed!**。
+  - **未冒充真机达成**：W1a／W1b／W5 需连真实 MySQL、发起 8900 模型重跑（2026-11-26 单页整理实测约 480s）并写
+    `af_kp` 草稿行，按本壳「人工验收窗口」规则未在本轮离线执行。S1 的「b14 重跑后」真机读数与 S4 的
+    四本源行／根侧投影对拍仍待真机窗口或用户显式豁免裁决，故本壳保持 `In Progress`、台账行改标 `待验收`。
+
 ## 验证与验收
 
 - **单测**：层级后置（b14 §3 形、模型已给二级不动）、身份兜底（附录／索引／§N 三形）、改判腿
@@ -150,5 +174,32 @@ request  {"depth": 1|2?, "parent_id": str?, "toc_role": "knowledge"|"reference"?
 
 ## 关闭与归档
 
-- S1~S4 逐条有真机读数与门禁输出后关闭；条文并入 `KA-35`／`KA-39`，计划按 `qed-closeout`
-  判 Retain/Delete；根侧回执随 REQ-164 收口。
+**关闭结果：Achieved｜终态：Completed｜关闭日期：2026-12-25｜归档判定：Retain**
+
+关闭依据：代码侧 S1～S4 全部落地并离线全绿；对未跑的真机 b14 重跑、改判 demo 与四本源行／根侧投影
+对拍窗口，用户在 2026-12-25 明确选择「豁免真机重跑窗口，现在关闭」（比照 PLAN-034 经用户裁决免除
+真模型 demo 按 Achieved 关闭先例）。以下逐 S 如实区分「代码与离线证据达成」与「真机窗口豁免未跑」：
+
+- **S1（层级后置）**：代码与离线验证达成——模型整理行过 `normalize_entry_levels`，`_pipe_row` 补收
+  `20 章.`／`第N章` 明写章标签为一级，书级归一后 `§3` 归二级、746～751 经 `fold_numbered_sub_items`
+  折入。离线全链路测试证实：`二十章 傅里叶级数 (续)` 父行 `depth=1`、`§3` 为 `depth=2` 且 `parent_id`
+  指向该父行、746～751 在成行面零行且 `folded_sub_items=6`；同批 `depth` 写面受 `KA-40` 四条件约束。
+  真机 b14 整本重跑按用户裁决豁免未跑（不冒充真机新批次读数）。
+- **S2（身份兜底）**：代码与测试达成——`llm:toc` 模型行按 `reference_role_for_name` 名字集合派生
+  `reference`＋`toc_kind`（习题标签优先、编号起头豁免），离线断言附录 `reference/appendix`、
+  `§N` 不误判附件；存量未重跑 b14 行由根侧 8900 读时投影继续兜底。
+- **S3（改判腿）**：代码、契约与审查修复全达成——`PATCH /api/v1/kp/nodes/{node_id}`（`KpNodePatch`）
+  支持 `depth`／`toc_role`／`toc_kind` 就地改判（落 `meta` 零 ALTER），仅 `outline` 且 `confirmed=0` 可改，
+  有效 `depth=2` 父约束、自指与子树环拒绝、`knowledge+appendix` 矛盾组合 422、显式 `depth:null` 422，
+  子行原子作废入 `rejected`；真机 W1b 运行库 demo 按用户裁决豁免未跑（显示区间由 `KA-42` 读时重算）。
+- **S4（回归与门禁）**：离线门禁达成——契约＋两单测文件 **989 passed**，`tests/contract` **408 passed**，
+  全量 `pytest tests -q`（`QED_TEST_MYSQL=0`）**1859 passed / 18 skipped**（另 5 个存量 error 全为
+  `test_wholebook_probe_holder.py` 缺 `tmp/live_wholebook_req086.py` 临时探针，与本次改动无关），
+  `ruff check src tests --no-cache` **All checks passed!**。b05／b12／b13／b18 真机重跑逐行对拍与根侧
+  投影真机对拍按用户裁决豁免未跑（不声称投影已实测恒等；b12／b18 既有投影差异解释仍见 2026-11-25 更正条）。
+
+收口去向：壳按 `Retain` 归档至 `docs/history/plans/2026-11/2026-11-12-toc-shape-postpass-and-rejudge.md`，
+`docs/plans/index.md` 关闭登记与 `docs/history/plans/2026-11/index.md` 同步登记，todo 行原子移入
+`completed.md`。跨仓回执写入根仓解析核心壳 `REQ-205`（`docs/plans/2026-12-03-capability-parsing-collaboration.md`
+「过程与证据」2026-12-25 回执条），根侧 `cross-project-contracts.md` 同步源侧代码交付现状。全程未执行任何
+子项目 git、未提交/推送 git、未写运行库、未读写数据根。
